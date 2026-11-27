@@ -2,7 +2,7 @@
 
 A measurement study of close-to-open ("overnight") vs. open-to-close ("intraday") returns on the Ho Chi Minh Stock Exchange (HOSE), 2011–2026, with an executability analysis on VN30 futures and T+2 equity.
 
-**Full write-up:** [Medium post](https://medium.com/@YOUR_HANDLE/POST_SLUG) · **Methodology:** [`docs/design-doc.md`](docs/design-doc.md) · **Every claim with a CI and status:** [`CLAIMS_REGISTER.md`](CLAIMS_REGISTER.md)
+**Full write-up:** [Medium post](https://medium.com/@harry202608/the-overnight-effect-in-vietnam-real-regime-dependent-and-hard-to-capture-6062968240ad) · **Methodology:** [`docs/design-doc.md`](docs/design-doc.md) · **Every claim with a CI and status:** [`CLAIMS_REGISTER.md`](CLAIMS_REGISTER.md)
 
 ## The question
 
