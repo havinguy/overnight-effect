@@ -69,7 +69,7 @@ def select(f, codes, el, n=20, signal="both"):
     return [int(el[i]) for i in order[:n]]
 
 
-def simulate(P, targets, cost_rt=0.004, lag=1, buy_delay=0):
+def simulate(P, targets, cost_rt=0.004, lag=1, buy_delay=0, writeoff=True):
     """targets: {signal_row: list of code indices} (equal weight). Trade at close of s+lag.
     Returns (period frame, stats). NAV is read at each trade-date close before that day's trades."""
     cal, codes, meta = P["cal"], P["codes"], P["meta"]
@@ -144,7 +144,7 @@ def simulate(P, targets, cost_rt=0.004, lag=1, buy_delay=0):
     days = sorted(nav_pre)
     navs = np.array([nav_pre[d] for d in days])
     stats["writeoffs"] = float((units[dead] * px[-1, dead]).sum() / (cash + (units * np.nan_to_num(px[-1])).sum()))
-    if stats["writeoffs"] > 0:                                    # charge them to the period in which trading stopped
+    if writeoff and stats["writeoffs"] > 0:                                    # charge them to the period in which trading stopped
         for j in np.flatnonzero(dead):
             i = np.searchsorted(days, last_trade[j], side="right")
             navs[i:] -= units[j] * px[-1, j]

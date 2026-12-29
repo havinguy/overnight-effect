@@ -3,7 +3,28 @@ import json
 import numpy as np
 import pandas as pd
 from common import ROOT
-from engine import nw_t
+from engine import nw_t, simulate, select, eligible, sharpe, max_drawdown
+from panel import load
+from study import build
+
+def no_writeoff():
+    """Sensitivity: the -100% rule also hits share-for-share mergers (mostly in equal weight). Rerun without any write-off."""
+    P = load()
+    F, signals, _ = build(P)
+    el = {s: eligible(F[s]) for s in signals}
+    basket = {s: select(F[s], P["codes"], el[s]) for s in signals}
+    ew = {s: [int(j) for j in el[s]] for s in signals}
+    held_w, stats = simulate(P, ew)
+    dead = stats["writeoffs"]
+    a, _ = simulate(P, basket, writeoff=False)
+    b, _ = simulate(P, ew, writeoff=False)
+    x = (a["ret"] - b["ret"]).to_numpy()
+    half = len(x) // 2
+    return {"ew_writeoff_share_of_final_nav_under_rules": dead, "excess_pm": float(x.mean()), "nw_t": float(nw_t(x)[2]),
+            "first_half": float(x[:half].mean()), "second_half": float(x[half:].mean()),
+            "without_best12": float(np.sort(x)[:-12].mean()), "sharpe_ew": float(sharpe(b["ret"])),
+            "maxdd_ew_under_rules": max_drawdown(held_w["ret"])}
+
 
 if __name__ == "__main__":
     m = pd.read_csv(ROOT / "results" / "monthly_returns.csv", parse_dates=["trade"])
@@ -20,6 +41,12 @@ if __name__ == "__main__":
     idx = (rng.integers(0, T, size=(10000, T // 6 + 1))[:, :, None] + np.arange(6)) % T
     idx = idx.reshape(10000, -1)[:, :T]
     sr = lambda r: r[idx].mean(1) / r[idx].std(1, ddof=1) * np.sqrt(12)
-    out["sharpe_minus_vnindex_boot_ci95"] = np.percentile(sr(m["basket"].to_numpy()) - sr(m["index"].to_numpy()), [2.5, 97.5]).tolist()
+    basket, index = m["basket"].to_numpy(), m["index"].to_numpy()
+    out["sharpe_minus_vnindex_boot_ci95"] = np.percentile(sr(basket) - sr(index), [2.5, 97.5]).tolist()
+    out["sharpe_minus_vnindex_plus_2pct_boot_ci95"] = np.percentile(sr(basket) - sr(index + 0.02 / 12), [2.5, 97.5]).tolist()
+    e, b = m["ew"].to_numpy()[idx], basket[idx]
+    e, b = e - e.mean(1, keepdims=True), b - b.mean(1, keepdims=True)
+    out["beta_boot_ci95"] = np.percentile((e * b).sum(1) / (e * e).sum(1), [2.5, 97.5]).tolist()
+    out["no_writeoff"] = no_writeoff()
     (ROOT / "results" / "posthoc.json").write_text(json.dumps(out, indent=1))
     print(json.dumps(out, indent=1))

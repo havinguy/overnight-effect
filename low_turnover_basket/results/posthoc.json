@@ -12,5 +12,23 @@
  "sharpe_minus_vnindex_boot_ci95": [
   0.09951422542749223,
   0.7753632766224322
- ]
+ ],
+ "sharpe_minus_vnindex_plus_2pct_boot_ci95": [
+  -0.0029295304768725454,
+  0.6703349626164367
+ ],
+ "beta_boot_ci95": [
+  0.45796202375304,
+  0.6531285528139468
+ ],
+ "no_writeoff": {
+  "ew_writeoff_share_of_final_nav_under_rules": 0.0479258279919535,
+  "excess_pm": 0.004979428827257977,
+  "nw_t": 1.3179532939015774,
+  "first_half": 0.011003776731740859,
+  "second_half": -0.0010449190772249047,
+  "without_best12": -0.0016177426425747503,
+  "sharpe_ew": 0.47777995537442774,
+  "maxdd_ew_under_rules": -0.4948096471135849
+ }
 }
