@@ -1,5 +1,7 @@
 # Tet 2027 paper trade (one page)
 
+**On hold:** [VALIDATION.md](VALIDATION.md) finds the result not concrete. Review it first.
+
 **Paper only. No broker connection, no orders.** Evidence and limits: [REPORT.md](REPORT.md).
 
 ## Trade

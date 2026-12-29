@@ -5,7 +5,10 @@ made **+327 bp net on average over Tet 2018-2026**, against +15 bp for ordinary 
 the same years. All 9 trades were positive. All four kill conditions were cleared.
 **This is weak evidence despite the clean numbers**: see "What nine events can prove".
 
-Next: [PLAN.md](PLAN.md). Entry **2027-01-27**, exit **2027-02-03**, VN30F2702.
+**Later stress test: [VALIDATION.md](VALIDATION.md) finds the result NOT concrete** (fails the
+selection test). Read it before acting on anything here.
+
+Paper plan, on hold: [PLAN.md](PLAN.md). Entry **2027-01-27**, exit **2027-02-03**, VN30F2702.
 
 ## The four conditions (3.3 bp round trip)
 | # | Condition | Result | |
@@ -78,16 +81,14 @@ Registered variants: `results/variants.csv`, `second_source.csv`, `power.csv`, `
   (to 5 bp). No VCI/VNDirect close difference falls on a futures contract inside a trade.
 
 ## Not verified
-- **Tet closure notices.** Exchange-notice reporting seen for 2021, 2024, 2025; press consistent
-  with the data for 2018, 2020, 2022, 2023; 2026 from government and broker dates; 2019 and
-  2001-2017 from the data only. I read no original exchange notice in full.
-- **When each closure was announced** before its entry date, year by year.
-- **Tet 2027 dates.** Government schedule (4-10 Feb) from press; no HOSE/HNX notice found.
-- **Truong 2025:** abstract only; the full text was not reachable.
+Updated 2026-12-29; closure notices, the 2027 calendar and Truong's full text are now covered in
+[VALIDATION.md](VALIDATION.md).
+- **Closure notices 2018-2023:** secondary sources only.
 - **Fills** at the daily close; no slippage, market impact or margin financing.
 - **Derivatives tax** and current broker margin; see PLAN.md.
 - **Early data:** VN-Index before 2004 is from CafeF (single source); nothing before August 2017 has a
-  second source, including the January 2017 Tet. The 2003 Tet closure is 8 weekdays long, which may be missing bars.
+  second source, including the January 2017 Tet. The 2003 Tet closure is 8 weekdays long, which may be
+  missing bars.
 - Rules were not blind: published pre-Tet results had been seen before writing them (RULES.md).
 
 ## Proposed claims (not added to CLAIMS_REGISTER.md)
