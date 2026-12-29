@@ -1,0 +1,37 @@
+{
+  "baseline": {
+    "n_weeks": 451,
+    "n_valid": 451,
+    "n_active": 111,
+    "active_h1": 51,
+    "active_h2": 60,
+    "mean_active_gross_bp": 22.30002704865315,
+    "mean_active_gross_h1_bp": 23.29993231340992,
+    "mean_active_gross_h2_bp": 21.450107573609895,
+    "gross_total_pct": 21.612539154661437,
+    "gross_ann_pct": 2.854007896337605,
+    "gross_sharpe": 0.2607650581621578,
+    "net_total_pct": 16.77531739228837,
+    "net_ann_pct": 2.3860078963376066,
+    "net_sharpe": 0.21800862601578702,
+    "t_gross": 0.7897913431315507,
+    "t_net": 0.6607455223279616,
+    "breakeven_bp": 20.1244146536626,
+    "max_drawdown_pct": -34.52273193570499,
+    "slope_active_bp": -14.843916102998955,
+    "t_slope_active": -0.7441695540440361,
+    "K1_pass": true,
+    "K2_pass": false,
+    "K3_pass": true,
+    "verdict": "KILL"
+  },
+  "placebo": {
+    "share_tnet_ge_actual": 0.24,
+    "share_netret_ge_actual": 0.222
+  },
+  "active_long": 59,
+  "active_short": 52,
+  "first_valid": "2018-03-02",
+  "last_valid": "2026-12-18",
+  "h2_start": "2022-07-29"
+}
