@@ -66,7 +66,7 @@ def reference(d: pd.DataFrame):
     px = d[["open", "close"]].to_numpy(float)
     bad = (d.volume.to_numpy() > 0) & (((px > 0) & ((px > ceil[:, None] + 0.5) | (px < flo[:, None] - 0.5))).any(axis=1))
     out[bad], hose[bad] = ref[bad], False
-    return out, hose
+    return out, hose, bad
 
 
 def load():
@@ -81,10 +81,18 @@ def load():
         if d.empty:
             continue
         d["ref_vci"] = d.ref
-        d["ref"], d["hose"] = reference(d)
+        d["ref"], d["hose"], d["bad"] = reference(d)
         d["traded"] = (d.volume > 0) & (d.open > 0) & (d.ref > 0) & (d.close > 0)
         d["liq"] = d.value.fillna(0).rolling(20, min_periods=20).median().shift(1)
         stocks[f.name.split(".")[0]] = d
+    # a date with limits broken on over 5% of traded rows is corrupt as a whole
+    both = pd.concat([d.loc[d.volume > 0, ["date", "bad"]] for d in stocks.values()])
+    share = both.groupby("date").bad.mean()
+    corrupt = set(share[share > 0.05].index)
+    for d in stocks.values():
+        m = d.date.isin(corrupt)
+        d.loc[m, "ref"], d.loc[m, "hose"] = d.loc[m, "ref_vci"], False
+    print("corrupt-limit dates:", sorted(corrupt))
     return stocks, vni, cal
 
 

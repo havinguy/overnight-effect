@@ -102,3 +102,4 @@ from ceiling and floor**:
 - Not HOSE: R is the VCI field, or `(ceiling+floor)/2` if they differ by more than 0.5%.
 - If a traded row's open or close lies outside its own floor/ceiling, the limits are corrupt (mostly
   2021-04-12): the row is not HOSE (no event, not in the basket) and R is the VCI field.
+- A date where more than 5% of traded rows break their limits is corrupt for every stock.
