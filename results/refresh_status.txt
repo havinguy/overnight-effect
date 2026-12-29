@@ -1,0 +1,11 @@
+utc_start: 2026-12-28T21:34:57Z
+utc_end: 2026-12-28T21:35:01Z
+exit_code: 0
+command: /Library/Frameworks/Python.framework/Versions/3.13/bin/python3 src/track_forward.py --refresh
+[backup] pre-refresh copies written to data/snapshots/pre_refresh_20261228T213500Z
+[data] VN30F1M: data/raw/VN30F1M.csv | last bar 2026-12-28
+[data] VN30F2M: data/raw/VN30F2M.csv | last bar 2026-12-28
+[check] VN30F1M: first 2307 rows of data/raw/VN30F1M.csv identical to reference 20261125_pre_v6 (manifest-verified); 23 rows appended since
+[check] VN30F2M: first 1998 rows of data/raw/VN30F2M.csv identical to reference 20261125_pre_v6 (manifest-verified); 23 rows appended since
+Frozen boundary: 2026-11-17 | data through 2026-12-28 | forward Mondays so far: 4 | next checkpoint: 30 (26 to go)
+full log: logs/refresh_2026-12.log

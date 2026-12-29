@@ -1,6 +1,6 @@
 metric,value
 boundary_frozen,2026-11-17
-n_forward_mondays,0
+n_forward_mondays,4
 n_skipped_hold_or_no_entry,1
 n_with_realized_net,0
 ref_full_sample_net_bp,6.42
@@ -9,9 +9,22 @@ ref_breakeven_slip_bp_per_side,4.21
 ref_assumed_slip_bp_per_side,1.0
 check_hist_n_recomputed,453
 check_hist_net_mean_bp_recomputed,6.417753592689746
+cum_gross_mean_bp (modeled),-7.70343408607599
+cum_net_mean_bp,-11.131025228474233
+last_forward_tuesday,2026-12-22
+net_sharpe,-3.390070457317995
+net_sharpe_se,3.4456184494096
+net_sharpe_ci95_lo,-10.14348261816081
+net_sharpe_ci95_hi,3.3633417035248203
+net_t,-1.0494158861523821
+win_rate_%,25.0
+max_dd_%,-0.4582281092083029
+years_since_boundary,0.09582477754962354
+z_vs_hist_mean,-0.7130945183824556
+sharpe_note,n<30: annualised stats are indicative only
 n_realized_slip,0
-kill_rule_status,not yet evaluable (n=0; checkpoints at 30 and 100)
-mondays_remaining_to_30,30
-mondays_remaining_to_100,100
-mondays_remaining_to_235,235
-next_checkpoint,30 (30 to go)
+kill_rule_status,not yet evaluable (n=4; checkpoints at 30 and 100)
+mondays_remaining_to_30,26
+mondays_remaining_to_100,96
+mondays_remaining_to_235,231
+next_checkpoint,30 (26 to go)
