@@ -1,0 +1,44 @@
+{
+ "verdict": "PASS",
+ "checks": {
+  "gain>10bp": true,
+  "t>=2": true,
+  "both halves>0": true,
+  "both groups>0": true
+ },
+ "start": "2024-01-02",
+ "end": "2026-11-16",
+ "names_per_day": 99.31512605042016,
+ "symbols": 151,
+ "counts": {
+  "member_stock_days": 71400,
+  "off_exchange_bars": 0,
+  "no_auction_close": 45,
+  "no_P1430": 16,
+  "no_next_open": 0,
+  "ex_date_next_day": 428,
+  "overnight_beyond_band": 0,
+  "thin_day": 0,
+  "eligible": 70911,
+  "ceiling_floor_closes": 2180
+ },
+ "moves": {
+  "auction_move_up_bp": 89.86044624583334,
+  "auction_move_dn_bp": -79.787850881136,
+  "auction_move_up_ticks": 5.8460108778187205,
+  "auction_move_dn_ticks": -5.031667977532235,
+  "share_reversed_up": 0.22366283239044585,
+  "share_reversed_dn": 0.12464128102754932,
+  "share_of_stockdays_zero_move": 0.3919702161864873
+ },
+ "absolute": {
+  "market_overnight_bp": 15.433719924289159,
+  "seller_abs_bp_full": 4.664722002923334,
+  "buyer_abs_bp_full": 25.378579868549036,
+  "seller_abs_bp_first_half": -2.175518791220225,
+  "buyer_abs_bp_first_half": 22.306031368143746,
+  "seller_abs_bp_second_half": 11.504962797066892,
+  "buyer_abs_bp_second_half": 28.45112836895432,
+  "days_g_positive": 0.8109243697478992
+ }
+}
