@@ -12,6 +12,7 @@ OUT = DATA / "value"
 URL = "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx"
 PAUSE = 1.0
 BACK, FWD = 38, 5           # calendar days around publication
+MAXDAYS = 300               # CafeF silently returns only the newest ~249 rows of a longer query (amendment 10)
 
 def get(session, sym, a, b, page):
     for attempt in range(5):
@@ -34,7 +35,8 @@ def windows(days):
             out[-1][1] = max(out[-1][1], b)
         else:
             out.append([a, b])
-    return out
+    return [[x, min(x + dt.timedelta(MAXDAYS), b)] for a, b in out
+            for x in (a + dt.timedelta(k) for k in range(0, (b - a).days + 1, MAXDAYS + 1))]
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
@@ -50,6 +52,7 @@ if __name__ == "__main__":
             page = 1
             while True:
                 d = get(s, sym, a, b, page)
+                assert d["TotalCount"] < 249, (sym, a, b, "query may be capped")
                 for x in d["Data"] or []:
                     rows[x["Ngay"]] = x
                 time.sleep(PAUSE)

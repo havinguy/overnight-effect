@@ -118,6 +118,13 @@ All dated 2026-12-29, after the data check and **before any stock or index retur
    subscriptions, not market purchases. CafeF does not mark them reliably, so the main test keeps them, as
    registered. Added robustness variant "likely market purchases only": drop records whose `TransactionNote`
    mentions esop, quyền mua, phát hành or ưu đãi, or whose planned window is under 10 days.
+10. **Liquidity download truncated (made AFTER the first result).** CafeF's price history returns only the
+    newest ~249 rows of a query, with no error. `fetch_value.py` had merged nearby notices into windows of up
+    to 5 years, so older rows were lost for 6 tickers (500 matched events), which were then dropped as
+    "missing value data" or filtered on partial windows. Windows are now at most 300 days and those tickers
+    are re-downloaded. No rule, filter or threshold changes. The first run (commit d2dc92d: KILL, 2,454
+    trades, +0.17%, t 0.44) stays on record. Also found then: VCI's VN-Index series lacks 13 trading days
+    in 2008-2009; the trading calendar skips them (disclosed, not changed).
 
 ## Appendix: exact inputs and matching (so the result can be rebuilt from this file)
 
