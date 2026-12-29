@@ -14,14 +14,15 @@ Paths are under `limitup/`. bp = basis points (100 bp = 1%).
 | placebo 0.03% | 3.39 bp | results.csv: placebo up days |
 | 1 in 20 worse by 1.5%+ | -150.82 bp | diagnostics.csv: x_p05_bp |
 | 1 in 100 worse by 4.0%+ | -397.91 bp (rounds to 4.0%) | diagnostics.csv: x_p01_bp |
-| nothing picks out losers reliably | worst-5% share by group, 2% to 10% | validation_cuts.csv: Q5 |
+| nothing picks out losers reliably | worst-5% share by group, 1.5% to 10% | validation_cuts.csv: Q5 |
 | 3,339 cases since September 2023 | 3339 | validation_q1.csv: events |
 | 63%, 31%, 20%, 4% | 0.6277, 0.3115, 0.2040, 0.0404 | validation_q1.csv: order_*_le_10pct |
 | 90% pass mark | fixed beforehand | VALIDATION_PLAN.md: Q1 |
 | 1.99% vs 2.10% | 198.69, 210.49 bp | validation_cuts.csv: Q2 |
 | 85% over 15 minutes (post hoc) | 0.8541 | validation_posthoc.csv: all, 09:15-09:29, 0.1 |
 | 24 delisted codes; average to 2.19% | 218.62 bp | validation_cuts.csv: Q7 pooled |
-| second program agreed | 220.05 bp | REPORT.md "Independent rebuild"; validation_cuts.csv: Q6 |
+| 275 cases from 10 codes, 1.31% | 131.14 bp, 275, 10 | validation_cuts.csv: Q7 CafeF events alone |
+| second program passed on daily prices | 220.05 bp | REPORT.md "Independent rebuild"; validation_cuts.csv: Q6 |
 | 7% band, 5% before 15 January 2013 | rule | RULES.md: Exchange and ceiling |
 | VND 1 billion floor; 0.25% costs; end date | rule | RULES.md: Event, Costs, Data |
 | T+2: shares arrive two trading days later | press and broker pages, not the rulebook | VALIDATION.md: HOSE rules |

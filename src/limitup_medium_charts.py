@@ -81,7 +81,7 @@ def by_year(r):
 def placebo(r):
     v = r.set_index("name").mean_bp / 100
     a, b = v["all events"], v["placebo up days"]
-    fig = frame("The gap follows ceiling closes,\nnot just any rising day",
+    fig = frame("Rising days that stopped short of the\nceiling showed almost no gain",
                 "Average extra return from waiting one night, after costs and the\nmarket's move. HOSE, 2011 to 17 Nov "
                 "2026.\nSource: limitup/results.csv", size=(6.4, 5.2))
     ax = fig.add_axes([0.06, 0.24, 0.9, 0.52])
@@ -100,7 +100,7 @@ def fills():
     q = pd.read_csv(D / "validation_q1.csv", header=None, index_col=0)[1]
     sizes = [0.1, 0.5, 1.0, 5.0]
     vals = [q[f"order_{s}bn_le_10pct"] * 100 for s in sizes]
-    fig = frame("The catch: the first minute is often\ntoo thin, even for small orders",
+    fig = frame("The catch: the first minute often failed\nmy order size test",
                 "Share of cases where the order was at most 10% of the value traded in\nthe first minute (09:15) of the "
                 f"sale day. {int(q['events']):,} cases, Sep 2023 to Nov 2026.\nSource: limitup/validation_q1.csv")
     ax = fig.add_axes([0.27, 0.2, 0.68, 0.6])
