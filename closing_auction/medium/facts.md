@@ -21,6 +21,8 @@ Paths are relative to `closing_auction/`.
 | placebo 7.1 bp | | results/robustness.csv `placebo 14:15-14:30 sort` |
 | by year, auction 11.0 / 11.9 / 23.3 | | results/robustness.csv `year ...` |
 | by year, earlier move 9.9 / 5.4 / 5.9 | | results/posthoc.csv `registered placebo, ...` (post hoc) |
+| habit-only ranking 23.1 bp | 23.14 | results/posthoc.csv (post hoc) |
+| one pre-14:30 attempt 12.7, first half 7.8 | 12.72, 7.84 | results/validation.csv, Q1 |
 | about 12 to 14 bp after stock habits | 11.9 to 13.9 | results/posthoc.csv (post hoc) |
 | market about 15 bp higher at the open | 15.4 | results/summary.json `absolute.market_overnight_bp` |
 | buyers 25.4; sellers 4.7, -1.6 to 11.5 | | results/validation.csv, Q2 |
@@ -31,3 +33,5 @@ Paths are relative to `closing_auction/`.
 **For Harry to confirm before publishing:** the self-description ("a university student from Ho Chi Minh City") was
 given to Claude in the writing request, not taken from the repo.
 **Repo link:** points at the branch `claude/fervent-curie-70l7ej`. Change it to `main` if the branch is merged.
+
+**Voice:** the post is in the first person. Claude Code ran the tests and wrote the draft; adjust any "I" sentence that does not fit.

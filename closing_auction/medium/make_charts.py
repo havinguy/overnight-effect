@@ -60,7 +60,7 @@ def deciles():
     fig, ax = frame("Stocks pushed up in the auction\nlag the market overnight",
                     "Top ~100 HOSE stocks, Jan 2024 to Nov 2026. Source: VCI data, own calculation.",
                     bottom=0.21, left=0.13)
-    ax.bar(t.index, t.onm, color=[ORANGE if v < 0 else BLUE for v in t.onm])
+    ax.bar(t.index, t.onm, color=BLUE)
     ax.axhline(0, color=INK, lw=1)
     ax.set_xticks([1, 10], ["pushed down\nmost", "pushed up\nmost"])
     ax.set_ylabel("next overnight move vs market, bp")
@@ -88,7 +88,7 @@ def by_year():
 def sides():
     v = pd.read_csv(RES / "validation.csv").set_index("test")
     r = v.loc[["raw seller: all", "raw buyer: all"]]
-    fig, ax = frame("Buyers saved money.\nSellers may not have.",
+    fig, ax = frame("The buying side gained, partly from\nthe market. Selling is unclear.",
                     "Line: 95% confidence range. Jan 2024 to Nov 2026. Source: own calculation.", size=(7, 5.6), top=0.78, bottom=0.17)
     ax.bar([0, 1], r.bp, 0.55, color=[ORANGE, BLUE])
     ax.errorbar([0, 1], r.bp, yerr=[r.bp - r.ci_lo, r.ci_hi - r.bp], fmt="none", ecolor=INK, capsize=6, lw=1.5)
