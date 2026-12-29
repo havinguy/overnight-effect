@@ -10,8 +10,8 @@ from common import DATA
 
 OUT = DATA / "value"
 URL = "https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx"
-PAUSE = 1.5
-BACK, FWD = 45, 14          # calendar days around publication
+PAUSE = 1.0
+BACK, FWD = 38, 5           # calendar days around publication
 
 def get(session, sym, a, b, page):
     for attempt in range(5):

@@ -96,4 +96,58 @@ a random entry day in the same calendar year, same filters and costs).
 
 ## 8. Amendments
 
-(none)
+All dated 2026-12-29, after the data check and **before any stock or index return was computed**.
+
+1. **HOSE timestamps.** `postedDate`/`publishFrom` hold Vietnam clock time encoded as if it were UTC: read
+   them as UTC, with no +7h. Evidence: daily bulletins for day D decode to 16:00-17:00 on D; the
+   attachment table holds 10:49 UTC (17:49 VN) for a notice the news table encodes as 17:49 UTC; decoded
+   this way every year 2008-2026 falls in office hours. (CafeF timestamps are true epochs.)
+2. **Ceiling test.** CafeF's `GiaThamChieu` is the previous close, not the exchange reference price, on
+   ex-dividend days. Use VCI adjusted open / previous traded adjusted close - 1 instead (same thresholds).
+3. **Dividends.** VCI back-adjusts for cash dividends (its adjustment steps match HOSE record-date notices
+   for DPM and BMP in 2019), so the known bias in section 5 applies as written.
+4. **Exclusion bug.** `match.py` used the pattern `huy` for cancellations, which also dropped every notice of
+   anyone named Huy or Huỳnh. Now `huy bo|huy giao dich|huy dang ky`.
+5. **Later listings.** CafeF records were re-pulled for every ticker in the HOSE feed to 2026-12 (633).
+6. **Benchmark opens.** The VN-Index open equals the previous close on 53% of days in 2021 (under 8% in
+   other years). The gate is unchanged; added robustness variant: index return from the close before `E`.
+7. **Placebo liquidity.** CafeF value is fetched only around events, so on random days value is approximated
+   by adjusted close / adjustment factor x volume (factor from the nearest CafeF row). Placebo only.
+8. **Incomplete windows.** A trade whose `E+19` is after the last data date (2026-12-29) is not taken.
+
+## Appendix: exact inputs and matching (so the result can be rebuilt from this file)
+
+All under `data/`.
+
+- `hose/YYYY-MM.json`: `{"rows": [{id, title, summary (HTML), postedDate, publishFrom, ...}]}`; epoch
+  seconds, see amendment 1. Ticker = three characters before `:` at the start of the title
+  (`^\s*([A-Z][A-Z0-9]{2})\s*:`). Publication time = `postedDate`, else `publishFrom` (time unknown).
+- `cafef/SYM.json`: `{"Data": [{TransactionMan, PlanBuyVolume, PlanSellVolume, PlanBeginDate,
+  RelatedMan, RelatedManPosition, ...}]}`; dates are `/Date(ms)/`, true epochs, Vietnam time.
+- `prices/SYM.csv`, `prices/VNINDEX.csv`: `date,open,high,low,close,volume`. VN-Index dates are the trading
+  calendar. A stock "has a trade" when volume, open and close are positive.
+- `value/SYM.json`: list of CafeF rows; `Ngay` (dd/mm/yyyy), `GiaTriKhopLenh` (matched value, VND bn).
+
+Text folding: lower-case, `đ`->`d`, strip accents, non-alphanumerics to single spaces. `core(text)` = folded
+text with these words removed: cong ty, tnhh, trach nhiem huu han, co phan, ctcp, cty, mtv, mot thanh vien,
+tap doan, quy dau tu, limited, ltd, co, inc, pte, jsc, plc, company, fund, cp.
+
+A HOSE row is a candidate notice if its folded title contains `giao dich`, matches none of: ket qua,
+bao cao, quyen mua, trai phieu, chung chi quy, co phieu quy, nhac nho, co dong lon, thay doi,
+khong cong bo, khong cbtt, dinh chinh, huy bo, huy giao dich, huy dang ky, xu phat, vi pham, giai trinh,
+chuyen nhuong quyen; and folded title+summary matches: noi bo, lien quan, cdnb, sang lap, chu tich,
+tong giam doc, or thanh vien hdqt.
+
+Matching: process tickers alphabetically and each ticker's purchases by planned start. `key` =
+core(TransactionMan), at least 5 characters, must appear as whole words in core(title + summary).
+Candidates: publication date - planned start date in [-45, +10] days, not already used by the same key.
+Pick the latest publication among those with lag <= 1, else the earliest of the rest.
+
+Insider type: organisation if the folded name matches cong ty|ctcp|tnhh|quy dau tu|^quy |fund|limited|ltd|
+pte|tap doan|ngan hang|cong doan|bank|holding|capital; else related person if RelatedMan or
+RelatedManPosition is filled; else insider.
+
+One-position rule: process events by publication time, then ticker, then name. A position blocks its ticker
+through entry day index + 19. Calendar-time portfolio: first day close/open, later days close/previous close
+(last close carried if no trade), minus the index return over the same interval, cost on the entry day.
+Placebo days must pass every section 3-4 filter. "Band" for the beyond-band variant: threshold + 1 point.

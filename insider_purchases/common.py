@@ -10,6 +10,11 @@ def vn_time(epoch):
     """Unix seconds -> naive Vietnam local time."""
     return dt.datetime.fromtimestamp(epoch, VN).replace(tzinfo=None)
 
+def hose_time(epoch):
+    """HOSE news timestamps encode Vietnam clock time as if it were UTC, so read them as UTC.
+    (CafeF's timestamps are true epochs: use vn_time for those.)"""
+    return dt.datetime.fromtimestamp(epoch, dt.timezone.utc).replace(tzinfo=None)
+
 def hose_rows():
     for f in sorted(glob.glob(str(DATA / "hose" / "*.json"))):
         yield from json.load(open(f))["rows"]
