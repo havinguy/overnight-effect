@@ -1,0 +1,7 @@
+reading,n,mean_bp,nw_t,first_half_bp,second_half_bp
+The rules as written,471,7.297,1.956,11.643,2.211
+Skip the 5-minute backup data,433,8.568,2.26,11.98,3.816
+Ignore the contract change after expiry,470,7.605,2.026,12.222,2.13
+Take the signal price at 13:59,467,7.794,2.025,12.485,2.2
+Enter one minute later (14:01),471,7.178,1.89,12.102,1.414
+Enter five minutes later (14:05),471,6.332,1.801,11.578,0.193
