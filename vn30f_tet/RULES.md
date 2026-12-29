@@ -79,3 +79,7 @@ mean; power (smallest mean excess return detectable with 9 events).
 ## If PASS
 Script for Tet 2027 entry/exit/size, a paper-trading log, a one-page plan. Paper only: no broker
 connection, no orders. If KILL: none of these.
+
+## Amendments
+- 2026-12-29, before any result was computed: in condition 4 the ordinary windows are those of the
+  same calendar years that **exit before 2017-08-10**.
