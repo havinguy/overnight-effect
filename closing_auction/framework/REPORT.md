@@ -68,7 +68,7 @@ Random error added to the signal. This is not evidence about the real indicative
 | Share of the right stocks picked | 100% | 80% | 70% | 40% | 30% | 20% |
 
 No level of accuracy reaches the mark. To keep even 60% of the upper limit, the error would have to be about
-50 bp or less, which is around one price tick on many stocks.
+50 bp or less, which is about one or two price ticks on many stocks.
 
 ![Noise](results/noise.png)
 
