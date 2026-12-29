@@ -63,3 +63,4 @@ Break timing and cause are not identified. Pre-2022 futures opens are unverifiab
 - Primary-source confirmation of the settlement rules (VSD decision text).
 - Data-source continuity after the vnstock sunset: user decision (HARD STOP).
 - Separate study, 2026-12-29: late-day momentum on VN30 futures is KILLED (net +7.3 bp a trade, t 1.956 < 2.0; C34; results/lastday_momentum/REPORT.md). It does not change any overnight-study claim.
+- Separate study, 2026-12-29: the VN30 futures expiry-day settlement fade is KILLED (net -24.1 bp a trade, t -1.65, 53 expiries; C35; results/expiry_day/REPORT.md). It does not change any overnight-study claim.
