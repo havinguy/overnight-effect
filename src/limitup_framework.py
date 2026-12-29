@@ -253,6 +253,28 @@ def main() -> None:
                 byyear[arm][y].append(ys.get(y, 0.0))
         port.append(rec)
     port = pd.DataFrame(port)
+    # added after review, no pass mark: reinvest monthly instead of topping up to the full amount
+    month_of = rows.month.to_numpy()
+    comp = []
+    for arm in ARMS:
+        ret = np.array([pd.Series(vals[arm][p]).groupby(month_of[p]).sum().to_numpy() for p in picks]) / (10e6 * NAMES)
+        wealth = np.cumprod(1 + ret, axis=1)
+        peak = np.maximum.accumulate(np.maximum(wealth, 1), axis=1)
+        comp.append({"arm": arm, "median_compound_pct_per_year": (np.median(wealth[:, -1]) ** (1 / n_years) - 1) * 100,
+                     "median_max_drawdown_pct": np.median((1 - wealth / peak).max(axis=1)) * 100,
+                     "share_of_portfolios_losing_over_all_capital_if_topped_up":
+                         np.mean(np.cumsum(ret, axis=1).min(axis=1) < -1)})
+    pd.DataFrame(comp).to_csv(OUT / "compounded.csv", index=False, float_format="%.4f")
+    print(pd.DataFrame(comp).to_string(index=False))
+
+    rows40 = ev_rows["40m"][0]                      # capital check promised in RULES.md
+    picks40 = draws(rows40, np.random.default_rng(SEED))
+    small = []
+    for arm in ARMS:
+        v = rows40[arm].to_numpy()
+        yearly_vnd = np.array([v[p].sum() for p in picks40]) / n_years
+        small.append({"arm": arm, "mean_year_vnd": yearly_vnd.mean(), "mean_year_pct": yearly_vnd.mean() / 40e6 * 100})
+    pd.DataFrame(small).to_csv(OUT / "capital_40m.csv", index=False, float_format="%.2f")
 
     summary = []
     for col in port.columns:
