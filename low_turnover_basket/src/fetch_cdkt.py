@@ -14,7 +14,11 @@ if __name__ == "__main__":
             continue
         for c in ready:
             if json.load(open(DATA / "hose" / f"{c}.json"))["total"]:
-                j = fetch_json(U.format(c)) or {}
+                try:
+                    j = fetch_json(U.format(c), tries=2) or {}
+                except RuntimeError as e:          # CafeF answers 500 for codes it has no sheet for
+                    print("NO SHEET", c, e, flush=True)
+                    j = {}
                 v = j.get("value") or (j.get("data") or {}).get("value") or {}
                 out = []
                 for block in v.get("data") or []:
