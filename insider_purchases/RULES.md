@@ -114,6 +114,10 @@ All dated 2026-12-29, after the data check and **before any stock or index retur
 7. **Placebo liquidity.** CafeF value is fetched only around events, so on random days value is approximated
    by adjusted close / adjustment factor x volume (factor from the nearest CafeF row). Placebo only.
 8. **Incomplete windows.** A trade whose `E+19` is after the last data date (2026-12-29) is not taken.
+9. **Share subscriptions.** The hand check of 20 random notices found 4 that are ESOP or rights-issue
+   subscriptions, not market purchases. CafeF does not mark them reliably, so the main test keeps them, as
+   registered. Added robustness variant "likely market purchases only": drop records whose `TransactionNote`
+   mentions esop, quyền mua, phát hành or ưu đãi, or whose planned window is under 10 days.
 
 ## Appendix: exact inputs and matching (so the result can be rebuilt from this file)
 

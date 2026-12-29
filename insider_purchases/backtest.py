@@ -13,7 +13,7 @@ from common import DATA, HERE
 
 RES = HERE / "results"
 BAND_CHANGE = pd.Timestamp("2013-01-15")
-BASE = dict(hold=20, cost=0.004, floor=1.0, one_position=True, delisted_loss=False, div_drag=0.0, drop_jumps=False, bench_prev=False)
+BASE = dict(hold=20, cost=0.004, floor=1.0, one_position=True, delisted_loss=False, div_drag=0.0, drop_jumps=False, bench_prev=False, market_only=False)
 
 def band(d):
     return 0.045 if d < BAND_CHANGE else 0.065
@@ -110,6 +110,10 @@ def trade(m, sym, i, p, proxy=False):
 def run(m, events, **kw):
     p = dict(BASE, **kw)
     trades, drops, busy = [], {}, {}
+    if p["market_only"]:                     # amendment 9: drop likely share subscriptions
+        flagged = events.note.fillna("").str.lower().str.contains("esop|quyền mua|phát hành|ưu đãi")
+        short = (pd.to_datetime(events.end) - pd.to_datetime(events.begin)).dt.days < 10
+        events = events[~(flagged | short)]
     for e in events.itertuples():
         i = m.entry_index(e.published, e.time_known)
         if p["one_position"] and i <= busy.get(e.sym, -1):
@@ -203,7 +207,8 @@ def main():
                       ("dividend drag 2%/yr", dict(div_drag=0.02)), ("stuck exits at -100%", dict(delisted_loss=True)),
                       ("floor VND 0.5bn", dict(floor=0.5)), ("floor VND 5bn", dict(floor=5.0)),
                       ("no one-position rule", dict(one_position=False)), ("drop beyond-band moves", dict(drop_jumps=True)),
-                      ("index from previous close", dict(bench_prev=True))]:
+                      ("index from previous close", dict(bench_prev=True)),
+                      ("likely market purchases only", dict(market_only=True))]:
         variants.append((label, stats(run(m, ev, **kw)[0])))
     t["size"] = pd.qcut(t.liq, 3, labels=["small", "mid", "large"])
     for label, col in [("size", t["size"]), ("type", t["type"]), ("year", t.entry.dt.year)]:

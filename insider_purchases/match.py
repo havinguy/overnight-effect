@@ -58,7 +58,8 @@ def plans(sym):
         begin = ms(x["PlanBeginDate"])
         if (x["PlanBuyVolume"] or 0) > 0 and not (x["PlanSellVolume"] or 0) and begin:
             yield dict(sym=sym, name=x["TransactionMan"].strip(), begin=begin.date(), end=ms(x["PlanEndDate"]),
-                       plan_volume=x["PlanBuyVolume"], real_volume=x["RealBuyVolume"], type=insider_type(x))
+                       plan_volume=x["PlanBuyVolume"], real_volume=x["RealBuyVolume"], type=insider_type(x),
+                       note=x.get("TransactionNote") or "")
 
 def main():
     notices = load_notices()
