@@ -88,3 +88,17 @@ Otherwise **KILL**. No tuning, no subset rescue.
 8. VNINDEX open as the market move.
 9. No market adjustment.
 10. Equal weight per date instead of per event.
+
+## Amendment 1 (2026-12-29, before any return was computed)
+
+Data check: VCI's `referencePrice` often keeps the old close on ex-dividend and rights dates, while
+`ceilingPrice` and `floorPrice` are adjusted (example: BMC 2012-04-19, ref 72,000, ceiling 48,300, floor 43,700).
+It can also lag after odd-lot-only days. So, everywhere above, **`ref` means the exchange reference derived
+from ceiling and floor**:
+
+- HOSE on a row: there is a reference R with `floor_to_tick(R*(1+band)) == ceiling` and
+  `ceil_to_tick(R*(1-band)) == floor`. R is the VCI field if it fits, else the fitting tick nearest
+  `(ceiling+floor)/2`. This replaces the ceiling-only formula in "Exchange and ceiling".
+- Not HOSE: R is the VCI field, or `(ceiling+floor)/2` if they differ by more than 0.5%.
+- If a traded row's open or close lies outside its own floor/ceiling, the limits are corrupt (mostly
+  2021-04-12): the row is not HOSE (no event, not in the basket) and R is the VCI field.
