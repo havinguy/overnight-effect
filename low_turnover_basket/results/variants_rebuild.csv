@@ -1,0 +1,16 @@
+variant_independent_rebuild,months,excess_pct_pm,nw_t,first_half_pct,second_half_pct,sharpe_basket,sharpe_vnindex,without_best12_pct,all_four_gates
+cost side 0.001,166,0.587,1.52,1.174,-0.000,1.09,0.61,-0.083,KILL
+cost side 0.002,166,0.537,1.38,1.135,-0.061,1.04,0.61,-0.132,KILL
+cost side 0.003,166,0.487,1.25,1.097,-0.122,0.99,0.61,-0.180,KILL
+trade s+2,166,0.591,1.56,1.128,0.053,1.06,0.61,-0.058,KILL
+settle 2 sessions,166,0.513,1.31,1.113,-0.087,1.02,0.61,-0.170,KILL
+ALT clean >20x spikes,166,0.537,1.38,1.135,-0.061,1.04,0.61,-0.132,KILL
+ALT quarter lag 180d if no pubdate,166,0.539,1.38,1.140,-0.061,1.04,0.61,-0.134,KILL
+ALT quarter lag 45d,166,0.528,1.36,1.117,-0.061,1.03,0.61,-0.142,KILL
+ALT k latest sampled row<=s,166,0.537,1.38,1.135,-0.061,1.04,0.61,-0.132,KILL
+ALT floor 0e+00,166,-0.166,-0.41,0.115,-0.447,1.31,0.61,-0.815,KILL
+ALT floor 5e+08,166,0.567,1.41,1.180,-0.047,1.19,0.61,-0.112,KILL
+ALT floor 3e+09,166,0.522,1.40,1.155,-0.111,0.92,0.61,-0.088,KILL
+ALT floor 1e+10,147,0.740,2.14,1.099,0.387,0.75,0.54,0.098,PASS
+ALT no mid-month delist sale,166,0.538,1.39,1.135,-0.060,1.04,0.61,-0.131,KILL
+ALT no price-limit blocking,166,0.539,1.40,1.130,-0.051,1.05,0.61,-0.124,KILL

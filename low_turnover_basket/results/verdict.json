@@ -1,0 +1,155 @@
+{
+ "verdict": "KILL",
+ "gates": {
+  "1_excess_t_ge_2": false,
+  "2_both_halves_positive": false,
+  "3_sharpe_above_vnindex": true,
+  "4_positive_without_best12": false
+ },
+ "primary": {
+  "variant": "PRIMARY 40bp",
+  "months": 166,
+  "excess_pm": 0.005165848535653348,
+  "nw_t": 1.3145843333386513,
+  "nw_lo": -0.00253625384994707,
+  "nw_hi": 0.012867950921253766,
+  "boot_lo": -0.00282121635750645,
+  "boot_hi": 0.013257886508135993,
+  "first_half": 0.011362218826615837,
+  "second_half": -0.0010305217553091403,
+  "without_best12": -0.0016185698479394457,
+  "cagr": 0.17049507182733792,
+  "cagr_ew": 0.08416030224340498,
+  "cagr_index": 0.10717145163583286,
+  "sharpe": 1.0443659184169372,
+  "sharpe_ew": 0.4571670741222494,
+  "sharpe_index": 0.6138709215097323,
+  "maxdd": -0.27224738806110005,
+  "maxdd_index": -0.4315357551750362,
+  "turnover_pm_oneway": 0.3240894387762915,
+  "buys_failed": 1,
+  "sell_delays": 25,
+  "forced_exits": 0,
+  "writeoffs": 0.0
+ },
+ "first_signal": "2012-12-28",
+ "last_period_end": "2026-11-02",
+ "eligible_min": 48,
+ "eligible_median": 148,
+ "eligible_max": 282,
+ "codes_in_panel": 545,
+ "codes_missing_prices": [
+  {
+   "code": "AGD",
+   "hose_first": "2010-01-07",
+   "hose_last": "2013-08-27"
+  },
+  {
+   "code": "ALP",
+   "hose_first": "2009-01-02",
+   "hose_last": "2014-12-30"
+  },
+  {
+   "code": "BAS",
+   "hose_first": "2009-01-02",
+   "hose_last": "2012-05-02"
+  },
+  {
+   "code": "BTC",
+   "hose_first": "2009-01-02",
+   "hose_last": "2009-06-26"
+  },
+  {
+   "code": "CLP",
+   "hose_first": "2012-11-15",
+   "hose_last": "2014-05-14"
+  },
+  {
+   "code": "DCC",
+   "hose_first": "2009-01-02",
+   "hose_last": "2011-12-14"
+  },
+  {
+   "code": "DVD",
+   "hose_first": "2009-12-22",
+   "hose_last": "2011-09-01"
+  },
+  {
+   "code": "FBT",
+   "hose_first": "2009-01-02",
+   "hose_last": "2013-06-14"
+  },
+  {
+   "code": "FPC",
+   "hose_first": "2009-01-02",
+   "hose_last": "2011-08-10"
+  },
+  {
+   "code": "HT2",
+   "hose_first": "2009-03-26",
+   "hose_last": "2010-04-15"
+  },
+  {
+   "code": "MCV",
+   "hose_first": "2009-01-02",
+   "hose_last": "2012-05-10"
+  },
+  {
+   "code": "NHW",
+   "hose_first": "2010-01-26",
+   "hose_last": "2015-02-24"
+  },
+  {
+   "code": "NKD",
+   "hose_first": "2009-01-02",
+   "hose_last": "2010-12-14"
+  },
+  {
+   "code": "NVN",
+   "hose_first": "2010-03-30",
+   "hose_last": "2015-05-04"
+  },
+  {
+   "code": "PHT",
+   "hose_first": "2009-09-28",
+   "hose_last": "2013-01-23"
+  },
+  {
+   "code": "PME",
+   "hose_first": "2017-11-08",
+   "hose_last": "2021-12-03"
+  },
+  {
+   "code": "RHC",
+   "hose_first": "2009-01-02",
+   "hose_last": "2009-06-19"
+  },
+  {
+   "code": "SBC",
+   "hose_first": "2010-06-02",
+   "hose_last": "2015-02-11"
+  },
+  {
+   "code": "TIC",
+   "hose_first": "2009-10-12",
+   "hose_last": "2017-10-11"
+  },
+  {
+   "code": "TRI",
+   "hose_first": "2009-01-02",
+   "hose_last": "2012-04-09"
+  },
+  {
+   "code": "VTF",
+   "hose_first": "2010-09-24",
+   "hose_last": "2015-12-14"
+  }
+ ],
+ "placebo_retention": 0.6852409638554217,
+ "placebo_share_above_actual_excess": 0.0,
+ "placebo_mean_excess": -0.0017745085041409325,
+ "placebo_p95_excess": 0.0011550021470652626,
+ "sharpe_index_plus_2pct": 0.7143348198681394,
+ "worst_month": -0.17786667418442415,
+ "worst_month_date": "2020-03-02"
+}
