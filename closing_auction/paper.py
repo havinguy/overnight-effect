@@ -130,7 +130,7 @@ def eligible(day, names):
     for s in X.index:
         f = A.DATA / "events" / f"{s}.json"
         if f.exists():
-            if any((e.get("exrightDate") or "")[:10] == f"{later[0]:%Y-%m-%d}" for e in json.loads(f.read_text())):
+            if any(f"{day:%Y-%m-%d}" < (e.get("exrightDate") or "")[:10] <= f"{later[0]:%Y-%m-%d}" for e in json.loads(f.read_text())):
                 exd.add(s)
     X = X[~((X.offex == True) | (X.offex_next == True) | X.index.isin(exd))].dropna(subset=["C", "P1430", "O_next"])
     X["on"] = np.log(X.O_next / X.C)

@@ -87,7 +87,9 @@ def build(P, cal, U):
     for s in X.sym.unique():
         for e in json.loads((DATA / "events" / f"{s}.json").read_text()):
             if e.get("exrightDate"):
-                exd.add((s, pd.Timestamp(e["exrightDate"][:10])))
+                i = cal.searchsorted(pd.Timestamp(e["exrightDate"][:10]))   # non-trading date -> next trading day
+                if i < len(cal):
+                    exd.add((s, cal[i]))
     counts = {"member_stock_days": len(X)}
 
     def drop(mask, why):
@@ -212,6 +214,12 @@ def main():
     X, counts = build(P, cal, U)
 
     G = daily_gains(X)
+    mkt = X.groupby("date").on.mean().reindex(G.index) * 1e4
+    absolute = {"market_overnight_bp": mkt.mean()}
+    for lab, z in (("full", slice(None)), ("first_half", slice(None, len(G) // 2)), ("second_half", slice(len(G) // 2, None))):
+        absolute[f"seller_abs_bp_{lab}"] = (G.U * 1e4 - mkt).iloc[z].mean()   # not market-adjusted
+        absolute[f"buyer_abs_bp_{lab}"] = (G.D * 1e4 + mkt).iloc[z].mean()
+    absolute["days_g_positive"] = (G.g > 0).mean()
     half = len(G) // 2
     main_rows = [stats(G, "main"), stats(G.iloc[:half], "first half"), stats(G.iloc[half:], "second half")]
     s, h1, h2 = main_rows
@@ -263,7 +271,7 @@ def main():
     G.to_csv(OUT / "daily_gains.csv")
     summ = dict(verdict=verdict, checks=checks, start=str(G.index[0].date()), end=str(G.index[-1].date()),
                 names_per_day=float(X.groupby("date").size().mean()), symbols=int(X.sym.nunique()),
-                counts=counts, moves=move_tbl)
+                counts=counts, moves=move_tbl, absolute=absolute)
     (OUT / "summary.json").write_text(json.dumps(summ, indent=1, default=float))
     charts(X, G, rob)
     print(json.dumps(summ, indent=1, default=float))
