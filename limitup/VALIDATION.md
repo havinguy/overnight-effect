@@ -7,6 +7,8 @@ The price effect itself held: the next open was far above the ceiling close in e
 and so were the first 5 and 15 minute prices (tested only on exits from 2023-09-11, pooled). What history does not show is that your order gets that price. The earlier
 [PASS](REPORT.md) stands as a test of daily prices; it is not enough to plan position sizes on.
 
+Added later the same day: at VND 40-50m the fill test is partly passed; see [FILL_SMALL.md](FILL_SMALL.md).
+
 ## Scorecard
 
 | question | verdict | key number |
