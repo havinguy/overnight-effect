@@ -3,7 +3,7 @@ import json
 import numpy as np
 import pandas as pd
 from common import DATA, ROOT
-from panel import load, vci, capital_rows, DATA_CAP
+from panel import load, prices, capital_rows, DATA_CAP
 from study import build
 
 P = load()
@@ -18,7 +18,7 @@ out["delisted_from_hose_in_panel"] = len(dead)
 # 1. VCI volume and price moves against HOSE's own unadjusted record
 vol_n = vol_ok = ret_n = ret_ok = 0
 for c in P["codes"]:
-    p = vci(DATA / "vci" / f"{c}.json")
+    p = prices(c, DATA)
     h = json.load(open(DATA / "hose" / f"{c}.json"))
     for half in h["halves"].values():
         rows = sorted(half["rows"], key=lambda r: r["date"])

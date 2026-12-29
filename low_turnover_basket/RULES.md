@@ -83,3 +83,8 @@ corporate actions; raw/adjusted factor from a sample dated <= s; every filter us
 - Shares in the turnover ratio are the count known at s, applied to the whole 60-session window.
 - Before 2013-01-15 HOSE's limit was +/-5%, so the blocking threshold is 4.5% there.
 - The raw/adjusted factor k at s is applied to the whole liquidity window. Half-year samples are dated by their last session.
+
+**2026-12-29, later the same day, still before any return was computed** (only `check_data.py` had run):
+- Vietcap has no series for 36 of the 566 codes with HOSE history. 20 of them never cleared VND 1bn median value in any HOSE
+  half-year sample from 2012, so they cannot be selected. For the other 16, CafeF's daily history is used (its adjusted close,
+  matched volume, and open/high/low scaled by that day's adjusted/raw ratio). Any still without data are listed in REPORT.md.

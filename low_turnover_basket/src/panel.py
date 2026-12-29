@@ -21,6 +21,28 @@ def vci(path):
     return df[~df.index.duplicated(keep="last")].sort_index()
 
 
+def cafef(path):
+    """Adjusted OHLCV in VND from CafeF rows (open/high/low scaled by the day's adjusted/raw close ratio)."""
+    rows = [x for x in json.load(open(path)) if x.get("GiaDongCua") and x.get("GiaDieuChinh")]
+    if not rows:
+        return None
+    idx = pd.to_datetime([x["Ngay"] for x in rows], format="%d/%m/%Y")
+    f = np.array([x["GiaDieuChinh"] / x["GiaDongCua"] for x in rows])
+    col = lambda key: np.array([x.get(key) or x["GiaDongCua"] for x in rows], float) * f * 1000
+    df = pd.DataFrame({"o": col("GiaMoCua"), "h": col("GiaCaoNhat"), "l": col("GiaThapNhat"), "c": col("GiaDongCua"),
+                       "v": np.array([x.get("KhoiLuongKhopLenh") or 0 for x in rows], float)}, index=idx)
+    return df[~df.index.duplicated(keep="last")].sort_index()
+
+
+def prices(code, data):
+    if (data / "vci" / f"{code}.json").exists():
+        p = vci(data / "vci" / f"{code}.json")
+        if p is not None:
+            return p
+    f = data / "cafef" / f"{code}.json"
+    return cafef(f) if f.exists() else None
+
+
 def capital_rows(code, data):
     """[(period_end, public_date, shares)] ascending by period end; bad values cleaned with past values only."""
     rows = {}
@@ -70,7 +92,7 @@ def load(data: Path = DATA, end: str = DATA_CAP):
         h = json.load(open(hf))
         if not h["total"] or h["first"] > end:
             continue
-        p = vci(data / "vci" / f"{c}.json") if (data / "vci" / f"{c}.json").exists() else None
+        p = prices(c, data)
         if p is not None:
             p = p[p.index <= end]
         if p is None or p.empty:

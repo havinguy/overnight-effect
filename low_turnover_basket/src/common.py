@@ -9,7 +9,7 @@ UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like
       "Chrome/136.0.0.0 Safari/537.36")
 # seconds between requests per host (trading.vietcap.com.vn robots.txt asks Crawl-delay: 10)
 DELAY = {"trading.vietcap.com.vn": 10.0, "iq.vietcap.com.vn": 3.0, "api.hsx.vn": 0.3,
-         "cafef.vn": 3.0, "apiweb.cafef.vn": 3.0}
+         "cafef.vn": 2.0, "apiweb.cafef.vn": 3.0}
 HEAD = {"api.hsx.vn": {"Referer": "https://www.hsx.vn/"},
         "trading.vietcap.com.vn": {"Referer": "https://trading.vietcap.com.vn/", "Origin": "https://trading.vietcap.com.vn"},
         "iq.vietcap.com.vn": {"Referer": "https://trading.vietcap.com.vn/", "Origin": "https://trading.vietcap.com.vn"},
