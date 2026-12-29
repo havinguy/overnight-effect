@@ -7,21 +7,28 @@ Under the rule in [VALIDATION_PLAN.md](VALIDATION_PLAN.md), committed first, one
 **not concrete**. That is not the same as "false". It means history cannot yet separate it from
 a good pick among many tries. "Not provable yet" is the honest reading.
 
+**Correction after review:** my registered test reused the same random draws for before- and after-holiday
+cells, which made it too lenient. Drawn independently, adjusted p is **0.33** on VN-Index (still against)
+and **0.061** on VN30F (no longer "would support"). The verdict is unchanged but depends on the statistic:
+scaling each window by its year's volatility gives 0.083 on VN-Index, which would read "partly".
+Both are post-hoc (`q3_diagnostic_posthoc.csv`) and do not replace the registered figures.
+
 ## Scorecard
 | Question | Result | Reading |
 |---|---|---|
 | Q1 VN-Index Tets 2001-2012 (before Truong's sample) | excess +243 bp, p = 0.052, n=12 | supports |
 | Q1 Tet 2025-26 only | VN30F +210 bp excess, p = 0.13, n=2 | unanswerable |
-| Q2 Five other Asian markets | pooled +91 bp (CI +28 to +155); 2 of 5 markets at p <= 0.10 | inconclusive |
-| Q3 Selection, VN-Index 2001-2026 | adjusted p = 0.14 | **against** |
-| Q3 Selection, VN30F 2018-2026 (secondary) | adjusted p = 0.023 | would support |
+| Q2 Five other Asian markets | pooled +91 bp (CI +28 to +155); 2 of 5 markets at p <= 0.10 (Hong Kong 0.106, a near miss) | inconclusive |
+| Q3 Selection, VN-Index 2001-2026 | adjusted p = 0.14 (corrected: 0.33) | **against** |
+| Q3 Selection, VN30F 2018-2026 (secondary) | adjusted p = 0.023 (corrected: 0.061) | borderline |
 | Q4a Tet vs other long holidays | +181 bp over their average, p = 0.008 | supports |
 | Q4b Same calendar weeks, other years | +271 vs +62 bp, p = 0.003 (20 of 26 years testable) | supports |
-| Q4c Control for prior 20-day return | Tet +220 bp, t = 3.7 | supports |
-| Q6 Closures known before entry | no counterexample in 2018-2026 | supports (mostly secondary) |
+| Q4c Control for prior 20-day return | Tet +217 bp, t = 3.7 | supports |
+| Q6 Closures known before entry | no counterexample in 2018-2026; 2018-2023 not checked at source | supports, weakly sourced |
 
 ## What supports it
-- Positive on VN-Index before 2012, 2013-2024 (+205 bp, p = 0.002) and 2025-26.
+- Positive on VN-Index before 2012, 2013-2024 (+205 bp, p = 0.002) and 2025-26. In 2001 the index traded
+  three days a week with a 2% limit; post-hoc, 2002-2012 alone gives +190 bp, p = 0.07 (reviewer's run).
 - Unlike 30 April (+69 bp excess), New Year (+53) or Hung Kings (-109). 2 September is the
   nearest (+151, p = 0.03 unadjusted).
 - Present after both rising (+180) and falling (+283) months, so it is not momentum.
@@ -29,12 +36,13 @@ a good pick among many tries. "Not provable yet" is the honest reading.
 
 ## What weakens it
 - **Selection (Q3).** The strongest of 50 cells on VN-Index is Tet with 3 sessions (adjusted p = 0.12),
-  so even the best cell does not clear the bar. A weakness of the test itself: the volatile early years
-  widen the placebo, which makes it stricter on the long series. It was fixed beforehand, so it stands.
+  so even the best cell does not clear the bar. Volatility differs a lot between years, which this
+  statistic ignores; that is why the year-scaled version above reads differently.
 - **Shrinkage.** On VN-Index the 50 cells differ no more than noise would produce, so empirical-Bayes
-  shrinkage pulls Tet all the way to the grid average: **+49 bp**, not +224. On VN30F it gives +162 bp
+  shrinkage pulls Tet all the way to the grid average: **+49 bp**, not +224. This may be partly an
+  artefact: the method assumes independent cells, and these overlap, which understates how much they differ. On VN30F it gives +162 bp
   (95% +27 to +296). After published anomaly decay (26% out of sample, 58% after publication):
-  +20 to +120 bp. These are rough; the cells overlap and are not independent.
+  +20 to +120 bp. These are rough.
 - **Fading elsewhere.** Other markets: +132 bp pooled to 2012, **+15 bp since 2013** (CI -68 to +94).
   Since 2013 no market is individually distinguishable from zero.
 - Vietnam has not faded so far, but its recent years are the ones the idea was drawn from.
@@ -85,20 +93,23 @@ Every 2018-2026 Tet closure was fixed by a government or exchange notice dated b
 
 ## What live evidence would settle it
 Judge each forward Tet by VN30F 5-session net return minus that year's ordinary-window average.
-Tets needed to detect it (one-sided 5%, 80% power; `results/validation/forward_sample_size.csv`):
+Tets needed to detect it (one-sided 5%, 80% power, normal approximation, so optimistic at very small n;
+`results/validation/forward_sample_size.csv`):
 
-| True excess | Using 2013-2026 VN-Index noise | Using VN30F 2018-2026 noise |
-|---|---|---|
-| 313 bp (the headline) | 2 | 3 |
-| 160 bp (shrunk VN30F) | 7 | 11 |
-| 50 bp (shrunk VN-Index) | 69 | 105 |
+| True excess | Noise: VN-Index 2013-2026 | VN30F 2018-2026 | VN-Index 2001-2026 |
+|---|---|---|---|
+| 313 bp (the headline) | 2 | 3 | 8 |
+| 160 bp (shrunk VN30F) | 7 | 11 | 27 |
+| 50 bp (shrunk VN-Index) | 69 | 105 | 277 |
 
-So a large effect could be confirmed or doubted by about 2029-2033. A small one never will be, on
-one trade a year. Tet 2027 alone settles nothing, whichever way it goes.
+So only a large effect in calm years could be judged soon: after 2-3 Tets (2028-2029), or about 7-11
+(2033-2037) if the true excess is near 160 bp. A small one never will be, on one trade a year. Tet 2027
+alone settles nothing, whichever way it goes.
 
 ## Every cut run
 `results/validation/`: `q1_out_of_sample`, `q2_markets` (all / to 2012 / 2013 on), `q2_pooled`,
 `q2_excess_by_year_bp`, `q3_grid_vnindex`, `q3_grid_vn30f` (all 50 cells each), `q3_shrink_*`,
-`q4a_*`, `q4b_same_weeks`, `q4c_ols`, `q4c_split`, `q5_*`, `q6_announcements`, `forward_sample_size`.
+`q3_diagnostic_posthoc`, `q4a_*`, `q4b_same_weeks`, `q4c_ols`, `q4c_split`, `q5_*`, `q6_announcements`, `forward_sample_size`.
 Code: `validate.py`. Departures from the plan: Q4b could not test 6 of 26 years (no same-date window
-free of a Tet period). Other markets are Yahoo daily closes, single source, not cross-checked.
+free of a Tet period), and its
+candidates are few and repeated (some years have 1-2), so its p = 0.003 is less precise than it looks. Other markets are Yahoo daily closes, single source, not cross-checked.

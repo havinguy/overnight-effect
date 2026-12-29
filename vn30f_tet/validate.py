@@ -191,7 +191,8 @@ def main():
         eb = e.mean() + w * (tet.excess_bp - e.mean())
         sd = np.sqrt(w) * tet.placebo_sd_bp
         save([dict(sample=label, raw_excess_bp=tet.excess_bp, grid_mean_bp=e.mean(), tau_bp=np.sqrt(tau2), weight=w,
-                   shrunk_excess_bp=eb, lo95_bp=eb - 1.96 * sd, hi95_bp=eb + 1.96 * sd,
+                   shrunk_excess_bp=eb, lo95_bp=eb - 1.96 * sd if tau2 > 0 else np.nan,  # no interval if tau floors at 0
+                   hi95_bp=eb + 1.96 * sd if tau2 > 0 else np.nan,
                    after_26pct_decay_bp=eb * .74, after_58pct_decay_bp=eb * .42)], f"q3_shrink_{label}")
 
     # Q4a
@@ -282,6 +283,34 @@ def main():
           for k in (1, 2, 3, 5)], "q5_limit_down")
 
 
+def q3_diagnostic():
+    """POST-HOC, after review. The registered draws give a holiday's pre and post cells identical uniforms (their
+    placebo draws are perfectly correlated, so 50 cells act like fewer). Also: windows scaled by their year's sd."""
+    vni = series_from_close(run.load("VNINDEX"))
+    rows = []
+    for label, sr, years in (("vnindex", vni, range(2001, 2027)), ("vn30f", futures_series(run.Market()), range(2018, 2027))):
+        base = {k: cell(sr, *k, years)
+                for k in ((hol, h, side) for hol in HOLIDAYS for h in (1, 2, 3, 5, 10) for side in ("pre", "post"))}
+        for method, scale, indep in (("registered", False, False), ("independent pre/post", False, True),
+                                     ("year-scaled + independent", True, True)):
+            zs, obs_z = [], {}
+            keys = sorted({(k[0], k[2]) for k in base})
+            rng = np.random.default_rng(SEED)
+            per = {key: {y: rng.random(N) for y in range(1986, 2028)} for key in keys} if indep else None
+            shared = uniforms()
+            for (hol, h, side), (obs, pools, yrs) in base.items():
+                if scale:
+                    obs = np.array([(o - p.mean()) / p.std() for o, p in zip(obs, pools)])
+                    pools = [(p - p.mean()) / p.std() for p in pools]
+                sets = draws(pools, yrs, per[(hol, side)] if indep else shared)
+                zs.append((sets - sets.mean()) / sets.std())
+                obs_z[(hol, h, side)] = (obs.mean() - sets.mean()) / sets.std()
+            maxz = np.max(zs, axis=0)
+            z = obs_z[("Tet", 5, "pre")]
+            rows.append(dict(sample=label, method=method, tet5_z=z, p_adj=(1 + (maxz >= z).sum()) / (N + 1)))
+    save(rows, "q3_diagnostic_posthoc")
+
+
 def forward_sample_size():
     """Description only: future Tets needed to detect an excess of a given size (one-sided 5%, 80% power)."""
     vni = series_from_close(run.load("VNINDEX"))
@@ -298,4 +327,5 @@ def forward_sample_size():
 
 if __name__ == "__main__":
     main()
+    q3_diagnostic()
     forward_sample_size()
