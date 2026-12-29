@@ -1,0 +1,17 @@
+symbols_loaded,1751.0000
+events,22838.0000
+symbols_with_events,466.0000
+censored,0.0000
+lost_-100pct,2.0000
+exit_not_next_session,25.0000
+ex_date_exits,105.0000
+no_market_value,14.0000
+abs_H_over_25pct,5.0000
+mean_H_bp,244.9415
+median_H_bp,215.3846
+mean_market_bp,24.6575
+median_x_bp,185.3520
+share_x_positive,0.8130
+share_open_above_close,0.7713
+share_open_below_close,0.0951
+placebo_n,248847.0000
