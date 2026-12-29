@@ -83,3 +83,5 @@ connection, no orders. If KILL: none of these.
 ## Amendments
 - 2026-12-29, before any result was computed: in condition 4 the ordinary windows are those of the
   same calendar years that **exit before 2017-08-10**.
+- 2026-12-29, before any result was computed: VCI's VN-Index starts 2004-01-05. Earlier bars
+  (from 2000-07-28) come from CafeF's price-history endpoint, checked against VCI on 2004.
