@@ -54,7 +54,7 @@ It also showed the verdict is close to the line. These are **post hoc** and do n
 |---|---|---|
 | Ignore the 5-minute fill (n 433) | 2.26 | breaks the data rule; changes the threshold window |
 | Previous close from `VN30F1M` on roll days | 2.03 | compares two different contracts |
-| Treat bar stamps as bar ends | 2.03 | the data support start stamps (a 13:00 bar exists, last heavy minute 14:29) |
+| Take the signal price at 13:59, not 14:00 | 2.03 | the rule says the price as of 14:00 |
 | Enter at the 14:01 open | 1.89 | slower, more realistic fill |
 | Enter at the 14:05 open | 1.80 | slower fill; second half +0.2 bp |
 
