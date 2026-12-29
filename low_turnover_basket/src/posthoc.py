@@ -47,6 +47,25 @@ if __name__ == "__main__":
     e, b = m["ew"].to_numpy()[idx], basket[idx]
     e, b = e - e.mean(1, keepdims=True), b - b.mean(1, keepdims=True)
     out["beta_boot_ci95"] = np.percentile((e * b).sum(1) / (e * e).sum(1), [2.5, 97.5]).tolist()
+    for name, x in (("first_half", m["excess"][:half]), ("second_half", m["excess"][half:])):
+        mean, se, _ = nw_t(x)
+        out[name] = {"months": len(x), "mean": float(mean), "nw_ci95": [float(mean - 1.96 * se), float(mean + 1.96 * se)],
+                     "from": str(m["trade"].iloc[x.index[0]].date()), "to": str(m["end"].iloc[x.index[-1]][:10])}
+    for name, part in (("first_half", m.iloc[:half]), ("second_half", m.iloc[half:])):
+        out[name]["compound_a_year"] = {k: float(np.prod(1 + part[k]) ** (12 / len(part)) - 1) for k in ("basket", "ew", "index")}
+    # difference between the halves: regression of the monthly excess on a second-half dummy, Newey-West lag 4
+    y = m["excess"].to_numpy()
+    X = np.c_[np.ones(len(y)), (np.arange(len(y)) >= half).astype(float)]
+    b = np.linalg.lstsq(X, y, rcond=None)[0]
+    g = X * (y - X @ b)[:, None]
+    S = g.T @ g
+    for L in range(1, 5):
+        G = g[L:].T @ g[:-L]
+        S += (1 - L / 5) * (G + G.T)
+    bread = np.linalg.inv(X.T @ X)
+    se = float(np.sqrt((bread @ S @ bread)[1, 1]))
+    out["second_minus_first"] = {"mean": float(b[1]), "nw_t": float(b[1] / se), "nw_ci95": [float(b[1] - 1.96 * se), float(b[1] + 1.96 * se)]}
+    out["basket_vol_over_ew_vol"] = float(m["basket"].std() / m["ew"].std())
     out["no_writeoff"] = no_writeoff()
     (ROOT / "results" / "posthoc.json").write_text(json.dumps(out, indent=1))
     print(json.dumps(out, indent=1))
