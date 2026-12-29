@@ -71,7 +71,7 @@ def universe(P, cal):
 def build(P, cal, U):
     """Stock-day table of eligible observations, plus exclusion counts."""
     nxt = dict(zip(cal[:-1], cal[1:]))
-    P = P.set_index(["sym", "date"], drop=False)
+    P = P.set_index(["sym", "date"], drop=False).rename_axis([None, None])
     mem = pd.Series(False, index=P.index)
     per = P.date.dt.to_period("M")
     for m, names in U.items():
@@ -190,7 +190,7 @@ def size_tercile(X):
         r = json.loads((DATA / "stats" / f"{s}.json").read_text())
         ser = {pd.Timestamp(f"{x['year']}-{q_end[int(x['quarter'])]}"): x["marketCap"]
                for x in r if x.get("quarter") in (1, 2, 3, 4) and x.get("marketCap")}
-        mc[s] = pd.Series(ser, dtype=float).sort_index()
+        mc[s] = pd.Series(list(ser.values()), index=pd.DatetimeIndex(list(ser.keys())), dtype=float).sort_index()
     cache = {}
 
     def get(s, d):
