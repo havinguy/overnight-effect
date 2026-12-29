@@ -235,7 +235,7 @@ def main() -> None:
             "mean_H_bp": gross.mean() * 1e4, "median_H_bp": gross.median() * 1e4, "mean_market_bp": e.m.mean() * 1e4,
             "median_x_bp": e.x.median() * 1e4, "share_x_positive": (e.x > 0).mean(),
             "share_open_above_close": (e.H > 0).mean(), "share_open_below_close": (e.H < 0).mean(),
-            "placebo_n": len(p)}
+            "placebo_n": len(p), "x_p01_bp": e.x.quantile(0.01) * 1e4, "x_p05_bp": e.x.quantile(0.05) * 1e4}
     pd.Series(diag).to_csv(OUT / "diagnostics.csv", header=False, float_format="%.4f")
     e.to_csv(SNAP / "events.csv", index=False)
     charts(res, e)
