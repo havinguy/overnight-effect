@@ -1,0 +1,6 @@
+# third-party market data and files that embed it: rebuild with `python3 backtest.py --fetch`
+data/
+out/daily_futures.csv
+out/daily_index.csv
+*.zip
+__pycache__/
