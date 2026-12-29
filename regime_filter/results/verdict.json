@@ -1,0 +1,42 @@
+{
+  "verdict": "KILL",
+  "rules_sha256": "d34615426717dfae50c8b08b6d0239be2505ce8f0a19d456a95c77176cf83dfc",
+  "test_start": "2018-08-03",
+  "test_end": "2026-11-17",
+  "test_days": 2070,
+  "half_split": "2022-09-23",
+  "checks": {
+    "1_sharpe_above_buy_hold": {
+      "strategy": 0.059174385031112504,
+      "benchmark": 0.47174796992544016,
+      "pass": false
+    },
+    "2_drawdown_25pct_smaller": {
+      "strategy": -0.4184830106527363,
+      "benchmark": -0.40342934899939276,
+      "reduction": -0.03731424520967663,
+      "pass": false
+    },
+    "3a_smaller_drawdown_first_half": {
+      "strategy": -0.2534941861500307,
+      "benchmark": -0.3568118176230102,
+      "pass": true
+    },
+    "3b_smaller_drawdown_second_half": {
+      "strategy": -0.25009181706692885,
+      "benchmark": -0.24927965752860837,
+      "pass": false
+    },
+    "4a_futures_smaller_drawdown": {
+      "strategy": -0.39351604785637717,
+      "benchmark": -0.39696817581681276,
+      "pass": true
+    },
+    "4b_futures_sharpe_not_lower": {
+      "strategy": 0.15063333693077466,
+      "benchmark": 0.6183604737500499,
+      "pass": false
+    }
+  },
+  "negative_control_states_changed": 287
+}

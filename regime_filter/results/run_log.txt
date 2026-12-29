@@ -1,0 +1,118 @@
+{
+  "verdict": "KILL",
+  "rules_sha256": "d34615426717dfae50c8b08b6d0239be2505ce8f0a19d456a95c77176cf83dfc",
+  "test_start": "2018-08-03",
+  "test_end": "2026-11-17",
+  "test_days": 2070,
+  "half_split": "2022-09-23",
+  "checks": {
+    "1_sharpe_above_buy_hold": {
+      "strategy": 0.059174385031112504,
+      "benchmark": 0.47174796992544016,
+      "pass": false
+    },
+    "2_drawdown_25pct_smaller": {
+      "strategy": -0.4184830106527363,
+      "benchmark": -0.40342934899939276,
+      "reduction": -0.03731424520967663,
+      "pass": false
+    },
+    "3a_smaller_drawdown_first_half": {
+      "strategy": -0.2534941861500307,
+      "benchmark": -0.3568118176230102,
+      "pass": true
+    },
+    "3b_smaller_drawdown_second_half": {
+      "strategy": -0.25009181706692885,
+      "benchmark": -0.24927965752860837,
+      "pass": false
+    },
+    "4a_futures_smaller_drawdown": {
+      "strategy": -0.39351604785637717,
+      "benchmark": -0.39696817581681276,
+      "pass": true
+    },
+    "4b_futures_sharpe_not_lower": {
+      "strategy": 0.15063333693077466,
+      "benchmark": 0.6183604737500499,
+      "pass": false
+    }
+  },
+  "negative_control_states_changed": 287
+}
+              variant  market  sharpe  max_dd   cagr  switches  time_in_cash  max_dd_h1  max_dd_h2  round_trips   vol
+      base:jump_model VNINDEX   0.059  -0.418 -0.001        21         0.506     -0.253     -0.250           10 0.139
+        base:buy_hold VNINDEX   0.472  -0.403  0.075         0         0.000     -0.357     -0.249            0 0.192
+           base:ma200 VNINDEX   0.552  -0.166  0.068        54         0.377     -0.144     -0.166           27 0.136
+      base:jump_model VN30F1M   0.151  -0.394  0.011        21         0.506     -0.271     -0.215           10 0.151
+        base:buy_hold VN30F1M   0.618  -0.397  0.120         0         0.000     -0.397     -0.255            0 0.224
+           base:ma200 VN30F1M   0.775  -0.178  0.113        54         0.377     -0.178     -0.161           27 0.153
+    delay2:jump_model VNINDEX   0.118  -0.364  0.007        19         0.501     -0.215     -0.236            9 0.139
+         delay2:ma200 VNINDEX   0.400  -0.217  0.047        54         0.377     -0.146     -0.217           27 0.138
+    delay2:jump_model VN30F1M   0.173  -0.362  0.015        19         0.501     -0.249     -0.208            9 0.151
+    delay5:jump_model VNINDEX  -0.024  -0.367 -0.013        29         0.513     -0.241     -0.241           14 0.136
+         delay5:ma200 VNINDEX   0.430  -0.286  0.052        54         0.377     -0.143     -0.278           27 0.143
+    delay5:jump_model VN30F1M   0.143  -0.306  0.010        29         0.513     -0.243     -0.210           14 0.148
+    cost20:jump_model VNINDEX   0.078  -0.408  0.001        21         0.506     -0.249     -0.246           10 0.139
+      cost20:buy_hold VNINDEX   0.472  -0.403  0.075         0         0.000     -0.357     -0.249            0 0.192
+         cost20:ma200 VNINDEX   0.600  -0.165  0.075        54         0.377     -0.143     -0.165           27 0.136
+    cost60:jump_model VNINDEX   0.041  -0.429 -0.004        21         0.506     -0.258     -0.255           10 0.138
+      cost60:buy_hold VNINDEX   0.471  -0.403  0.075         0         0.000     -0.357     -0.249            0 0.192
+         cost60:ma200 VNINDEX   0.503  -0.179  0.061        54         0.377     -0.154     -0.179           27 0.136
+      fixed_penalty_0 VNINDEX   0.010  -0.262 -0.005       114         0.538     -0.210     -0.197           57 0.111
+      fixed_penalty_0 VN30F1M   0.451  -0.184  0.049       114         0.538     -0.131     -0.184           57 0.124
+      fixed_penalty_5 VNINDEX  -0.162  -0.378 -0.027        38         0.540     -0.158     -0.316           19 0.121
+      fixed_penalty_5 VN30F1M   0.102  -0.350  0.005        38         0.540     -0.178     -0.313           19 0.137
+     fixed_penalty_15 VNINDEX  -0.068  -0.274 -0.016        28         0.557     -0.190     -0.274           14 0.122
+     fixed_penalty_15 VN30F1M   0.052  -0.265 -0.002        28         0.557     -0.207     -0.261           14 0.136
+     fixed_penalty_35 VNINDEX   0.125  -0.290  0.008        17         0.569     -0.179     -0.290            8 0.129
+     fixed_penalty_35 VN30F1M   0.284  -0.282  0.030        17         0.569     -0.178     -0.282            8 0.140
+     fixed_penalty_50 VNINDEX   0.277  -0.247  0.029        13         0.519     -0.178     -0.241            6 0.138
+     fixed_penalty_50 VN30F1M   0.336  -0.231  0.040        13         0.519     -0.209     -0.227            6 0.150
+     fixed_penalty_70 VNINDEX   0.295  -0.310  0.032        11         0.481     -0.186     -0.234            5 0.141
+     fixed_penalty_70 VN30F1M   0.454  -0.267  0.060        11         0.481     -0.209     -0.201            5 0.156
+    fixed_penalty_100 VNINDEX   0.208  -0.323  0.020        11         0.503     -0.233     -0.181            5 0.142
+    fixed_penalty_100 VN30F1M   0.243  -0.285  0.026        11         0.503     -0.235     -0.164            5 0.153
+    fixed_penalty_150 VNINDEX   0.075  -0.359  0.002         5         0.612     -0.233     -0.244            2 0.122
+    fixed_penalty_150 VN30F1M   0.176  -0.312  0.014         5         0.612     -0.225     -0.205            2 0.126
+vn30_index:jump_model    VN30   0.126  -0.390  0.008        21         0.486     -0.259     -0.202           10 0.148
+  vn30_index:buy_hold    VN30   0.546  -0.425  0.095         0         0.000     -0.425     -0.175            0 0.204
+     vn30_index:ma200    VN30   0.685  -0.171  0.094        54         0.352     -0.153     -0.171           27 0.147
+      vs  block_days  sharpe_diff  ci_2.5  ci_97.5  share_below_zero
+buy_hold          20       -0.413  -0.993    0.211             0.907
+buy_hold          60       -0.413  -0.951    0.173             0.924
+   ma200          20       -0.493  -0.942   -0.063             0.987
+   ma200          60       -0.493  -0.961   -0.014             0.978
+ year  days  jump_model_return  jump_model_max_dd  fut_jump_model_return  buy_hold_return  buy_hold_max_dd  fut_buy_hold_return  ma200_return  ma200_max_dd  fut_ma200_return  jm_time_in_cash
+ 2018   105              0.000              0.000                  0.000           -0.066           -0.132               -0.091         0.000         0.000             0.000            1.000
+ 2019   250              0.000              0.000                  0.000            0.077           -0.072                0.042        -0.059        -0.116            -0.024            1.000
+ 2020   252              0.086             -0.015                  0.097            0.149           -0.335                0.462         0.202        -0.058             0.259            0.917
+ 2021   250             -0.010             -0.168                 -0.028            0.357           -0.143                0.411         0.357        -0.143             0.411            0.432
+ 2022   249             -0.178             -0.200                 -0.172           -0.328           -0.403               -0.306        -0.078        -0.096            -0.062            0.614
+ 2023   249             -0.111             -0.174                 -0.076            0.122           -0.174                0.159        -0.038        -0.156             0.022            0.498
+ 2024   250              0.007             -0.135                  0.033            0.121           -0.089                0.137         0.072        -0.089             0.112            0.120
+ 2025   249              0.291             -0.181                  0.410            0.409           -0.181                0.539         0.305        -0.105             0.434            0.185
+ 2026   216             -0.032             -0.164                 -0.077           -0.032           -0.164               -0.077        -0.100        -0.166            -0.092            0.000
+       cut                             test  states_unchanged signal_unchanged
+2018-08-02                         truncate              True             True
+2018-08-02                         scramble              True             True
+2019-08-02                         truncate              True             True
+2019-08-02                         scramble              True             True
+2022-09-22                         truncate              True             True
+2022-09-22                         scramble              True             True
+2025-04-11                         truncate              True             True
+2025-04-11                         scramble              True             True
+2026-10-07                         truncate              True             True
+2026-10-07                         scramble              True             True
+2025-06-30                         truncate              True             True
+2025-06-30                         scramble              True             True
+2025-07-01                         truncate              True             True
+2025-07-01                         scramble              True             True
+2022-09-22 negative control (leaky scaling)             False             None
+5      11
+15     14
+35     18
+50     15
+70     33
+100     9
+Name: count, dtype: int64
