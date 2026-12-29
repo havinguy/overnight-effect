@@ -62,3 +62,4 @@ Break timing and cause are not identified. Pre-2022 futures opens are unverifiab
 - Forward validation of the Monday futures candidate: first checkpoint at 30 forward Mondays.
 - Primary-source confirmation of the settlement rules (VSD decision text).
 - Data-source continuity after the vnstock sunset: user decision (HARD STOP).
+- Separate study, 2026-12-29: late-day momentum on VN30 futures is KILLED (net +7.3 bp a trade, t 1.956 < 2.0; C34; results/lastday_momentum/REPORT.md). It does not change any overnight-study claim.
