@@ -1,7 +1,7 @@
 # Limit-up exit rule on HOSE: **PASS**
 
 **Rule.** If a stock you already hold closes at its daily ceiling and you want out, do not sell at that close.
-Sell at the next open. Paper only; rules fixed in [RULES.md](RULES.md) before any return was computed.
+Sell at the next open. **Read [VALIDATION.md](VALIDATION.md) before relying on this: the fill at the open is not established.** Paper only; rules fixed in [RULES.md](RULES.md) before any return was computed.
 
 ## Main result
 
