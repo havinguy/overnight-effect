@@ -35,12 +35,16 @@ def cafef(path):
 
 
 def prices(code, data):
-    if (data / "vci" / f"{code}.json").exists():
-        p = vci(data / "vci" / f"{code}.json")
-        if p is not None:
-            return p
-    f = data / "cafef" / f"{code}.json"
-    return cafef(f) if f.exists() else None
+    p = vci(data / "vci" / f"{code}.json") if (data / "vci" / f"{code}.json").exists() else None
+    if p is None:
+        f = data / "cafef" / f"{code}.json"
+        p = cafef(f) if f.exists() else None
+    if p is None:
+        return None
+    p = p[p["c"] > 0]                                     # vendor placeholder rows with price 0 are not prices
+    for k in "ohl":
+        p.loc[~(p[k] > 0), k] = p["c"]
+    return p if len(p) else None
 
 
 def capital_rows(code, data):

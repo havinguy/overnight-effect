@@ -34,13 +34,14 @@ def main():
         for s in signals:
             u = el[s] if universe is None else universe[s]
             if quarterly and held is not None and P["cal"][s].month % 3:
+                out[s] = None                      # keep the holdings; the month is still measured
                 continue
             out[s] = held = select(F[s], codes, u, n, signal)
         return out
 
     def ew(universe=None, quarterly=False):
-        return {s: [int(j) for j in (el[s] if universe is None else universe[s])] for s in signals
-                if not quarterly or P["cal"][s].month % 3 == 0 or s == signals[0]}
+        return {s: [int(j) for j in (el[s] if universe is None else universe[s])]
+                if not quarterly or P["cal"][s].month % 3 == 0 or s == signals[0] else None for s in signals}
 
     variants, series = [], {}
 

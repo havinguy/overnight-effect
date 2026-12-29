@@ -1,0 +1,16 @@
+{
+ "beta_to_equal_weight": 0.5478796334783883,
+ "up_months": 93,
+ "excess_up_months": -0.014404537634408599,
+ "down_months": 73,
+ "excess_down_months": 0.030097931506849314,
+ "second_half_starts": "2019-12-02",
+ "first_half_t": 3.365053619879278,
+ "second_half_t": -0.16033011095918512,
+ "excess_2022_sum": 0.5341940000000001,
+ "excess_all_sum": 0.8575269999999999,
+ "sharpe_minus_vnindex_boot_ci95": [
+  0.09951422542749223,
+  0.7753632766224322
+ ]
+}

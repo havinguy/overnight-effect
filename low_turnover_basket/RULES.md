@@ -88,3 +88,9 @@ corporate actions; raw/adjusted factor from a sample dated <= s; every filter us
 - Vietcap has no series for 36 of the 566 codes with HOSE history. 20 of them never cleared VND 1bn median value in any HOSE
   half-year sample from 2012, so they cannot be selected. For the other 16, CafeF's daily history is used (its adjusted close,
   matched volume, and open/high/low scaled by that day's adjusted/raw ratio). Any still without data are listed in REPORT.md.
+
+**2026-12-29, AFTER a first set of returns had been seen** (run 1: KILL, kept in `results/variants_run1_prefix.csv`). Two code bugs,
+no parameter or rule changed:
+- Vietcap has placeholder rows with close = 0 (mostly 2016-08-12 and 2018-07-23). They made -100% and +infinity daily returns. Rows with
+  no positive close are now treated as no data (the position is carried at its last price).
+- The quarterly robustness variant reported quarterly periods as monthly ones. It now trades quarterly and is measured monthly.

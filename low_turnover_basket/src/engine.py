@@ -81,7 +81,7 @@ def simulate(P, targets, cost_rt=0.004, lag=1, buy_delay=0):
     last_trade = np.array([np.flatnonzero(V[:, j] > 0).max(initial=-1) for j in range(n)])
     lasthose = np.array([cal.searchsorted(meta[c]["last"], side="right") - 1 for c in codes])
     half = cost_rt / 2
-    trade_days = {s + lag: tg for s, tg in targets.items() if s + lag < T}
+    trade_days = {s + lag: tg for s, tg in targets.items() if s + lag < T}   # tg None = mark the period, no rebalance
     start = min(trade_days)
     units, cash = np.zeros(n), 1.0
     bought_at = np.full(n, -10)
@@ -93,10 +93,11 @@ def simulate(P, targets, cost_rt=0.004, lag=1, buy_delay=0):
         if t in trade_days:
             nav_pre[t] = nav
             tg = trade_days[t]
-            w = nav / len(tg) if tg else 0.0
-            orders = {}
-            for j in set(tg) | set(np.flatnonzero(units > 0).tolist()):
-                orders[j] = [w if j in tg else 0.0, 0, t + buy_delay]
+            if tg is not None:
+                w = nav / len(tg) if tg else 0.0
+                orders = {}
+                for j in set(tg) | set(np.flatnonzero(units > 0).tolist()):
+                    orders[j] = [w if j in tg else 0.0, 0, t + buy_delay]
         # stock has left HOSE: sell at the first price it prints afterwards
         for j in np.flatnonzero((units > 0) & (t > lasthose)):
             if V[t, j] > 0:
