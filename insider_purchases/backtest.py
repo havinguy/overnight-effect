@@ -1,4 +1,4 @@
-"""Run RULES.md (with amendments) on the matched events. Writes results/*.csv and results/summary.md.
+"""Run RULES.md (with amendments) on the matched events. Writes results/*.csv and results/summary.json.
 
 Decision rule (RULES.md section 6, fixed before any return was computed): KILL unless
 (1) mean net excess at 40 bp > 0 with month-clustered t >= 2, (2) mean > 0 in both halves,

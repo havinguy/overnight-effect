@@ -1,7 +1,7 @@
 # Status
 
-**Running.** The study was paused by the owner on 2026-12-29 during the data check and resumed the same day.
-No stock or index return had been computed at the pause. The verdict will be in `REPORT.md`.
+**Finished 2026-12-29. Verdict: KILL.** See `REPORT.md`.
 
-The earlier open data questions are settled in `RULES.md`, section 8 (timestamps, later listings,
-dividends, ceiling test).
+The study was paused and resumed once during the data check, before any return had been computed. After the
+first result, a truncated liquidity download was repaired (`RULES.md`, Amendment 10); the verdict did not
+change. No paper-trading kit was built.

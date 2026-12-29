@@ -6,42 +6,42 @@
   "c3_not_all_gap": true
  },
  "main": {
-  "n": 2454,
-  "mean_net": 0.0017160683029998937,
-  "t": 0.435984628612936,
-  "median_net": -0.0056426888200589685,
-  "hit": 0.4718826405867971,
-  "half1": -0.004806815147827922,
-  "half2": 0.00823895175382771,
-  "gap": 0.002479810116284513,
-  "post": 0.005716068302999898
+  "n": 2464,
+  "mean_net": 0.0016633742412600786,
+  "t": 0.4250736975010984,
+  "median_net": -0.005905646620277479,
+  "hit": 0.4707792207792208,
+  "half1": -0.004871166411628366,
+  "half2": 0.008197914894148523,
+  "gap": 0.0024463924796655073,
+  "post": 0.005663374241260083
  },
  "calendar_time": {
   "days": 4613,
-  "daily_mean": -0.0001091134677798835,
-  "t_nw": -0.5139389417729264,
-  "per_20d": -0.00218226935559767
+  "daily_mean": -0.00011259663010112498,
+  "t_nw": -0.5302376811660328,
+  "per_20d": -0.0022519326020224995
  },
  "placebo": {
-  "trades": 2454,
-  "placebo_mean": -0.002792280378565022,
-  "p95": 0.0009889402418031558,
-  "actual": 0.0017160683029998937,
-  "share_above_actual": 0.03
+  "trades": 2464,
+  "placebo_mean": -0.002591032080053599,
+  "p95": 0.0012011789279265915,
+  "actual": 0.0016633742412600786,
+  "share_above_actual": 0.036
  },
  "matched_events": 7869,
  "drops": {
-  "below liquidity floor": 2277,
-  "no trade on entry day": 460,
+  "below liquidity floor": 2350,
+  "no trade on entry day": 467,
   "open at ceiling": 94,
-  "missing value data": 269,
-  "ticker already held": 2141,
-  "traded under 15 of 20 days": 174
+  "missing value data": 173,
+  "ticker already held": 2145,
+  "traded under 15 of 20 days": 176
  },
  "stuck": 0,
  "late_exit": 71,
  "jumps": 10,
  "first": "2008-01-07",
  "last": "2026-12-01",
- "half_split": "2020-03-24"
+ "half_split": "2020-03-26"
 }
