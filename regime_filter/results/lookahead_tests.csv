@@ -1,0 +1,16 @@
+cut,test,states_unchanged,signal_unchanged
+2018-08-02,truncate,True,True
+2018-08-02,scramble,True,True
+2019-08-02,truncate,True,True
+2019-08-02,scramble,True,True
+2022-09-22,truncate,True,True
+2022-09-22,scramble,True,True
+2025-04-11,truncate,True,True
+2025-04-11,scramble,True,True
+2026-10-07,truncate,True,True
+2026-10-07,scramble,True,True
+2025-06-30,truncate,True,True
+2025-06-30,scramble,True,True
+2025-07-01,truncate,True,True
+2025-07-01,scramble,True,True
+2022-09-22,negative control (leaky scaling),False,
