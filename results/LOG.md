@@ -166,3 +166,6 @@ Correction to the previous entry: it said the 19/30 -> 17/30 breadth count 'is i
 
 ## 2026-12-29 · late-day momentum on VN30F (pre-registered)
 Script: src/lastday_momentum.py; rules results/lastday_momentum/RULES.md committed before the first run. Data: DNSE 1m (5m fill), capped 2026-11-17. KILL: net +7.30 bp, NW t 1.956 (< 2.0), n 471. Independent rebuild from the rules alone matched exactly; it noted three non-compliant readings that would pass (post hoc, not counted). No tuning; no signal script.
+
+## 2026-12-29 · VN30F expiry-day settlement test (pre-registered)
+Script: src/expiry_day.py; rules results/expiry_day/RULES.md committed before the first run. Settlement rule confirmed at vsdc.vn/vi/ad/150824 and the HNX contract template. KILL: net -24.14 bp, NW t -1.65, n 53. Independent rebuild matched the main test; control start date differs (2022-06-01 here, 06-16 there; verdict unchanged). The briefed 14:45 signal has look-ahead; the declared 14:30 variant is +10.10 (t 0.70). No tuning; no signal script.

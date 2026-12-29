@@ -1,0 +1,4 @@
+measure,expiry,other_thursdays,difference,welch_t,n_expiry,n_other
+"signed move, bp",10.833,-2.76,13.593,1.9,53,169
+"size of move, bp",35.316,34.836,0.48,0.102,53,169
+share of up moves,0.642,0.515,0.127,1.648,53,169
