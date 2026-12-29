@@ -1,0 +1,3 @@
+series,n,first,last,mean_net_bp,ordinary_mean_bp,same_way
+VN30,5,2013,2017,155.7557,8.2981,True
+VNINDEX,15,2003,2017,215.4592,18.5643,True

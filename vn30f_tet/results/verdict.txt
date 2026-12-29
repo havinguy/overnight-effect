@@ -1,0 +1,5 @@
+1 mean net > 0: PASS
+2 placebo p <= 0.10: PASS
+3 every leave-one-out mean > 0: PASS
+4 pre-launch index same way: PASS
+VERDICT: PASS

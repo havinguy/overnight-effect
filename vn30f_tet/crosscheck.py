@@ -37,7 +37,7 @@ if __name__ == "__main__":
             print(sym, "vndirect", w.index.min().date(), w.index.max().date(), len(w))
             bad, oa, ob = compare(f"VCI vs VNDirect {sym}", v, w)
             out += [dict(check=f"{sym} VCI-vs-VNDirect", date=d.date(), kind="close_mismatch", diff_bp=(v[d] / w[d] - 1) * 1e4) for d in bad]
-            out += [dict(check=f"{sym} VCI-vs-VNDirect", date=d.date(), kind="only_vci") for d in oa]
+            out += [dict(check=f"{sym} VCI-vs-VNDirect", date=d.date(), kind="only_vci") for d in oa[oa >= w.index.min()]]
             out += [dict(check=f"{sym} VCI-vs-VNDirect", date=d.date(), kind="only_vndirect") for d in ob]
         except Exception as e:  # noqa: BLE001
             print(sym, "vndirect FAILED", e)

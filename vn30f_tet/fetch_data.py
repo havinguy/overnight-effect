@@ -21,16 +21,16 @@ def get(symbol, n=10000):
 
 def prepend_cafef(path):
     """VN-Index closes before VCI's first bar, from CafeF (free). Calendar and close only."""
-    rows, page = [], 1
-    while True:
-        j = requests.get("https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx",
-                         headers={"User-Agent": "Mozilla/5.0"}, timeout=60,
-                         params=dict(Symbol="VNINDEX", StartDate="07/28/2000", EndDate="12/31/2004",
-                                     PageIndex=page, PageSize=100)).json()["Data"]["Data"]
-        if not j:
-            break
-        rows += j
-        page += 1
+    rows = []
+    for year in range(2000, 2005):                  # the endpoint caps one query at about a year
+        for page in range(1, 40):
+            j = requests.get("https://cafef.vn/du-lieu/Ajax/PageNew/DataHistory/PriceHistory.ashx",
+                             headers={"User-Agent": "Mozilla/5.0"}, timeout=60,
+                             params=dict(Symbol="VNINDEX", StartDate=f"01/01/{year}", EndDate=f"12/31/{year}",
+                                         PageIndex=page, PageSize=100)).json()["Data"]["Data"]
+            if not j:
+                break
+            rows += j
     c = pd.DataFrame(rows)
     c = pd.DataFrame(dict(date=pd.to_datetime(c.Ngay, format="%d/%m/%Y"), close=c.GiaDongCua.astype(float)))
     c = c.drop_duplicates("date").sort_values("date")

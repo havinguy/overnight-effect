@@ -1,0 +1,2 @@
+variant,h,cost_bp,n,years,mean_net_bp,median_net_bp,hit,worst_bp,ci95_lo_bp,ci95_hi_bp,ordinary_mean_bp,excess_bp,placebo_p,placebo_sd_bp,min_loo_bp
+"MAIN futures 5d, VNDirect prices",5,3.3000,9,2018-2026,327.4795,340.8565,1.0000,3.6132,207.2304,445.9734,14.1930,313.2865,0.0019,102.1476,290.3667

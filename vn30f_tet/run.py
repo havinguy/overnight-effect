@@ -28,8 +28,7 @@ class Market:
     def __init__(self):
         self.cal = load("VNINDEX").index                      # trading calendar
         self.f1, self.f2 = load("VN30F1M"), load("VN30F2M")
-        self.single = {p.stem: load(p.stem) for p in DATA.glob("*.csv")
-                       if p.stem not in ("VNINDEX", "VN30", "VN30F1M", "VN30F2M")}
+        self.single = {p.stem: load(p.stem) for p in DATA.glob("VN30F[0-9][0-9][0-9][0-9].csv")}
         self.L = {y: self.cal[self.cal < d][-1] for y, d in LNY.items() if (self.cal < d).any()}
         tet = set()
         for L in self.L.values():
@@ -157,9 +156,11 @@ def main():
     OUT.mkdir(exist_ok=True)
     mk = Market()
     fut_years = range(2018, 2027)
+    (DATA / "local").mkdir(exist_ok=True)
     main_t = tet_trades(mk, mk.futures_window, fut_years, 5)
     main_t["net_bp"] = (main_t.gross - COST) * 1e4
-    main_t.to_csv(OUT / "by_year_futures.csv", index=False, float_format="%.6f")
+    main_t.to_csv(DATA / "local" / "main_trades_with_prices.csv", index=False)     # vendor prices: gitignored
+    main_t.drop(columns=["entry_px", "exit_px"]).to_csv(OUT / "by_year_futures.csv", index=False, float_format="%.6f")
 
     V = [evaluate(mk, "MAIN futures 5d", mk.futures_window, fut_years)]
     for c in (2.3e-4, 5.3e-4):
