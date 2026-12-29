@@ -1,0 +1,6 @@
+raw/
+results/daily_panel.csv
+results/weekly_panel.csv
+results/data_mismatches.csv
+__pycache__/
+*.zip
