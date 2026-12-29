@@ -2,6 +2,8 @@
 
 ## Verdict: PASS on the pre-registered rules. Not shown to be capturable.
 
+**Read `VALIDATION.md` first:** a later stress test rates the result *partly* concrete and narrows several statements below.
+
 When the 14:30-14:45 auction pushes a stock away from the market, part of the move is gone by the next open.
 The rule sorts on the **final** auction price, which you cannot know before you have to send an ATC order.
 Treat it as a timing tilt to paper-test, not a measured saving.
@@ -47,8 +49,8 @@ So the seller side shows no reliable raw saving.
 | Ceiling and floor closes removed | 15.4 | 12.9 |
 | **Placebo: sort on the 14:15-14:30 move** | **7.1** | 8.2 |
 
-**The placebo is not zero.** A late move in continuous trading also partly reverses overnight. About half of
-the headline size appears without the auction, so do not read all 15 bp as an auction effect.
+**The placebo is not zero.** A late move in continuous trading also partly reverses overnight. The auction's
+excess over it is mostly a 2025-26 result (see `VALIDATION.md`, section 4).
 
 ## Bid-ask bounce
 The gain runs from one single-price auction (close) to another (open), so bounce cannot create it directly.
@@ -70,11 +72,11 @@ groups and days. It found no look-ahead in universe or size.
   using only fresh 14:28+ prices gives 15.0; exiting at the 09:15-09:29 average instead of the open gives 25.3.
 
 ## Limits
-1. **Timing of information.** No history of indicative auction prices was available. Real selection happens before
-   the final price, on a noisier signal.
+1. **Timing of information.** HOSE shows expected prices during the auction, but no history of them was available.
+   Real selection happens before the final price, on a noisier signal.
 2. **Your own order moves the auction price.** Not modelled. The rule trades against the push, which helps the
    price you move against, by less as size grows.
-3. **ATC orders** have no price limit and, to my knowledge, cannot be cancelled during the auction (not verified here).
+3. **Orders cannot be amended or cancelled** during the closing auction (HOSE regulation), and ATC orders have no price limit.
 4. **Short, single sample.** About 3 years (1-minute data starts 2023-09-11), mostly a rising market.
 5. **Survivorship.** Delisted and transferred names are in the pool, but 35 symbols marked delisted return no data;
    whether any belonged in the top 100 cannot be checked. Only 3 of the 151 stocks used are off HOSE today.
