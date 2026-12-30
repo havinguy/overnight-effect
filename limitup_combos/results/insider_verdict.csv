@@ -1,0 +1,7 @@
+verdict,DROP
+t>=2.7,False
+both halves >0,False
+positive at 30bp,False
+positive at 40bp,False
+matched_notices,7350
+purchase_plans,13228

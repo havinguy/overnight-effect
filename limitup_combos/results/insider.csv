@@ -1,0 +1,19 @@
+combination,cost,versus,cut,positions,sell_cases,keep_cases,mean_bp,t
+insider,main 15.4bp,always keep,all,4070,3671,399,-35.819,-0.535
+insider,main 15.4bp,always keep,first half,928,820,108,49.343,0.692
+insider,main 15.4bp,always keep,second half,3142,2851,291,-60.971,-0.727
+insider,main 15.4bp,always sell,all,4070,3671,399,5.377,0.479
+insider,main 15.4bp,always sell,first half,928,820,108,-31.537,-2.557
+insider,main 15.4bp,always sell,second half,3142,2851,291,16.280,1.180
+insider,30bp,always keep,all,4070,3671,399,-35.792,-0.535
+insider,30bp,always keep,first half,928,820,108,49.307,0.692
+insider,30bp,always keep,second half,3142,2851,291,-60.927,-0.727
+insider,30bp,always sell,all,4070,3671,399,5.373,0.479
+insider,30bp,always sell,first half,928,820,108,-31.514,-2.557
+insider,30bp,always sell,second half,3142,2851,291,16.268,1.180
+insider,40bp,always keep,all,4070,3671,399,-35.792,-0.535
+insider,40bp,always keep,first half,928,820,108,49.307,0.692
+insider,40bp,always keep,second half,3142,2851,291,-60.927,-0.727
+insider,40bp,always sell,all,4070,3671,399,5.373,0.479
+insider,40bp,always sell,first half,928,820,108,-31.514,-2.557
+insider,40bp,always sell,second half,3142,2851,291,16.268,1.180
