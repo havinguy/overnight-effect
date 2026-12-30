@@ -1,0 +1,13 @@
+{
+ "verdict": "KILL",
+ "gates": {
+  "1_excess_t_ge_2": false,
+  "2_both_halves_positive": false,
+  "3_positive_at_40bp": true,
+  "4_positive_without_best5pct": false
+ },
+ "first_signal": "2011-10-31",
+ "last_period_end": "2026-11-02",
+ "eligible_median": 145.0,
+ "codes": 582
+}
