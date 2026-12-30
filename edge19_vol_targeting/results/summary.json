@@ -1,0 +1,12 @@
+{
+  "verdict": "KILL",
+  "marks": {
+    "1_alpha_t_ge_2": false,
+    "2_drawdown_25pct_smaller": false,
+    "3_sharpe_higher_both_halves": false,
+    "4_sharpe_higher_double_cost": false
+  },
+  "first_day": "2018-09-10",
+  "last_day": "2026-11-17",
+  "weight_changes": 105
+}
