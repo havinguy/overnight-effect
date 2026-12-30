@@ -1,0 +1,66 @@
+{
+ "verdict": "KILL",
+ "gates": {
+  "1_gain_t_ge_2": false,
+  "2_both_halves_positive": false,
+  "3_positive_at_40bp": true,
+  "4_positive_without_best5": false
+ },
+ "first_signal": "2012-06-29",
+ "last_period_end": "2026-11-02",
+ "eligible_median": 147.0,
+ "information": {
+  "limit-up": {
+   "stock_months_dropped": 1779,
+   "mean_share_dropped": 0.05743512921962361,
+   "months_with_a_drop": 165,
+   "dropped_minus_universe_pm": -0.014941846743484874,
+   "nw_t": -1.8425396213892389
+  },
+  "low price": {
+   "stock_months_dropped": 5612,
+   "mean_share_dropped": 0.19970303949865323,
+   "months_with_a_drop": 173,
+   "dropped_minus_universe_pm": -0.004708037314149659,
+   "nw_t": -1.0026961356679902
+  },
+  "overlap": {
+   "kept_stock_months_with_a_limit_up_next_month": 0.2866590649942988,
+   "stocks_ever_dropped_limit_up": 303,
+   "most_dropped": [
+    [
+     "TTF",
+     27
+    ],
+    [
+     "OGC",
+     26
+    ],
+    [
+     "DRH",
+     25
+    ],
+    [
+     "QCG",
+     25
+    ],
+    [
+     "FLC",
+     23
+    ],
+    [
+     "DLG",
+     22
+    ],
+    [
+     "TSC",
+     22
+    ],
+    [
+     "HAI",
+     22
+    ]
+   ]
+  }
+ }
+}
