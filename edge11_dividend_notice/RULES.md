@@ -39,4 +39,6 @@ excess per trade with a month-clustered t.
 (for example after its general meeting), and that is not tested here.
 
 ## Amendments
-None.
+1. **Traded value (made AFTER the first result, which stays in `results/run1_*`).** Inherits edge 5's
+   amendment 2: VCI's `accumulatedValue` is 50-200 times too small from 2022-09-15 to 2024-07-19, so adjusted
+   close x volume is used before 2024-07-22.

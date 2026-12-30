@@ -72,3 +72,7 @@ dividend; mean excess per trade; concurrent positions.
    this understates old value and admits fewer stocks than VND 1 billion would; which stocks it excludes
    depends on their later payouts. Applies to the eligibility filter (strategy and benchmark alike) and to
    the yield used in the information-only rows. Nothing else changes.
+2. **Traded value again (made AFTER results).** The blind rebuild found, and I verified, that
+   `accumulatedValue` is 50-200 times too small from 2022-09-15 to 2024-07-19 (FPT implied price VND 599
+   against a close near 45,800). The proxy (adjusted close x volume) now applies to every date before
+   2024-07-22. Earlier results stay on record: first run `results/run1_*`, after amendment 1 `results/run2_*`.

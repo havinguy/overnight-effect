@@ -34,8 +34,9 @@ def load():
         p = pd.read_csv(f, parse_dates=["date"])
         p = p[(p.date <= CUT) & (p.volume > 0) & (p.close > 0)].set_index("date")
         if len(p):
-            # amendment 1: VCI traded value starts 2022-09-15; before that use adjusted close x volume (VND million)
-            p["value"] = p.value.where(p.value > 0, p.close * p.volume / 1e6)
+            # amendments 1-2: VCI traded value is empty before 2022-09-15 and far too small to 2024-07-19;
+            # up to then use adjusted close x volume (VND million)
+            p["value"] = p.value.where((p.value > 0) & (p.date >= "2024-07-22"), p.close * p.volume / 1e6)
             for k in cols:
                 cols[k][s] = p[k].reindex(cal)
     close, volume, value = (pd.DataFrame(cols[k], index=cal) for k in ("close", "volume", "value"))
