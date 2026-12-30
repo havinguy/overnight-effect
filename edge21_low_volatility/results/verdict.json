@@ -1,0 +1,13 @@
+{
+ "verdict": "PASS",
+ "gates": {
+  "1_alpha_t_ge_2": true,
+  "2_both_halves_positive": true,
+  "3_positive_at_40bp": true,
+  "4_positive_without_top5pct": true
+ },
+ "first_signal": "2011-10-31",
+ "last_period_end": "2026-11-02",
+ "eligible_median": 145.0,
+ "codes": 582
+}

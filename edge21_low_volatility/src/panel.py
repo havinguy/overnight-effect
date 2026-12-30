@@ -66,6 +66,11 @@ def load() -> dict:
         ref, hose = reference(d)
         traded = (d.volume > 0) & (d.close > 0)
         d = d.assign(ref2=ref, hose=hose)[traded].reset_index(drop=True)
+        # A HOSE member on a day = most of its last 60 traded days fit HOSE's limits. One fitting day is not enough:
+        # cheap HNX stocks fit by rounding (RULES.md, dated note).
+        member = d.hose.astype(float).rolling(60, min_periods=1).mean() > 0.5
+        d["hose"] = d.hose & member
+        d["member"] = member
         if not len(d) or not d.hose.any():
             continue
         prev = d.close.shift().fillna(d.close)
@@ -80,9 +85,10 @@ def load() -> dict:
         r["v"] = r.v.fillna(0.0)
         halves = pd.Series(1 / scale, index=idx).groupby([idx.year, idx.month > 6]).tail(1)
         hose_days = idx[d.hose.to_numpy()]
+        flags = pd.Series(d.member.to_numpy(), index=idx).reindex(cal).ffill().fillna(False).astype(bool)
         code = f.name.split(".")[0]
         codes.append(code)
-        meta[code] = {"first": hose_days[0], "last": hose_days[-1], "first_price": idx[0],
+        meta[code] = {"first": hose_days[0], "last": hose_days[-1], "first_price": idx[0], "member": flags.to_numpy(),
                       "k": sorted(halves.items())}
         for k in cols:
             cols[k].append(r[k].to_numpy())
@@ -103,7 +109,7 @@ def universe(P: dict) -> dict:
         traded = (v60 > 0).sum(0)
         for j, code in enumerate(codes):
             m = meta[code]
-            if not (m["first"] <= day <= m["last"]) or traded[j] < 40 or m["first_price"] > cal[s - 251]:
+            if not (m["first"] <= day <= m["last"]) or not m["member"][s] or traded[j] < 40 or m["first_price"] > cal[s - 251]:
                 continue
             k = None
             for d, val in m["k"]:

@@ -31,3 +31,9 @@ alpha > 0 without the 5% of months (round) with the highest basket minus univers
 Raw excess; Sharpe and maximum drawdown of both; alpha with a 4% a year risk-free rate taken from both sides (4/12 % a
 month); lowest-beta fifth (beta of daily returns on VN-Index over the same 252 sessions, same 200 minimum); the main
 rule by calendar year and since 2023.
+
+## Dated note, 2026-12-30, AFTER first results had been seen (a data-adapter bug; no rule or pass mark changed)
+The first run counted a stock as HOSE from the first to the last day whose ceiling and floor fit HOSE's formula.
+Cheap HNX stocks fit on single days by price rounding, so 834 eligible stock-months came from stocks that were on HNX
+until 2026-12-28. A HOSE member on a day now also needs most of its last 60 traded days to fit (leaves 2 such
+stock-months). The first results are kept in `results/variants_run1_prefix.csv`; REPORT.md shows both.
