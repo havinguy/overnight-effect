@@ -1,0 +1,19 @@
+combination,cost,versus,cut,positions,sell_cases,keep_cases,mean_bp,t
+regime,main 15.4bp,always keep,all,3165,1307,1858,-103.395,-1.598
+regime,main 15.4bp,always keep,first half,1731,943,788,-82.672,-0.988
+regime,main 15.4bp,always keep,second half,1434,364,1070,-128.410,-1.260
+regime,main 15.4bp,always sell,all,3165,1307,1858,-27.026,-0.412
+regime,main 15.4bp,always sell,first half,1731,943,788,-21.647,-0.209
+regime,main 15.4bp,always sell,second half,1434,364,1070,-33.519,-0.452
+regime,30bp,always keep,all,3165,1307,1858,-103.319,-1.598
+regime,30bp,always keep,first half,1731,943,788,-82.611,-0.988
+regime,30bp,always keep,second half,1434,364,1070,-128.316,-1.260
+regime,30bp,always sell,all,3165,1307,1858,-27.006,-0.412
+regime,30bp,always sell,first half,1731,943,788,-21.631,-0.209
+regime,30bp,always sell,second half,1434,364,1070,-33.495,-0.452
+regime,40bp,always keep,all,3165,1307,1858,-103.319,-1.598
+regime,40bp,always keep,first half,1731,943,788,-82.611,-0.988
+regime,40bp,always keep,second half,1434,364,1070,-128.316,-1.260
+regime,40bp,always sell,all,3165,1307,1858,-27.006,-0.412
+regime,40bp,always sell,first half,1731,943,788,-21.631,-0.209
+regime,40bp,always sell,second half,1434,364,1070,-33.495,-0.452
