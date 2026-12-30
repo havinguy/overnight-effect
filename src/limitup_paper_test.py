@@ -28,7 +28,8 @@ from limitup_fetch import FIELDS, HIST_URL, SYMBOLS_URL, get  # noqa: E402
 from limitup_framework import paced_ratio  # noqa: E402  (the frozen sale rule)
 
 DIR = bt.OUT / "paper_test"
-FIRST, DEADLINE, MOVE_DATE = "2026-12-30", "2027-06-30", "2026-12-28"
+FIRST, DEADLINE = "2026-12-30", "2027-06-30"
+MOVED = frozenset((DIR / "moved_from_hnx.txt").read_text().split())   # RULES.md amendment 2
 FEE, FEE_OLD = 0.00127, 0.0025          # RULES.md amendment 1: 0.127% decides, 0.25% is reported beside it
 LIQ, SIZES, MAIN = 1e10, (10, 50), 10
 NEED, PROGRESS, FULL, MAX_WAIT = 30, 30, 60, 20
@@ -47,12 +48,6 @@ def prepare(d: pd.DataFrame) -> pd.DataFrame:
     d["traded"] = (d.volume > 0) & (d.open > 0) & (d.ref > 0) & (d.close > 0)
     d["liq"] = d.value.fillna(0).rolling(20, min_periods=20).median().shift(1)
     return d
-
-
-def moved_from_hnx(d: pd.DataFrame) -> bool:
-    last = d[d.date < MOVE_DATE].tail(20)
-    ratio = last.ceiling / last.floor.where(last.floor > 0)
-    return len(last) > 0 and ((ratio > 1.18) & (ratio < 1.28)).mean() > 0.5
 
 
 def fits_by_0929(x: pd.DataFrame, shares: int) -> bool:
@@ -82,7 +77,7 @@ def evaluate(data: dict, index: pd.DataFrame, minutes, first: str, last: str, si
         d = d[d.date <= last].reset_index(drop=True)
         if d.empty:
             continue
-        group = "moved_from_hnx" if moved_from_hnx(d) else "main"
+        group = "moved_from_hnx" if sym in MOVED else "main"
         sel = (d.hose & (d.volume > 0) & (np.abs(d.close - d.ceiling) < 0.5) & (d.liq >= LIQ)
                & (d.date >= first) & (d.date <= (signal_end or last)))
         for t in np.flatnonzero(sel.to_numpy()):
@@ -333,7 +328,7 @@ def live(table: bool) -> None:
     status = {
         "run_at_vietnam": now.strftime("%Y-%m-%d %H:%M"), "last_finished_session": last, "first_signal_date": FIRST,
         "symbols_queried": len(symbols), "symbols_with_rows": len(data), "symbols_with_no_rows": len(empty),
-        "moved_from_hnx_symbols": int(sum(moved_from_hnx(d) for d in data.values())),
+        "moved_from_hnx_symbols": len(MOVED & set(data)),
         "cases_by_group": main.group.value_counts().to_dict(), "cases_by_status": main.status.value_counts().to_dict(),
         "fetch_failures": failures, "missing_stock_days": [f"{s} {d}" for s, d in missing_rows][:200],
         "missing_stock_days_count": len(missing_rows),

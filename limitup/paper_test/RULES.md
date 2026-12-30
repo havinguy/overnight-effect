@@ -65,3 +65,11 @@ Percent per case, against the ceiling close:
 - The deciding measure is also reported at the old 0.25% cost. That figure does not decide.
 - The 0.027% rate was supplied as DNSE's and VPBankS's published fee. It was not confirmed here from a broker's own
   page.
+
+## Amendment 2 (2026-12-30, before the close of the first signal date; no case existed)
+
+- **Moved from HNX** is now the 299 names in [moved_from_hnx.txt](moved_from_hnx.txt), replacing the price-band test
+  above, which missed some stocks under VND 5,000. The list was supplied as the press list under Decision
+  122/QD-SGDCKVN; it was not checked here against the decision itself.
+- **Correction to amendment 1:** the lower cost eases the test by **under 0.01 points**, not 0.12. The deciding
+  measure is `(1 - cost) * H - m`, so the cost scales the price difference H (a few percent), not the whole sale.

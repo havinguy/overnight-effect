@@ -14,12 +14,10 @@ DAYS = [d.date().isoformat() for d in pd.bdate_range("2026-11-02", periods=120)]
 T = DAYS.index("2027-01-11")
 
 
-def stock(moves=None, days=DAYS, value=2e10, hnx=False):
+def stock(moves=None, days=DAYS, value=2e10):
     rows, ref = [], 20_000.0
     for i, day in enumerate(days):
         ceil, floor = (float(x[0]) for x in limits(np.array([ref]), np.array([day])))
-        if hnx and day < pt.MOVE_DATE:
-            ceil, floor = round(ref * 1.1, -2), round(ref * 0.9, -2)
         m = (moves or {}).get(i, {})
         o = h = l = c = ref
         kind = m.get("kind")
@@ -95,10 +93,19 @@ def test_missing_minutes_waits_then_drops():
     assert run(d, none).status.iat[0] == "dropped_no_minute"
 
 
-def test_liquidity_and_hnx_group():
+def test_liquidity():
     assert run(stock({T: {"kind": "ceiling"}}, value=9e9)).empty
-    assert run(stock({T: {"kind": "ceiling"}}, hnx=True)).group.iat[0] == "moved_from_hnx"
-    assert run(stock({T: {"kind": "ceiling"}})).group.iat[0] == "main"
+
+
+def test_hnx_group_is_the_listed_names():
+    names = (pt.DIR / "moved_from_hnx.txt").read_text().split()
+    assert len(names) == len(set(names)) == 299 == len(pt.MOVED)
+    d = stock({T: {"kind": "ceiling"}})                      # same prices: only the name decides
+    assert run(d, sym="PVS").group.iat[0] == "moved_from_hnx"
+    assert run(d, sym="AAA").group.iat[0] == "main"
+    cases = pd.concat([run(d, sym="PVS"), run(d, sym="AAA")])
+    assert pt.verdict(cases, DAYS[-1], True)["signal_dates"] == 1 and set(cases.group) == {"main", "moved_from_hnx"}
+    assert pt.verdict(run(d, sym="PVS"), DAYS[-1], True)["signal_dates"] == 0, "moved names stay out of the verdict"
 
 
 def test_five_session_hold_and_next_close():
