@@ -54,7 +54,18 @@ def year_end_offset(code, d, lay):
     return best
 
 
-def score(code, data=DATA):
+def cash_flow_fields(row, c):
+    """(operating cash flow, share-issue cash). Direct-method statements total operations in HDKD_9 and book share
+    issues in HDTC_22; CafeF shows 0 under the indirect codes for them."""
+    direct = (not row.get("HDKD_20") and row.get("HDKD_9") and c["cfo"] == "HDKD_20"
+              and any(row.get(f"HDKD_{i}") not in (None, 0) for i in (2, 3, 4))
+              and not any(row.get(f"HDKD_{i}") not in (None, 0) for i in range(10, 20)))
+    if direct:
+        return row.get("HDKD_9"), row.get("HDTC_22")
+    return row.get(c["cfo"]), row.get(c["issue"])
+
+
+def score(code, data=DATA, blank_is_missing=False):
     """[{year, end, public, f, cfo_ta, equity, n_missing}] for every scorable financial year."""
     f = ST / f"{code}.json"
     if not f.exists():
@@ -76,7 +87,9 @@ def score(code, data=DATA):
     for y in sorted(int(y) for y in d["cdkt"]):
         ta = [get("cdkt", y - i, c["ta"]) for i in range(3)]
         ni = [get("kqkd", y - i, c["ni"]) for i in range(2)]
-        cfo = get("lctt", y, c["cfo"])
+        cfo, issue = cash_flow_fields(d["lctt"].get(str(y)) or {}, c)
+        if blank_is_missing and cfo == 0:                        # CafeF writes a missing statement as zeros
+            cfo = None
         if any(v is None or v <= 0 for v in ta) or any(v is None for v in ni) or cfo is None or (cfo == 0 and ni[0] == 0):
             continue
         roa, roa_prev = ni[0] / ta[1], ni[1] / ta[2]
@@ -96,7 +109,6 @@ def score(code, data=DATA):
                 turn = sales[0] / avg[0] > sales[1] / avg[1]
                 if all(v is not None for v in gp):
                     gm = gp[0] / sales[0] > gp[1] / sales[1]
-        issue = get("lctt", y, c["issue"])
         eq_ok = None if issue is None else issue <= 0
         signals = s + [lev, cr, eq_ok, gm, turn]
         total = sum(0.5 if v is None else float(bool(v)) for v in signals)

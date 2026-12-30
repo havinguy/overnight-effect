@@ -74,4 +74,9 @@ with high score; 10 and 30 stocks; quarterly-reset weights are not run; 1,000 ra
 A pass would add a monthly signal script and a paper-trading plan. No real orders.
 
 ## Dated clarifications
-(none)
+
+**2026-12-30, AFTER returns had been seen** (run 1: KILL, kept in `results/variants_run1.csv`). Two code bugs; no rule changed.
+- Direct-method cash-flow statements total operations and book share issues under other codes; they were read as zero.
+- The 100-share-lot case rounded down twice (when ordering and again when filling).
+Not changed, but disclosed: CafeF writes a missing cash-flow statement as zeros and the code treats zeros as values, against
+"CFO(t) must exist". Taken literally, coverage is 81-89% in every May and the 90% rule yields no sample at all.

@@ -35,13 +35,13 @@ def liquid(P, s):
 
 
 class Study:
-    def __init__(self, P, bridge=False):
+    def __init__(self, P, bridge=False, blank_is_missing=False, rebal_years=None):
         """bridge: ADDED AFTER RESULTS, not in RULES.md: keep earlier good years and hold through unscorable Mays."""
         self.P = P
         self.ends = month_ends(P["cal"])
         self.acc, self.offset = {}, {}
         for j, c in enumerate(P["codes"]):
-            self.acc[j], self.offset[c] = score(c)
+            self.acc[j], self.offset[c] = score(c, blank_is_missing=blank_is_missing)
         mays = [s for s in self.ends if P["cal"][s].month == 5]
         L = {s: liquid(P, s) for s in mays}
         self.coverage = {s: (np.mean([self.account(j, s) is not None for j in L[s][0]]) if L[s][0] else 0.0) for s in mays}
@@ -53,6 +53,8 @@ class Study:
             self.rebal = good
         else:
             self.rebal = [s for s in mays if (not bad or s > max(bad)) and s + 3 < T]
+        if rebal_years:
+            self.rebal = [s for s in mays if P["cal"][s].year in rebal_years]
         if not self.rebal:
             raise SystemExit("coverage never reaches 90%")
         self.E, self.value, self.raw = {}, {}, {}
