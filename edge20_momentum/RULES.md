@@ -36,3 +36,9 @@ No tuning after a fail.
 
 ## Information only
 6-month formation; no skipped month; top 10 stocks; bottom fifth. Main rule by calendar year and since 2023.
+
+## Dated note, 2026-12-30, AFTER first results had been seen (a data-adapter bug; no rule or pass mark changed)
+The first run counted a stock as HOSE from the first to the last day whose ceiling and floor fit HOSE's formula.
+Cheap HNX stocks fit on single days by price rounding, so 834 eligible stock-months came from stocks that were on HNX
+until 2026-12-28. A HOSE member on a day now also needs most of its last 60 traded days to fit (leaves 2 such
+stock-months). The first results are kept in `results/variants_run1_prefix.csv`; REPORT.md shows both.
