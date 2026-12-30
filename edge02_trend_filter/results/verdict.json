@@ -1,0 +1,92 @@
+{
+  "verdict": "KILL",
+  "sample": [
+    "2009-01-02",
+    "2026-11-17",
+    4459
+  ],
+  "half_split": "2017-12-11",
+  "lookahead_runs_unchanged": 12,
+  "etf_start": "2016-02-02",
+  "early_start": "2007-10-02",
+  "conditions": {
+    "15.4bp": {
+      "1_fall_one_third_smaller": false,
+      "2a_sharpe_full": false,
+      "2b_sharpe_h1": false,
+      "2c_sharpe_h2": true,
+      "3_return_within_1pt": false,
+      "4_beats_95pct_random": false
+    },
+    "40bp": {
+      "1_fall_one_third_smaller": false,
+      "2a_sharpe_full": false,
+      "2b_sharpe_h1": false,
+      "2c_sharpe_h2": true,
+      "3_return_within_1pt": false,
+      "4_beats_95pct_random": false
+    }
+  },
+  "main": {
+    "15.4bp": {
+      "filter": {
+        "sharpe": 0.39414891844480054,
+        "sharpe_h1": 0.2762428385220642,
+        "sharpe_h2": 0.5110038359492163,
+        "worst_fall": -0.4519977268067914,
+        "cagr": 0.04935925252217799,
+        "switches": 36,
+        "time_in_market": 0.6102265081856919
+      },
+      "hold": {
+        "sharpe": 0.5817629363920305,
+        "sharpe_h1": 0.7118409023304396,
+        "sharpe_h2": 0.4482615277451648,
+        "worst_fall": -0.4604550552796014,
+        "cagr": 0.10079025042767165
+      },
+      "random_p95": 0.7375361242585122,
+      "random_beaten": 0.351
+    },
+    "30bp": {
+      "filter": {
+        "sharpe": 0.3844738995896877,
+        "sharpe_h1": 0.2655964911869774,
+        "sharpe_h2": 0.5022675820391237,
+        "worst_fall": -0.45441234202190695,
+        "cagr": 0.04780994687800866,
+        "switches": 36,
+        "time_in_market": 0.6102265081856919
+      },
+      "hold": {
+        "sharpe": 0.581405603788123,
+        "sharpe_h1": 0.711131600685302,
+        "sharpe_h2": 0.4482615277451648,
+        "worst_fall": -0.46045505527960184,
+        "cagr": 0.10071310794912902
+      },
+      "random_p95": 0.7280815904431842,
+      "random_beaten": 0.351
+    },
+    "40bp": {
+      "filter": {
+        "sharpe": 0.3777873413934577,
+        "sharpe_h1": 0.258508773031331,
+        "sharpe_h2": 0.4959694609546041,
+        "worst_fall": -0.4560565399968486,
+        "cagr": 0.046746606976445726,
+        "switches": 36,
+        "time_in_market": 0.6102265081856919
+      },
+      "hold": {
+        "sharpe": 0.5812599924007322,
+        "sharpe_h1": 0.7108424274519832,
+        "sharpe_h2": 0.4482615277451648,
+        "worst_fall": -0.4604550552796026,
+        "cagr": 0.10068172339766823
+      },
+      "random_p95": 0.7215709769453661,
+      "random_beaten": 0.351
+    }
+  }
+}
