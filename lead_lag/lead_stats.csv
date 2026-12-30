@@ -1,0 +1,20 @@
+measure,mean,t,days
+"D adjusted, all",0.20544,14.44399,1454
+"D adjusted, first half",0.14748,6.0558,717
+"D adjusted, second half",0.26183,27.6736,737
+"D raw, all",0.48553,27.40797,1454
+"D raw, first half",0.43876,14.93713,717
+"D raw, second half",0.53103,34.04433,737
+"D adjusted, high index autocorrelation days",0.26775,14.12572,727
+"D adjusted, low index autocorrelation days",0.14313,8.28128,727
+"D raw, 5-minute returns lags 1-2",0.2984,21.3946,1454
+"lag-1 autocorrelation, index",0.1002,10.69237,1454
+"lag-1 autocorrelation, futures",-0.02346,-7.13308,1454
+"D adjusted, 2020",0.11436,2.7357,129
+"D adjusted, 2021",0.08099,1.97067,245
+"D adjusted, 2022",0.19758,5.66564,249
+"D adjusted, 2023",0.24345,7.39755,125
+"D adjusted, 2024",0.24329,15.53364,245
+"D adjusted, 2025",0.25533,16.48643,245
+"D adjusted, 2026",0.28856,17.57024,216
+share of raw D that survives the adjustment,0.42313,,1454
