@@ -112,6 +112,9 @@ def simulate(M, books, sides, trigger=2.0, tilt=True):
                 have = sl["u"][i] * px[t, j] if sl["u"][i] else 0.0
                 extra = have - sl["want"][i] * total
                 gone = t > M.lasthose[j]
+                if gone and t > M.lasttrade[j]:                   # never trades again: written off
+                    sl["u"][i] = 0.0
+                    continue
                 if extra > 1e-12:
                     if (M.V[t, j] > 0 if gone else M.can_sell[t, j]) and t - sl.get("bought", [-9, -9])[i] >= 2:
                         sl["u"][i] -= extra / px[t, j]

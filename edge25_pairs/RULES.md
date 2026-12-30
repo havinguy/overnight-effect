@@ -42,3 +42,5 @@ in both halves; positive at 40 bp; positive without the best 5% of months. No tu
 
 **2026-12-30, after a first output had been seen** (kept in `results/variants_run1_bug.csv`; it is invalid). Code bug, no rule
 changed: at each new formation the strategy's old positions were never marked for sale, so it largely kept the first year's pairs.
+**2026-12-30, after returns had been seen** (kept in `results/variants_run2_no_writeoff.csv`). The -100% write-off stated
+above was not implemented; it now is.
