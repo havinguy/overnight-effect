@@ -1,0 +1,32 @@
+{
+ "verdict": "PASS",
+ "conditions": {
+  "c1_mean_t": true,
+  "c2_halves": true,
+  "c3_costs": true,
+  "c4_no_best": true
+ },
+ "main": {
+  "n": 1104,
+  "months": 224,
+  "mean_month": 0.010287300644839325,
+  "t_nw": 2.423131767929921,
+  "half1": 0.017630903252070732,
+  "half2": 0.002943698037607921,
+  "no_best5": 0.0020773868102613095,
+  "mean_trade": 0.0018078270746373596,
+  "median_trade": -0.0010758709067044266,
+  "hit": 0.490036231884058,
+  "sessions": 5.781702898550725,
+  "open_median": 1.0
+ },
+ "drops": {
+  "not in HOSE price set": 10143,
+  "not eligible (liquidity or listing)": 4307,
+  "too little time before ex-date": 842,
+  "entry close at ceiling": 36,
+  "ex-date after cut-off": 34
+ },
+ "tickers_with_prices": 554,
+ "delayed_exits": 13
+}
