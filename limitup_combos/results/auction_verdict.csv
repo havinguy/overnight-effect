@@ -1,0 +1,8 @@
+verdict,DROP
+t>=2.7,False
+both halves >0,False
+positive at 30bp,True
+positive at 40bp,True
+no_day_t_bars,0
+no_1445_bar,44
+no_bar_1400_1429,5

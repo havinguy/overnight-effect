@@ -70,3 +70,7 @@ after a fail and no extra variants. Source projects are read from their branches
    until the owner says that basket is finished.
 7. **Cheap stocks:** not started, so no definitions exist to take. Only the overlay above is fixed here; the basket
    will be whatever that project pre-registers before its own results. Not run until it is finished.
+
+## Dated notes
+- 2026-12-30, after results for 1, 3 and 4: run order deviated from the list above (3 and 4 were run before 2,
+  because 2 needs its source's data pull). No rule, definition or bar changed.

@@ -136,8 +136,9 @@ def regime(e: pd.DataFrame):
 def main() -> None:
     name = sys.argv[1]
     e = positions()
-    sell, sample, info = {"losers": losers, "regime": regime}[name](e) if name in ("losers", "regime") else \
-        __import__(f"cond_{name}").condition(e, SNAP)
+    local = {"losers": losers, "regime": regime}
+    sys.path.insert(0, str(HERE))
+    sell, sample, info = local[name](e) if name in local else __import__(f"cond_{name}").condition(e, SNAP)
     e, sell = e[sample].reset_index(drop=True), sell[sample].reset_index(drop=True)
     r = judge(e, sell, name)
     word, checks = verdict(r)
