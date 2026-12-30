@@ -45,12 +45,12 @@
  "lots": {
   "capital_vnd": 50000000.0,
   "target_names_median": 19.0,
-  "names_held_median": 11.0,
+  "names_held_median": 10.0,
   "names_held_min": 2,
   "names_held_max": 19,
-  "targets_below_one_lot_share": 0.505272952853598,
-  "nav_end_multiple": 0.214938936328485,
-  "cagr": -0.10227169407387027,
+  "targets_below_one_lot_share": 0.4996898263027295,
+  "nav_end_multiple": 0.22881300154609205,
+  "cagr": -0.09832240778062196,
   "cagr_unlimited_size": -0.1376836540315579
  },
  "worst_month": -0.2896720481413223,

@@ -48,11 +48,9 @@ def simulate(P, targets, cost_rt=0.004, lag=1, buy_delay=0, writeoff=True, lot_c
                 orders = {}
                 for j in set(tg) | set(np.flatnonzero(units > 0).tolist()):
                     target = nav * tg.get(j, 0.0)
-                    if lot_capital and target > 0:
-                        target = np.floor(target / lot(t, j)) * lot(t, j)
                     orders[j] = [target, 0, t + buy_delay]
                 if lot_capital:
-                    unaffordable.append((len(tg), sum(orders[j][0] <= 0 for j in tg)))
+                    unaffordable.append((len(tg), sum(orders[j][0] < lot(t, j) for j in tg)))
         # stock has left HOSE: sell at the first price it prints afterwards
         for j in np.flatnonzero((units > 0) & (t > lasthose)):
             if V[t, j] > 0:

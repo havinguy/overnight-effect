@@ -68,7 +68,9 @@ on a broker's fee schedule.
 - **Holdings:** given a fresh VND 50m at each rebalance, a median **14 of 19** target stocks can be bought (range 7 to 19).
   An equal slot is about VND 2.5m, so a share priced above about VND 25,000 does not fit in one lot.
 - **Running account:** starting at VND 50m in 2012 and losing money, the account could fill only about half its targets over
-  the whole period and ended near **VND 10.7m** (-10.2% a year). The rebuild, which rations cash differently, got 13.1m.
+  the whole period and ended near **VND 11.4m** (-9.8% a year). The rebuild, which rations cash differently, got 13.1m.
+  *(Corrected 2026-12-30: the lot code rounded down twice, at the order and again at the fill; it first showed 10.7m. No other
+  figure changes.)*
 - HOSE's lot was 10 shares before 2021; 100 is used throughout, as asked.
 
 ## Checks
