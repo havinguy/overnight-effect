@@ -50,7 +50,7 @@ No variant beats holding over the full sample.
   commit time is local: it was not pushed first, so it is weaker proof than a public timestamp.
 - Look-ahead: cutting or scrambling the future at 6 dates left positions unchanged (12 runs); a deliberately
   peeking version was caught.
-- A separate rebuild from `RULES.md` and the price file matched the filter and holding figures and the KILL
+- A separate rebuild (`rebuild.py`) from `RULES.md` and the price file matched the filter and holding figures and the KILL
   verdict. Its random-filter percentile was 0.76 against 0.74 (draw order is not fixed by the rules).
 - Changed after the first run attempt, before results printed: the look-ahead negative control was made
   stronger, and one month-end signal the ETF did not print (2022-04-29) moves to its next day.
