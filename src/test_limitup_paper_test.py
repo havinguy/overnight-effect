@@ -110,7 +110,7 @@ def test_five_session_hold_and_next_close():
 def fake(n_dates, value, fit=True, status="done"):
     dates = [d.date().isoformat() for d in pd.bdate_range(pt.FIRST, periods=n_dates)]
     rows = [{"date": d, "sym": s, "group": "main", "size": 10, "status": status, "sale_date": d, "fits": fit,
-             **{m: value + (0.001 if s == "A" else -0.001) + (i % 3) * 0.001 for m in pt.MEASURES}}
+             **{m: value + (0.001 if s == "A" else -0.001) + (i % 3) * 0.001 for m in [*pt.MEASURES, "rule_fee25"]}}
             for i, d in enumerate(dates) for s in "AB"]
     return pd.DataFrame(rows)
 
@@ -140,6 +140,14 @@ def test_verdict_completeness_and_deadline():
     late = fake(200, 0.02)                                     # signal dates run well past 30 June 2027
     assert pt.verdict(late, "2027-09-30", True)["dates_used"] == 60
     assert pt.verdict(late, "2027-09-30", True)["signal_dates"] == sum(d <= pt.DEADLINE for d in late.date.unique())
+
+
+def test_sale_cost():
+    r = run(stock({T: {"kind": "ceiling"}, T + 1: {"open": 22_000}})).iloc[0]
+    h = 22_000 / 21_400 - 1
+    assert pt.FEE == 0.00127
+    assert abs(r.rule - ((1 - 0.00127) * h - 0.01)) < 1e-9 and abs(r.rule_fee25 - ((1 - 0.0025) * h - 0.01)) < 1e-9
+    assert "mean_pct_at_0.25_cost_not_deciding" in pt.verdict(fake(60, 0.02), "2027-05-01", True)
 
 
 def test_finished_day():

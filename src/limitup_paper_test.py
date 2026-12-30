@@ -29,7 +29,8 @@ from limitup_framework import paced_ratio  # noqa: E402  (the frozen sale rule)
 
 DIR = bt.OUT / "paper_test"
 FIRST, DEADLINE, MOVE_DATE = "2026-12-30", "2027-06-30", "2026-12-28"
-FEE, LIQ, SIZES, MAIN = 0.0025, 1e10, (10, 50), 10
+FEE, FEE_OLD = 0.00127, 0.0025          # RULES.md amendment 1: 0.127% decides, 0.25% is reported beside it
+LIQ, SIZES, MAIN = 1e10, (10, 50), 10
 NEED, PROGRESS, FULL, MAX_WAIT = 30, 30, 60, 20
 MEASURES = ["rule", "open_only", "avg_0915_0929", "next_close", "hold_5"]
 
@@ -67,7 +68,8 @@ def window_ratio(x: pd.DataFrame) -> float:
     return float((w.c * w.v).sum() / w.v.sum() / x.o.iloc[0])
 
 
-def evaluate(data: dict, index: pd.DataFrame, minutes, first: str, last: str, signal_end: str | None = None) -> pd.DataFrame:
+def evaluate(data: dict, index: pd.DataFrame, minutes, first: str, last: str, signal_end: str | None = None,
+             fee: float = FEE) -> pd.DataFrame:
     """All cases with signal date in [first, signal_end or last], using nothing dated after `last`.
 
     data: symbol -> daily frame (prepare()d); index: date, open, close; minutes(sym, date) -> frame(time,o,c,v) or None.
@@ -103,10 +105,10 @@ def evaluate(data: dict, index: pd.DataFrame, minutes, first: str, last: str, si
                 carry *= d.close.iat[u] / d.ref.iat[u]
 
             base = {"date": date, "sym": sym, "group": group, "sale_date": None}
-            base.update({m: np.nan for m in MEASURES})
+            base.update({m: np.nan for m in [*MEASURES, "rule_fee25"]})
 
             def close_measure(u, c):
-                return (1 - FEE) * (c * d.close.iat[u] / d.ref.iat[u] - 1) - (iclose[pos[d.date.iat[u]]] / iclose[it] - 1)
+                return (1 - fee) * (c * d.close.iat[u] / d.ref.iat[u] - 1) - (iclose[pos[d.date.iat[u]]] / iclose[it] - 1)
 
             if nxt is not None:
                 base["next_close"] = close_measure(nxt, carry_nxt)
@@ -129,30 +131,32 @@ def evaluate(data: dict, index: pd.DataFrame, minutes, first: str, last: str, si
                 if not is_next and not d.hose.iat[sale] and d.ceiling.iat[sale] / d.ref.iat[sale] - 1 > 0.08:
                     gross = d.open.iat[sale] / close                   # moved off HOSE (../RULES.md)
                 base["sale_date"] = s_date
-                base["open_only"] = (1 - FEE) * (gross - 1) - m
+                base["open_only"] = (1 - fee) * (gross - 1) - m
                 x = minutes(sym, s_date)
                 if x is None:
                     status = "dropped_no_minute" if len(index) - 1 - pos[s_date] >= 10 else "waiting_minute"
                 else:
                     x = x[x.v > 0].sort_values("time")
                     status = "done"
-                    base["avg_0915_0929"] = (1 - FEE) * (gross * window_ratio(x) - 1) - m
+                    base["avg_0915_0929"] = (1 - fee) * (gross * window_ratio(x) - 1) - m
             if status == "open" and len(index) - 1 - it >= MAX_WAIT:   # still unsold after 20 sessions
                 status = "marked_unsold"
                 end = index.date.iat[it + MAX_WAIT]
                 held = d[(d.date > date) & (d.date <= end) & (d.volume > 0)]
                 mark = float(np.prod(held.close / held.ref)) if len(held) else 1.0
-                base["rule"] = (1 - FEE) * (mark - 1) - (iclose[it + MAX_WAIT] / iclose[it] - 1)
+                base["rule"] = (1 - fee) * (mark - 1) - (iclose[it + MAX_WAIT] / iclose[it] - 1)
+                base["rule_fee25"] = (1 - FEE_OLD) * (mark - 1) - (iclose[it + MAX_WAIT] / iclose[it] - 1)
 
             for size in SIZES:
                 shares = int(size * 1e6 // (close * 100)) * 100
                 row = {**base, "size": size, "status": status if shares else "too_dear_for_one_lot", "fits": False}
                 if shares and status == "done":
                     ratio, _ = paced_ratio(x, shares, "c", 1.0)
-                    row["rule"] = (1 - FEE) * (gross * ratio - 1) - m
+                    row["rule"] = (1 - fee) * (gross * ratio - 1) - m
+                    row["rule_fee25"] = (1 - FEE_OLD) * (gross * ratio - 1) - m
                     row["fits"] = bool(pos[s_date] == it + 1 and sale == nxt and fits_by_0929(x, shares))
                 rows.append(row)
-    cols = ["date", "sym", "group", "size", "status", "sale_date", "fits", *MEASURES]
+    cols = ["date", "sym", "group", "size", "status", "sale_date", "fits", *MEASURES, "rule_fee25"]
     return pd.DataFrame(rows, columns=cols).sort_values(["date", "sym", "size"]).reset_index(drop=True)
 
 
@@ -187,7 +191,8 @@ def verdict(cases: pd.DataFrame, last: str, complete: bool) -> dict:
     else:
         word = "WEAKER"
     return {**out, "verdict": word, "mean_pct": round(s["mean_bp"] / 100, 3), "t": round(float(s["t"]), 2),
-            "fit_share": round(fit, 3), "cases": int(s["n"]), "dates_used": len(use)}
+            "fit_share": round(fit, 3), "cases": int(s["n"]), "dates_used": len(use),
+            "mean_pct_at_0.25_cost_not_deciding": round(float(v.rule_fee25.mean()) * 100, 3)}
 
 
 def date_hashes(cases: pd.DataFrame) -> dict:
@@ -353,7 +358,7 @@ def print_table(cases: pd.DataFrame) -> None:
         print("per-case table: no cases yet")
         return
     t = cases.copy()
-    t[MEASURES] = (t[MEASURES] * 100).round(2)
+    t[[*MEASURES, "rule_fee25"]] = (t[[*MEASURES, "rule_fee25"]] * 100).round(2)
     print(t.to_string(index=False, na_rep="-"))
 
 
@@ -382,7 +387,7 @@ def match() -> None:
         x = x[(x.date == date) & (x.v > 0)]
         return x[["time", "o", "c", "v"]] if len(x) else None
 
-    cases = evaluate(data, vni[["date", "open", "close"]], minutes, lo, cut, signal_end=hi)
+    cases = evaluate(data, vni[["date", "open", "close"]], minutes, lo, cut, signal_end=hi, fee=FEE_OLD)   # frozen cost
     c = cases[cases["size"] == 10].set_index(["sym", "date"])
     e = pd.read_csv(snap / "events.csv")
     e = e[(e.date >= lo) & (e.date <= hi)]
@@ -392,7 +397,7 @@ def match() -> None:
           "only here", len(c.index.difference(e.index)))
     j = e.join(c, how="inner", rsuffix="_here")
     mine_open = j.open_only
-    frozen_open = (1 - FEE) * j.H - j.m_vni
+    frozen_open = (1 - FEE_OLD) * j.H - j.m_vni
     print("sale date identical:", int((j.exit == j.sale_date).sum()), "of", len(j))
     print("open-only measure, max abs difference (pct points):", float((mine_open - frozen_open).abs().max()) * 100,
           "rows differing > 0.001 pct:", int(((mine_open - frozen_open).abs() > 1e-5).sum()))
@@ -404,7 +409,7 @@ def match() -> None:
     missing_in_here = fe.index.difference(c.index)
     idx = vni.set_index("date")
     m = idx.open.reindex(k.sale_date).to_numpy() / idx.close.reindex(k.index.get_level_values("date")).to_numpy() - 1
-    diff = k.rule - ((1 - FEE) * k.H_rule - m)
+    diff = k.rule - ((1 - FEE_OLD) * k.H_rule - m)
     print("framework triggers", len(fe), "found here", len(k), "not found", len(missing_in_here),
           "| sale date identical:", int((k.exitB == k.sale_date).sum()))
     print("rule measure vs framework sale: max abs difference (pct points):", float(diff.abs().max()) * 100,
