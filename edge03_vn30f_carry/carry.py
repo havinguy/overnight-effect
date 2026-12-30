@@ -27,9 +27,10 @@ def roll_dates(days, lag):
     out = []
     for m in pd.period_range(days[0], days[-1], freq="M"):
         third = pd.date_range(m.start_time, m.end_time.normalize(), freq="W-THU")[2]
-        if third > days[-1] + pd.Timedelta("7D"): continue
+        if third > days[-1]:                                # expiry after the data ends: roll date unknown
+            continue
         i = days.searchsorted(third, "right") - 1 - lag
-        if i >= 0 and third <= days[-1] + pd.Timedelta(days=0 if lag == 0 else 7):
+        if i >= 0:
             out.append(days[i])
     return pd.DatetimeIndex(out)
 
