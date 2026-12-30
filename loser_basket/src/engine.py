@@ -98,7 +98,12 @@ def simulate(P, targets, cost_rt=0.004, lag=1, buy_delay=0, writeoff=True, lot_c
                 amt = np.floor(amt / lot(t, j) + 1e-9) * lot(t, j)
             units[j] += amt / C[t, j]; cash -= amt * (1 + half); bought_at[j] = t; stats["buys"] += 1
             traded_on[t] = traded_on.get(t, 0.0) + amt / nav
-            del orders[j]
+            if scale < 1.0 - 1e-9:                                # short of cash: the rest is retried like any unfilled buy
+                orders[j][1] += 1
+                if orders[j][1] >= 6:
+                    stats["buys_failed"] += 1; del orders[j]
+            else:
+                del orders[j]
         if t in trade_days and trade_days[t] is not None:
             held_count.append(int((units > 1e-12).sum()))
     dead = (units > 0) & (T - 1 - last_trade >= 60)

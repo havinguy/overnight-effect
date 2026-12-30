@@ -72,4 +72,6 @@ Each target is rounded down to whole lots; report how many target stocks can act
 information, not a gate.
 
 ## Dated clarifications
-(none)
+
+**2026-12-30, after returns had been seen** (run 1: KILL, kept in `results/variants_run1.csv`). A code fix to match the rules
+above, no rule changed: a buy cut short for lack of cash was dropped; its remainder is now retried like any unfilled buy.

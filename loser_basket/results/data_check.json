@@ -1,5 +1,5 @@
 {
- "codes_with_hose_history": 566,
+ "note": "Input copied from the low-turnover study's data check: codes with no Vietcap/CafeF price series. Read by fetch_fallback.py.",
  "codes_missing_prices": [
   {
    "code": "AGD",
@@ -106,28 +106,5 @@
    "hose_first": "2010-09-24",
    "hose_last": "2015-12-14"
   }
- ],
- "delisted_from_hose_in_panel": 117,
- "volume_match_within_1pct": [
-  187643,
-  192725
- ],
- "daily_return_match_within_0.2pt": [
-  170990,
-  173470
- ],
- "capital_cafef_vs_vietcap_within_1pct": [
-  15745,
-  16125
- ],
- "shares_vs_vn30_index_files": {
-  "n": 239,
-  "within_1pct": 0.702928870292887,
-  "stale_lower": 0.15481171548117154,
-  "higher": 0.14225941422594143,
-  "median_diff": 0.0,
-  "p05": -0.1999999859419948
- },
- "first_signal": "2012-12-28",
- "share_coverage_min_after_start": 0.9207920792079208
+ ]
 }
