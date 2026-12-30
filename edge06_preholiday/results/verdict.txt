@@ -1,0 +1,6 @@
+1 excess>0, t>=2: pass
+2 both halves: pass
+3 VN30F net>0: pass
+4 double cost: pass
+5 without best 3: pass
+VERDICT: PASS
