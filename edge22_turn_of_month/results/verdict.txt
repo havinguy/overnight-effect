@@ -1,0 +1,7 @@
+1 excess>0, t>=2: FAIL
+2 both halves: pass
+3 VN30F net>0 at both costs: pass
+4 without best 5%: FAIL
+windows: 214 month turns, 133 kept, 26 with Tet, 55 with a holiday closure only
+futures windows without a price (Tet-free, holiday windows included): []
+VERDICT: KILL
