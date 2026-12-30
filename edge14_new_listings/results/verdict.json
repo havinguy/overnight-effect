@@ -1,0 +1,145 @@
+{
+ "verdict": "KILL",
+ "gates": {
+  "1_mean_positive_t_ge_2": false,
+  "2_both_halves_positive": false,
+  "3_positive_at_40bp": false,
+  "4_positive_without_best5pct": false
+ },
+ "primary": {
+  "trades": 155,
+  "quarters": 45,
+  "mean_excess": -0.04962315469327778,
+  "t": -1.5117571087620993,
+  "ci_lo": -0.1139598015230498,
+  "ci_hi": 0.014713492136494248,
+  "median_excess": -0.07253469102241306,
+  "first_half": -0.035866213388961475,
+  "second_half": -0.06320372495523106,
+  "mean_excess_40bp": -0.04950126964553852,
+  "without_best5pct": -0.08676284433566198,
+  "mean_stock": 0.01263995163399638,
+  "median_stock": -0.05662705552259517,
+  "mean_bench": 0.06226310632727415,
+  "share_beating": 0.4064516129032258,
+  "written_off": 0
+ },
+ "listings_on_hose_since_2012": 233,
+ "liquid_listings": 165,
+ "skipped": {
+  "no_price_data": [
+   "CLP",
+   "PME"
+  ],
+  "too_thin": 64
+ },
+ "information": {
+  "hold_20": {
+   "trades": 160,
+   "quarters": 46,
+   "mean_excess": -0.04770150435270708,
+   "t": -4.12116875552721,
+   "ci_lo": -0.07038801734878683,
+   "ci_hi": -0.025014991356627325,
+   "median_excess": -0.03430343978935063,
+   "first_half": -0.050321350053758686,
+   "second_half": -0.04508165865165547,
+   "mean_excess_40bp": -0.04758433928790618,
+   "without_best5pct": -0.06387452875630918,
+   "mean_stock": -0.037348366177311895,
+   "median_stock": -0.020750372461632693,
+   "mean_bench": 0.010353138175395188,
+   "share_beating": 0.31875,
+   "written_off": 0
+  },
+  "hold_60": {
+   "trades": 159,
+   "quarters": 46,
+   "mean_excess": -0.05425922999094672,
+   "t": -2.352281788281574,
+   "ci_lo": -0.0994698383934148,
+   "ci_hi": -0.00904862158847864,
+   "median_excess": -0.05367957539964907,
+   "first_half": -0.044271236035005684,
+   "second_half": -0.0641223740224385,
+   "mean_excess_40bp": -0.05412595775385059,
+   "without_best5pct": -0.0888681871781115,
+   "mean_stock": -0.02361555078917961,
+   "median_stock": -0.048804254142909564,
+   "mean_bench": 0.03064367920176711,
+   "share_beating": 0.3584905660377358,
+   "written_off": 0
+  },
+  "hold_250": {
+   "trades": 145,
+   "quarters": 44,
+   "mean_excess": 0.0005432031876098546,
+   "t": 0.00619213588060422,
+   "ci_lo": -0.17139718511204505,
+   "ci_hi": 0.17248359148726478,
+   "median_excess": -0.10803166610218073,
+   "first_half": -0.0516445017666081,
+   "second_half": 0.05201600807396181,
+   "mean_excess_40bp": 0.0005418689647684162,
+   "without_best5pct": -0.164774620331923,
+   "mean_stock": 0.17336976303083532,
+   "median_stock": -0.005466163470555063,
+   "mean_bench": 0.17282655984322545,
+   "share_beating": 0.35172413793103446,
+   "written_off": 0
+  },
+  "movers": {
+   "trades": 73,
+   "quarters": 37,
+   "mean_excess": -0.011359344606726255,
+   "t": -0.29214909097808367,
+   "ci_lo": -0.08756808910305493,
+   "ci_hi": 0.06484939988960241,
+   "median_excess": -0.051601442043595735,
+   "first_half": 0.028905644517020466,
+   "second_half": -0.050536090781182506,
+   "mean_excess_40bp": -0.011331443634524154,
+   "without_best5pct": -0.05417396033556345,
+   "mean_stock": 0.06855515119185628,
+   "median_stock": -0.020578024441875176,
+   "mean_bench": 0.07991449579858255,
+   "share_beating": 0.3835616438356164,
+   "written_off": 0
+  },
+  "first_time": {
+   "trades": 82,
+   "quarters": 32,
+   "mean_excess": -0.08368727830691511,
+   "t": -2.0539351374562216,
+   "ci_lo": -0.16354718356404974,
+   "ci_hi": -0.003827373049780494,
+   "median_excess": -0.08731347165804138,
+   "first_half": -0.05249443865266645,
+   "second_half": -0.11488011796116375,
+   "mean_excess_40bp": -0.08348172450900254,
+   "without_best5pct": -0.11950144628965147,
+   "mean_stock": -0.03713821382604962,
+   "median_stock": -0.08062324718072633,
+   "mean_bench": 0.046549064480865494,
+   "share_beating": 0.4268292682926829,
+   "written_off": 0
+  },
+  "open_to_5th_close": {
+   "all": {
+    "n": 145,
+    "mean": 0.018072715293991026,
+    "median": -0.010000250707398517
+   },
+   "first_time": {
+    "n": 84,
+    "mean": 0.050687905149183456,
+    "median": 0.01184576741576504
+   },
+   "movers": {
+    "n": 61,
+    "mean": -0.026840005162339545,
+    "median": -0.03225735672104024
+   }
+  }
+ }
+}

@@ -1,0 +1,110 @@
+{
+ "note": "Input copied from the low-turnover study's data check: codes with no Vietcap/CafeF price series. Read by fetch_fallback.py.",
+ "codes_missing_prices": [
+  {
+   "code": "AGD",
+   "hose_first": "2010-01-07",
+   "hose_last": "2013-08-27"
+  },
+  {
+   "code": "ALP",
+   "hose_first": "2009-01-02",
+   "hose_last": "2014-12-30"
+  },
+  {
+   "code": "BAS",
+   "hose_first": "2009-01-02",
+   "hose_last": "2012-05-02"
+  },
+  {
+   "code": "BTC",
+   "hose_first": "2009-01-02",
+   "hose_last": "2009-06-26"
+  },
+  {
+   "code": "CLP",
+   "hose_first": "2012-11-15",
+   "hose_last": "2014-05-14"
+  },
+  {
+   "code": "DCC",
+   "hose_first": "2009-01-02",
+   "hose_last": "2011-12-14"
+  },
+  {
+   "code": "DVD",
+   "hose_first": "2009-12-22",
+   "hose_last": "2011-09-01"
+  },
+  {
+   "code": "FBT",
+   "hose_first": "2009-01-02",
+   "hose_last": "2013-06-14"
+  },
+  {
+   "code": "FPC",
+   "hose_first": "2009-01-02",
+   "hose_last": "2011-08-10"
+  },
+  {
+   "code": "HT2",
+   "hose_first": "2009-03-26",
+   "hose_last": "2010-04-15"
+  },
+  {
+   "code": "MCV",
+   "hose_first": "2009-01-02",
+   "hose_last": "2012-05-10"
+  },
+  {
+   "code": "NHW",
+   "hose_first": "2010-01-26",
+   "hose_last": "2015-02-24"
+  },
+  {
+   "code": "NKD",
+   "hose_first": "2009-01-02",
+   "hose_last": "2010-12-14"
+  },
+  {
+   "code": "NVN",
+   "hose_first": "2010-03-30",
+   "hose_last": "2015-05-04"
+  },
+  {
+   "code": "PHT",
+   "hose_first": "2009-09-28",
+   "hose_last": "2013-01-23"
+  },
+  {
+   "code": "PME",
+   "hose_first": "2017-11-08",
+   "hose_last": "2021-12-03"
+  },
+  {
+   "code": "RHC",
+   "hose_first": "2009-01-02",
+   "hose_last": "2009-06-19"
+  },
+  {
+   "code": "SBC",
+   "hose_first": "2010-06-02",
+   "hose_last": "2015-02-11"
+  },
+  {
+   "code": "TIC",
+   "hose_first": "2009-10-12",
+   "hose_last": "2017-10-11"
+  },
+  {
+   "code": "TRI",
+   "hose_first": "2009-01-02",
+   "hose_last": "2012-04-09"
+  },
+  {
+   "code": "VTF",
+   "hose_first": "2010-09-24",
+   "hose_last": "2015-12-14"
+  }
+ ]
+}
