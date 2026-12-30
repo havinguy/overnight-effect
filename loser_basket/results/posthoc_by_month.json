@@ -1,0 +1,50 @@
+{
+ "month_1": {
+  "months": 168,
+  "losers_minus_eligible": -0.020523333239774146,
+  "losers_t": -5.111152833946185,
+  "winners_minus_eligible": 0.005144599194817377,
+  "losers_minus_winners": -0.025667932434591523,
+  "losers_minus_winners_t": -3.826592642751039
+ },
+ "month_2": {
+  "months": 168,
+  "losers_minus_eligible": -0.012353771402434766,
+  "losers_t": -3.308605777217522,
+  "winners_minus_eligible": 0.004555292540942686,
+  "losers_minus_winners": -0.016909063943377454,
+  "losers_minus_winners_t": -2.8252137811360027
+ },
+ "month_3": {
+  "months": 168,
+  "losers_minus_eligible": -0.016905295699188895,
+  "losers_t": -4.3056100529640915,
+  "winners_minus_eligible": 0.0007542061616548991,
+  "losers_minus_winners": -0.01765950186084379,
+  "losers_minus_winners_t": -2.8546753052396783
+ },
+ "month_4": {
+  "months": 168,
+  "losers_minus_eligible": -0.00832493518640328,
+  "losers_t": -1.819433239686308,
+  "winners_minus_eligible": 0.0002031847658066416,
+  "losers_minus_winners": -0.008528119952209921,
+  "losers_minus_winners_t": -1.2205851348363999
+ },
+ "month_5": {
+  "months": 168,
+  "losers_minus_eligible": -0.002092736196406501,
+  "losers_t": -0.4825644134617504,
+  "winners_minus_eligible": 0.0003785106633814317,
+  "losers_minus_winners": -0.0024712468597879325,
+  "losers_minus_winners_t": -0.4100240909786169
+ },
+ "month_6": {
+  "months": 168,
+  "losers_minus_eligible": -0.011202218453200297,
+  "losers_t": -2.42120848464842,
+  "winners_minus_eligible": 0.0029908953214798665,
+  "losers_minus_winners": -0.014193113774680164,
+  "losers_minus_winners_t": -2.336985200500434
+ }
+}
