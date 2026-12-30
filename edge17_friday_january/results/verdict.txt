@@ -1,0 +1,6 @@
+1 excess>0, t>=2: FAIL
+2 both halves: FAIL
+3 VN30F net>0 at both costs: FAIL
+4 without best 5%: FAIL
+five-tries bar (t>=2.6), not part of verdict: NOT cleared
+VERDICT: KILL
