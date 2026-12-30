@@ -55,3 +55,13 @@ Percent per case, against the ceiling close:
 - The per-case log, prices and volumes stay on this machine (gitignored). Git gets the rules, code, tests and a
   status file: counts, failures and a hash of the finished rows. A changed hash for the same finished rows means
   the source revised its history, and is reported.
+
+## Amendment 1 (2026-12-30, before the close of the first signal date; no case existed)
+
+- **Sale cost: 0.127%** (0.027% brokerage with the exchange fee included, plus the 0.1% sales tax) replaces 0.25%
+  in every measure, including the deciding one. Asked for by the owner: use the cheapest trading cost available.
+- **This makes the test slightly easier to pass**, by about 0.12 points on the mean. The +1.0% bar and every other
+  rule are unchanged.
+- The deciding measure is also reported at the old 0.25% cost. That figure does not decide.
+- The 0.027% rate was supplied as DNSE's and VPBankS's published fee. It was not confirmed here from a broker's own
+  page.
