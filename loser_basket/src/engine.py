@@ -11,7 +11,7 @@ def month_ends(cal):
     return [int(x) for x in s.groupby([cal.year, cal.month]).last()]
 
 
-def simulate(P, targets, cost_rt=0.004, lag=1, buy_delay=0, writeoff=True, lot_capital=None):
+def simulate(P, targets, cost_rt=0.004, lag=1, buy_delay=0, writeoff=True, lot_capital=None, sides=None):
     """targets: {signal_row: {code index: weight}} (None = no rebalance). Trade at close of s+lag. With lot_capital (VND at
     NAV 1.0) every order is a whole number of 100-share lots at the raw price.
     Returns (period frame, stats). NAV is read at each trade-date close before that day's trades."""
@@ -23,7 +23,7 @@ def simulate(P, targets, cost_rt=0.004, lag=1, buy_delay=0, writeoff=True, lot_c
         ret = np.vstack([np.full(n, np.nan), C[1:] / px[:-1] - 1])
     last_trade = np.array([np.flatnonzero(V[:, j] > 0).max(initial=-1) for j in range(n)])
     lasthose = np.array([cal.searchsorted(meta[c]["last"], side="right") - 1 for c in codes])
-    half = cost_rt / 2
+    buy_c, sell_c = sides if sides else (cost_rt / 2, cost_rt / 2)
     trade_days = {s + lag: tg for s, tg in targets.items() if s + lag < T}   # tg None = mark the period, no rebalance
     start = min(trade_days)
     def lot(t, j):                                                # one 100-share lot in NAV units
@@ -57,7 +57,7 @@ def simulate(P, targets, cost_rt=0.004, lag=1, buy_delay=0, writeoff=True, lot_c
         for j in np.flatnonzero((units > 0) & (t > lasthose)):
             if V[t, j] > 0:
                 amt = units[j] * px[t, j]
-                cash += amt * (1 - half); units[j] = 0.0; orders.pop(int(j), None); stats["forced_exits"] += 1
+                cash += amt * (1 - sell_c); units[j] = 0.0; orders.pop(int(j), None); stats["forced_exits"] += 1
                 traded_on[t] = traded_on.get(t, 0.0) + amt / nav
         limit = 0.045 if cal[t] < LIMIT_CHANGE else 0.065
         sells, buys = [], []
@@ -71,7 +71,7 @@ def simulate(P, targets, cost_rt=0.004, lag=1, buy_delay=0, writeoff=True, lot_c
                 amt = min(-delta, units[j] * px[t, j])
                 if lot_capital and target_of[j] > 0:              # partial sales in whole lots; exits sell everything
                     amt = np.floor(amt / lot(t, j)) * lot(t, j)
-                units[j] -= amt / px[t, j]; cash += amt * (1 - half); del orders[j]
+                units[j] -= amt / px[t, j]; cash += amt * (1 - sell_c); del orders[j]
                 if units[j] * px[t, j] < 1e-12:
                     units[j] = 0.0
                 traded_on[t] = traded_on.get(t, 0.0) + amt / nav
@@ -90,13 +90,13 @@ def simulate(P, targets, cost_rt=0.004, lag=1, buy_delay=0, writeoff=True, lot_c
                 orders[j][1] += 1
                 if orders[j][1] >= 6:                             # first try plus 5 retries
                     stats["buys_failed"] += 1; del orders[j]
-        need = sum(d for _, d in ready) * (1 + half)
+        need = sum(d for _, d in ready) * (1 + buy_c)
         scale = min(1.0, max(cash, 0.0) / need) if need > 0 else 0.0
         for j, delta in ready:
             amt = delta * scale
             if lot_capital:
                 amt = np.floor(amt / lot(t, j) + 1e-9) * lot(t, j)
-            units[j] += amt / C[t, j]; cash -= amt * (1 + half); bought_at[j] = t; stats["buys"] += 1
+            units[j] += amt / C[t, j]; cash -= amt * (1 + buy_c); bought_at[j] = t; stats["buys"] += 1
             traded_on[t] = traded_on.get(t, 0.0) + amt / nav
             if scale < 1.0 - 1e-9:                                # short of cash: the rest is retried like any unfilled buy
                 orders[j][1] += 1

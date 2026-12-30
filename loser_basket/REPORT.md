@@ -49,6 +49,21 @@ Here, before costs and after the verdict, the 10 losers **trailed** the eligible
 
 The basket did worse than all 1,000 random-cohort placebos (their mean -0.24%/month, from trading and cost drag).
 
+## Cheapest retail cost: 15.4 bp round trip (added after the verdict, not part of the rules)
+2.7 bp a side plus the 0.1% tax on sales, so 2.7 bp on buys and 12.7 bp on sales, charged to the basket and to equal weight.
+The registered verdict stays at 40 bp. All four pass marks also fail here (`results/cheap_cost.json`).
+
+| | excess %/month (t) | halves | Sharpe vs VN-Index | without 12 best | basket a year |
+|---|---|---|---|---|---|
+| 40 bp (registered) | -1.71 (-5.36) | -1.68 / -1.75 | -0.33 vs 0.60 | -2.31 | -13.8% |
+| 15.4 bp, sale money reused the same day | -1.62 (-5.10) | -1.60 / -1.64 | -0.29 vs 0.60 | -2.21 | -12.5% |
+| 15.4 bp, buys wait 2 sessions for the cash | -1.71 (-5.02) | -1.70 / -1.72 | -0.36 vs 0.60 | -2.33 | -13.7% |
+
+The basket reuses sale money the same day. DNSE's help page lists 12.5% a year for that advance, about 0.07% of the amount
+for two calendar days, and the second row does **not** charge it. Waiting for settlement avoids the fee (third row) but does
+worse here. The 2.7 bp fee level was supplied with the request and matches the exchange's mandatory fee; I did not confirm it
+on a broker's fee schedule.
+
 ## At VND 50 million with 100-share lots
 - **Holdings:** given a fresh VND 50m at each rebalance, a median **14 of 19** target stocks can be bought (range 7 to 19).
   An equal slot is about VND 2.5m, so a share priced above about VND 25,000 does not fit in one lot.

@@ -1,0 +1,46 @@
+{
+ "15.4bp": {
+  "months": 171,
+  "excess_pm": -0.016193507946227623,
+  "nw_t": -5.098792776861586,
+  "nw_lo": -0.022418368803220977,
+  "nw_hi": -0.00996864708923427,
+  "boot_lo": -0.02240535068123239,
+  "boot_hi": -0.00992306457174943,
+  "first_half": -0.015976623688876306,
+  "second_half": -0.01640787029360974,
+  "without_best12": -0.02205514598433847,
+  "cagr": -0.12498520330364904,
+  "cagr_ew": 0.08112230435271606,
+  "sharpe": -0.2855923301482823,
+  "sharpe_index": 0.6047689437571799,
+  "gates": {
+   "1_excess_t_ge_2": false,
+   "2_both_halves_positive": false,
+   "3_sharpe_above_vnindex": false,
+   "4_positive_without_best12": false
+  }
+ },
+ "15.4bp, buys 2 sessions after sales (no cash advance)": {
+  "months": 171,
+  "excess_pm": -0.01710158968010689,
+  "nw_t": -5.016806088673144,
+  "nw_lo": -0.02378295531006185,
+  "nw_hi": -0.010420224050151933,
+  "boot_lo": -0.023829383412309557,
+  "boot_hi": -0.01028055398903782,
+  "first_half": -0.01695185813204946,
+  "second_half": -0.017249580163652026,
+  "without_best12": -0.02325935130206862,
+  "cagr": -0.1370370226252534,
+  "cagr_ew": 0.07483573970244217,
+  "sharpe": -0.3575937953389326,
+  "sharpe_index": 0.6047689437571799,
+  "gates": {
+   "1_excess_t_ge_2": false,
+   "2_both_halves_positive": false,
+   "3_sharpe_above_vnindex": false,
+   "4_positive_without_best12": false
+  }
+ }
+}
