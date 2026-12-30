@@ -1,0 +1,19 @@
+combination,cost,versus,cut,positions,sell_cases,keep_cases,mean_bp,t
+losers,main 15.4bp,always keep,all,4014,427,3587,10.928,1.173
+losers,main 15.4bp,always keep,first half,891,158,733,32.757,1.972
+losers,main 15.4bp,always keep,second half,3123,269,2854,4.700,0.434
+losers,main 15.4bp,always sell,all,4014,427,3587,57.185,0.802
+losers,main 15.4bp,always sell,first half,891,158,733,-28.138,-0.394
+losers,main 15.4bp,always sell,second half,3123,269,2854,81.528,0.914
+losers,30bp,always keep,all,4014,427,3587,10.920,1.173
+losers,30bp,always keep,first half,891,158,733,32.733,1.972
+losers,30bp,always keep,second half,3123,269,2854,4.697,0.434
+losers,30bp,always sell,all,4014,427,3587,57.143,0.802
+losers,30bp,always sell,first half,891,158,733,-28.117,-0.394
+losers,30bp,always sell,second half,3123,269,2854,81.468,0.914
+losers,40bp,always keep,all,4014,427,3587,10.920,1.173
+losers,40bp,always keep,first half,891,158,733,32.733,1.972
+losers,40bp,always keep,second half,3123,269,2854,4.697,0.434
+losers,40bp,always sell,all,4014,427,3587,57.143,0.802
+losers,40bp,always sell,first half,891,158,733,-28.117,-0.394
+losers,40bp,always sell,second half,3123,269,2854,81.468,0.914
