@@ -39,3 +39,6 @@ in both halves; positive at 40 bp; positive without the best 5% of months. No tu
 
 ## Information only
 10 and 40 pairs; triggers 1.5 and 2.5 sigma.
+
+**2026-12-30, after a first output had been seen** (kept in `results/variants_run1_bug.csv`; it is invalid). Code bug, no rule
+changed: at each new formation the strategy's old positions were never marked for sale, so it largely kept the first year's pairs.
