@@ -1,0 +1,69 @@
+{
+  "verdict": "KILL",
+  "marks": {
+    "1_alpha_t_ge_2": false,
+    "2_both_halves": true,
+    "3_sharpe_above_long": true,
+    "4_alpha_positive_double_cost": true,
+    "5_positive_without_best_5pct": false
+  },
+  "baseline": {
+    "days": 2253,
+    "alpha_bp_day": 1.8248335566286416,
+    "alpha_pct_year": 4.598580562704177,
+    "t_alpha": 1.2046826532828936,
+    "alpha_h1_bp": 2.498504673953165,
+    "alpha_h2_bp": 1.1827208996906324,
+    "net_pct_year": 9.82223101979131,
+    "bench_pct_year": 11.423503705417279,
+    "sharpe": 0.633016453236386,
+    "bench_sharpe": 0.49803674463329456,
+    "total_pct": 115.96447186151613,
+    "max_dd_pct": -23.981479601413646,
+    "time_long_pct": 61.25166444740346,
+    "sides_per_year": 22.81757656458056
+  },
+  "double": {
+    "days": 2253,
+    "alpha_bp_day": 1.4288829214340713,
+    "alpha_pct_year": 3.6007849620138597,
+    "t_alpha": 0.9423071717908608,
+    "alpha_h1_bp": 2.0783316598159076,
+    "alpha_h2_bp": 0.8088881376618755,
+    "net_pct_year": 8.165785266256961,
+    "bench_pct_year": 9.981811613667217,
+    "sharpe": 0.5262082740640083,
+    "bench_sharpe": 0.43525109674850215,
+    "total_pct": 86.24007753192784,
+    "max_dd_pct": -28.53546753477967,
+    "time_long_pct": 61.25166444740346,
+    "sides_per_year": 22.81757656458056
+  },
+  "trades": 103,
+  "dropped_best": 6,
+  "rest_sum_pct": -39.233121377458005,
+  "all_sum_pct": 108.08381453916354,
+  "win_pct": 36.89320388349515,
+  "first_day": "2017-11-07",
+  "last_day": "2026-11-17",
+  "index_check": {
+    "first": "2012-05-07",
+    "last": "2017-08-09",
+    "days": 1311,
+    "net_pct_year": -0.6600055145192745,
+    "hold_pct_year": 7.233356488442507,
+    "sharpe": -0.06054426999183648,
+    "hold_sharpe": 0.45326926717883353,
+    "alpha_pct_year": -4.011393272333338,
+    "t_alpha": -1.0803896436616642
+  },
+  "expiries_without_second_month": [
+    "2020-04-16"
+  ],
+  "missing_night": [
+    "2020-04-17"
+  ],
+  "missing_session": [
+    "2020-05-21"
+  ]
+}

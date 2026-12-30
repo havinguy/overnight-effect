@@ -1,0 +1,5 @@
+rule,capital_vnd_million,end_vnd_million,min_vnd_million,worst_fall_vnd_million,worst_day_vnd_million,margin_need_first_vnd_million,margin_need_max_vnd_million,margin_need_last_vnd_million,days_below_margin
+strategy,40.0,137.2,39.0,-41.3,-10.7,14.4,35.5,31.3,0
+strategy,50.0,147.2,49.0,-41.3,-10.7,14.4,35.5,31.3,0
+always_long,40.0,140.3,6.7,-62.1,-13.3,14.4,35.5,31.3,5
+always_long,50.0,150.3,16.7,-62.1,-13.3,14.4,35.5,31.3,0
