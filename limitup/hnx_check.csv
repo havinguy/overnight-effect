@@ -1,0 +1,15 @@
+study,universe,measure,n,mean_bp,t
+exit backtest,as published,extra from waiting (decides),22838,219.672,54.116
+exit backtest,as published,2011-2018,10346,175.246,40.252
+exit backtest,as published,2019-2026,12492,256.466,40.323
+framework,as published,B minus A (decides M1),4070,201.624,22.233
+framework,as published,B minus C (M2),4070,-41.145,-0.551
+exit backtest,HNX strays removed,extra from waiting (decides),22528,219.390,54.495
+exit backtest,HNX strays removed,2011-2018,10161,174.972,41.518
+exit backtest,HNX strays removed,2019-2026,12367,255.886,40.050
+framework,HNX strays removed,B minus A (decides M1),4056,201.412,22.207
+framework,HNX strays removed,B minus C (M2),4056,-39.809,-0.533
+buy strategy,as published,"net per trade, all-filled",8801,149.999,8.393
+buy strategy,as published,"net per trade, pessimistic",5957,-12.587,-0.812
+buy strategy,HNX strays removed,"net per trade, all-filled",8759,149.338,8.327
+buy strategy,HNX strays removed,"net per trade, pessimistic",5886,-10.636,-0.665

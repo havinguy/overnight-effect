@@ -90,3 +90,22 @@ python3 src/limitup_backtest.py   # about 5 minutes
 ```
 
 A later pull may differ if VCI revises history.
+
+## Note, 2026-12-30: HNX stocks that passed the HOSE test
+
+The verdict above is left as written. The HOSE test (ceiling and floor fit HOSE's formula on that day) also passes
+some cheap HNX stocks on single days, because 100 VND ticks can round 7% and 10% to the same price. Rerun with the
+added requirement that most of the stock's last 60 traded days fit ([hnx_check.csv](hnx_check.csv),
+`src/limitup_hnx_check.py`):
+
+| | as published | HNX strays removed |
+|---|---|---|
+| Exit backtest: events | 22,838 | 22,528 |
+| Extra from waiting (decides) | +219.7 bp (t 54.1) | +219.4 bp (t 54.5) |
+| 2011-2018 / 2019-2026 | +175.3 / +256.5 | +175.0 / +255.9 |
+| Framework, B minus A (M1) | +201.6 bp (t 22.2) | +201.4 bp (t 22.2) |
+| Framework, B minus C (M2) | -41.1 bp (t -0.55) | -39.8 bp (t -0.53) |
+| Buy strategy, per trade, all filled | +150.0 bp (t 8.4) | +149.3 bp (t 8.3) |
+| Buy strategy, per trade, harsh fills | -12.6 bp (t -0.8) | -10.6 bp (t -0.7) |
+
+No verdict changes. Not rerun: the stress test, the fill tests, the portfolio draws and the combinations.
