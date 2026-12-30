@@ -1,0 +1,19 @@
+cost,versus,cut,months,mean_pct_per_month,t
+main 15.4bp,basket without the rule,all,142,-0.1632,-1.5408
+main 15.4bp,basket without the rule,first half,71,-0.0662,-0.6065
+main 15.4bp,basket without the rule,second half,71,-0.2603,-1.4720
+main 15.4bp,equal weight,all,142,0.3870,0.8231
+main 15.4bp,equal weight,first half,71,0.8010,1.7801
+main 15.4bp,equal weight,second half,71,-0.0269,-0.0352
+30bp,basket without the rule,all,142,-0.1766,-1.6631
+30bp,basket without the rule,first half,71,-0.0794,-0.7270
+30bp,basket without the rule,second half,71,-0.2737,-1.5439
+30bp,equal weight,all,142,0.3347,0.7106
+30bp,equal weight,first half,71,0.7555,1.6782
+30bp,equal weight,second half,71,-0.0862,-0.1127
+40bp,basket without the rule,all,142,-0.1856,-1.7465
+40bp,basket without the rule,first half,71,-0.0881,-0.8067
+40bp,basket without the rule,second half,71,-0.2830,-1.5949
+40bp,equal weight,all,142,0.2991,0.6343
+40bp,equal weight,first half,71,0.7248,1.6092
+40bp,equal weight,second half,71,-0.1266,-0.1655

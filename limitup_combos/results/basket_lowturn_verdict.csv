@@ -1,0 +1,22 @@
+verdict,DROP
+basket without the rule: t>=2.7,False
+basket without the rule: both halves >0,False
+basket without the rule: positive at 30bp,False
+basket without the rule: positive at 40bp,False
+equal weight: t>=2.7,False
+equal weight: both halves >0,False
+equal weight: positive at 30bp,True
+equal weight: positive at 40bp,True
+codes,664
+signals,143
+first_signal,2014-12-31
+eligible_median,184.0
+ceiling_sales,434
+buys,2023
+"lots 50m, with rule: CAGR %",4.32
+"lots 50m, with rule: unaffordable buys",2279
+"lots 50m, without: CAGR %",5.2
+"lots 50m, without: unaffordable buys",2295
+with rule: CAGR %,10.68
+without rule: CAGR %,12.64
+equal weight: CAGR %,3.69
