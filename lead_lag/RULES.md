@@ -55,3 +55,15 @@ Gross; cost 2.3 and 5.3 bp; entry one minute later (t+3, exit t+8); longs; short
 
 ## Scope
 Paper only. No broker connection, no orders.
+
+## Amendment, 2026-12-30: trading cost (made AFTER all results had been seen)
+Harry's instruction of 2026-12-30: "from now on, implement the cheapest trading cost available". Because the results of this
+study were already known, **the verdict's cost stays 3.3 bp**. Other costs are reported beside it and cannot change it.
+
+- DNSE's derivatives fee schedule, effective 2026-05-01, read 2026-12-30
+  (https://hdsd.dnse.com.vn/san-pham-dich-vu/bieu-phi-dich-vu-dnse/bieu-phi-giao-dich-phai-sinh): commission VND 1,000 per
+  contract per side below 100 contracts a day; exchange fee 2,700; clearing 2,550; income tax 0.1% x price x multiplier x
+  initial margin ratio / 2 per side. With the 2.3 bp fee-and-tax figure this study already assumes that commission.
+- One tick (0.1 point) of slippage per side stays in the main case: 2.3 + 1.0 = 3.3 bp.
+- Added sensitivities: **3.2 bp** (zero commission, reported for VNDirect by a web search; its page refused the request, so
+  unverified) and **3.5 bp** (ACBS, VND 3,000 per contract, figure supplied in the request, not checked).
