@@ -1,0 +1,6 @@
+variant,triggers,minute_triggers,ATO_alone_completed
+base 50m,4070,1068,0.9784
+40m,3942,1028,0.9815
+50m in one name,4224,1136,0.9181
+later pieces at minute low,4070,1068,0.9784
+auction 70% of 09:15 bar,4070,1068,0.9738
