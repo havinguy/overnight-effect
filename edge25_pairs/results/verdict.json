@@ -1,0 +1,35 @@
+{
+ "verdict": "KILL",
+ "gates": {
+  "1_excess_t_ge_2": false,
+  "2_both_halves_positive": false,
+  "3_positive_at_40bp": false,
+  "4_positive_without_best5pct": false
+ },
+ "formations": 14,
+ "first_month": "2013-01-02",
+ "primary": {
+  "case": "PRIMARY",
+  "cost": "15.4bp",
+  "months": 166,
+  "excess_pm": -0.0027525381305251962,
+  "nw_t": -2.4896082571991127,
+  "nw_lo": -0.004919535576902121,
+  "nw_hi": -0.0005855406841482713,
+  "boot_lo": -0.0049073412648917075,
+  "boot_hi": -0.0005200483305563641,
+  "first_half": -0.005596907194625293,
+  "second_half": 9.183093357490036e-05,
+  "without_best5pct": -0.004256658918350175,
+  "cagr_pairs": 0.09214208048017003,
+  "cagr_bench": 0.12721186579352195,
+  "sharpe_pairs": 0.5674253571794385,
+  "sharpe_bench": 0.7200056050215352,
+  "maxdd_pairs": -0.33124404910232197,
+  "maxdd_bench": -0.27807460492735847,
+  "switches": 937,
+  "closed_by_delisting": 1,
+  "sold_x_nav": 37.0838258081596,
+  "bought_x_nav": 37.901448342690216
+ }
+}
