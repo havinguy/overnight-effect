@@ -64,12 +64,12 @@ def calendar() -> tuple[pd.DatetimeIndex, set, set]:
 def prepare(checks: list[str], f1: dict, f2: dict, cal, roll) -> pd.DataFrame:
     """One row per day: O, C_prev, P(T) and sigma(T) for each check."""
     rows = []
-    for prev, t in zip(cal[:-1], cal[1:]):
+    for prev, t in zip([None, *cal[:-1]], cal):     # the first day has no C_prev but belongs to the sigma history
         day = f1.get(t)
         if day is None:
             continue
         o = pick(day, mins("08:45"), mins("09:06"), 1)
-        c = pick((f2 if t in roll else f1).get(prev), mins("14:45"), mins("14:46"), 2, -1)
+        c = np.nan if prev is None else pick((f2 if t in roll else f1).get(prev), mins("14:45"), mins("14:46"), 2, -1)
         rows.append(dict(date=t, O=o, C=c, **{T: pick(day, mins(T) - 5, mins(T), 2, -1) for T in checks}))
     d = pd.DataFrame(rows).set_index("date")
     for T in checks:
