@@ -36,7 +36,7 @@ def load():
         if len(p):
             # amendments 1-2: VCI traded value is empty before 2022-09-15 and far too small to 2024-07-19;
             # up to then use adjusted close x volume (VND million)
-            p["value"] = p.value.where((p.value > 0) & (p.date >= "2024-07-22"), p.close * p.volume / 1e6)
+            p["value"] = p.value.where((p.value > 0) & (p.index >= "2024-07-22"), p.close * p.volume / 1e6)
             for k in cols:
                 cols[k][s] = p[k].reindex(cal)
     close, volume, value = (pd.DataFrame(cols[k], index=cal) for k in ("close", "volume", "value"))
