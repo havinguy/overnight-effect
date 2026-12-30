@@ -57,9 +57,9 @@ def chart(sym):
                        "value": d["accumulatedValue"]})            # value: VND million, unadjusted
     return df[df.date <= CUT]
 
-def prices():
+def prices(reverse=False):
     syms = ["VNINDEX"] + sorted(p.stem for p in (HERE.parent / "insider_purchases" / "data" / "cafef").glob("*.json"))
-    for i, s in enumerate(syms):
+    for i, s in enumerate(syms[::-1] if reverse else syms):
         f = DATA / "prices" / f"{s}.csv"
         if f.exists():
             continue
@@ -68,4 +68,4 @@ def prices():
         time.sleep(1.5)
 
 if __name__ == "__main__":
-    {"events": events, "prices": prices}[sys.argv[1]]()
+    {"events": events, "prices": prices, "prices-reverse": lambda: prices(True)}[sys.argv[1]]()
