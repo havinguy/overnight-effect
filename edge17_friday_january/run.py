@@ -61,6 +61,8 @@ def fut(a, b):
         front = t.to_period("M")
         front = front if expiry(front) >= t else front + 1
         s = f1 if m == front else f2 if m == front + 1 else None
+        if m == front and t not in f1.index and cal[cal.get_loc(t) - 1] == expiry(front - 1):
+            s = f2      # vendor gap: no F1M bar the day after expiry; the F2M row is the new front (repo roll-gap audit)
         if s is None or t not in s.index:
             return None
         px.append(s[t])
