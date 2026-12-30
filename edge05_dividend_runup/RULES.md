@@ -66,4 +66,9 @@ dividend; mean excess per trade; concurrent positions.
   in the benchmark.
 
 ## Amendments
-None.
+1. **Traded value (made AFTER seeing a first result).** VCI's `accumulatedValue` is empty before 2022-09-15, so
+   the first run failed every earlier stock and tested 2022-2026 only (238 trades: KILL; `results/run1_*`).
+   Before that date traded value is now **adjusted close x volume**. Adjustment scales old prices down, so
+   this understates old value and admits fewer stocks than VND 1 billion would; which stocks it excludes
+   depends on their later payouts. Applies to the eligibility filter (strategy and benchmark alike) and to
+   the yield used in the information-only rows. Nothing else changes.
