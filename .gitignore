@@ -21,3 +21,10 @@ OBJECTIVE.md
 docs/OBJECTIVE_CONTEXT.md
 QUESTIONS.md
 PARKED.md
+limitup/holdings.txt
+limitup/paper_log.csv
+limitup/framework/tool/holdings.csv
+limitup/framework/tool/paper_log.csv
+limitup/framework/tool/today.txt
+limitup/framework/tool/.cache/
+limitup/paper_test/local/

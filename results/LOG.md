@@ -163,3 +163,7 @@ Label/date/flag column sweep. Covers every bool, object and date column of the 3
 - 2 of the 10 'random' placebo dates per series in regime_changepoint_placebo.csv and ..._repaired_placebo.csv: 2019-11-14 -> 2019-11-13 and 2020-05-26 -> 2020-05-22.
 The placebo dates are fixed-seed draws of positions in the night list, so adding one night shifts the draws. The placebo result line in both audit mds is identical: random dates above the 08-25 |t| are CW ON 3/10, CW ID 0/10, EW ON 3/10, EW ID 0/10, FUT ON 7/10 (repaired 10/10), paired 4/10. These dates are cited nowhere; C8 rests on the regime_market_state episodes, which are unchanged.
 Correction to the previous entry: it said the 19/30 -> 17/30 breadth count 'is in no results file or document'. The count is the column sum of top_is_mon_or_tue in results/level_b_dayofweek_by_stock.csv; only the binomial p-value is stdout-only. Neither is cited in a publish-bound document.
+
+
+## 2026-12-29 Limit-up exit rule (C34)
+Pre-registered in limitup/RULES.md; amendment 1 (reference derived from ceiling/floor) before any return. PASS. Independent rebuild from the rules agreed (+220.05 bp). Report: limitup/REPORT.md.

@@ -1,0 +1,19 @@
+combination,cost,versus,cut,positions,sell_cases,keep_cases,mean_bp,t
+auction,main 15.4bp,always keep,all,1015,113,902,9.930,0.591
+auction,main 15.4bp,always keep,first half,411,54,357,29.847,0.778
+auction,main 15.4bp,always keep,second half,604,59,545,-3.623,-0.334
+auction,main 15.4bp,always sell,all,1015,113,902,-7.544,-0.090
+auction,main 15.4bp,always sell,first half,411,54,357,-97.473,-0.697
+auction,main 15.4bp,always sell,second half,604,59,545,53.649,0.521
+auction,30bp,always keep,all,1015,113,902,9.923,0.591
+auction,30bp,always keep,first half,411,54,357,29.825,0.778
+auction,30bp,always keep,second half,604,59,545,-3.620,-0.334
+auction,30bp,always sell,all,1015,113,902,-7.539,-0.090
+auction,30bp,always sell,first half,411,54,357,-97.401,-0.697
+auction,30bp,always sell,second half,604,59,545,53.610,0.521
+auction,40bp,always keep,all,1015,113,902,9.923,0.591
+auction,40bp,always keep,first half,411,54,357,29.825,0.778
+auction,40bp,always keep,second half,604,59,545,-3.620,-0.334
+auction,40bp,always sell,all,1015,113,902,-7.539,-0.090
+auction,40bp,always sell,first half,411,54,357,-97.401,-0.697
+auction,40bp,always sell,second half,604,59,545,53.610,0.521

@@ -1,0 +1,37 @@
+group,window,order_bn_vnd,n,share_le_10pct
+all,09:15 bar,0.1000,3339,0.6268
+all,09:15 bar,0.5000,3339,0.3100
+all,09:15 bar,1.0000,3339,0.2034
+all,09:15-09:19,0.1000,3339,0.7505
+all,09:15-09:19,0.5000,3339,0.4340
+all,09:15-09:19,1.0000,3339,0.3046
+all,09:15-09:29,0.1000,3339,0.8541
+all,09:15-09:29,0.5000,3339,0.5678
+all,09:15-09:29,1.0000,3339,0.4211
+exit opens at ceiling,09:15 bar,0.1000,360,0.8028
+exit opens at ceiling,09:15 bar,0.5000,360,0.4444
+exit opens at ceiling,09:15 bar,1.0000,360,0.2861
+exit opens at ceiling,09:15-09:19,0.1000,360,0.8500
+exit opens at ceiling,09:15-09:19,0.5000,360,0.5000
+exit opens at ceiling,09:15-09:19,1.0000,360,0.3250
+exit opens at ceiling,09:15-09:29,0.1000,360,0.8889
+exit opens at ceiling,09:15-09:29,0.5000,360,0.5806
+exit opens at ceiling,09:15-09:29,1.0000,360,0.3972
+exit opens below ceiling,09:15 bar,0.1000,2979,0.6056
+exit opens below ceiling,09:15 bar,0.5000,2979,0.2937
+exit opens below ceiling,09:15 bar,1.0000,2979,0.1934
+exit opens below ceiling,09:15-09:19,0.1000,2979,0.7385
+exit opens below ceiling,09:15-09:19,0.5000,2979,0.4260
+exit opens below ceiling,09:15-09:19,1.0000,2979,0.3021
+exit opens below ceiling,09:15-09:29,0.1000,2979,0.8499
+exit opens below ceiling,09:15-09:29,0.5000,2979,0.5663
+exit opens below ceiling,09:15-09:29,1.0000,2979,0.4240
+median value >= 10bn,09:15 bar,0.1000,1970,0.8421
+median value >= 10bn,09:15 bar,0.5000,1970,0.4888
+median value >= 10bn,09:15 bar,1.0000,1970,0.3350
+median value >= 10bn,09:15-09:19,0.1000,1970,0.9264
+median value >= 10bn,09:15-09:19,0.5000,1970,0.6680
+median value >= 10bn,09:15-09:19,1.0000,1970,0.4959
+median value >= 10bn,09:15-09:29,0.1000,1970,0.9746
+median value >= 10bn,09:15-09:29,0.5000,1970,0.8284
+median value >= 10bn,09:15-09:29,1.0000,1970,0.6685

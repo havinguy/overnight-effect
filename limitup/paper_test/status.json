@@ -1,0 +1,23 @@
+{
+ "run_at_vietnam": "2026-12-30 11:17",
+ "last_finished_session": "2026-12-29",
+ "first_signal_date": "2026-12-30",
+ "symbols_queried": 1758,
+ "symbols_with_rows": 1529,
+ "symbols_with_no_rows": 229,
+ "moved_from_hnx_symbols": 317,
+ "cases_by_group": {},
+ "cases_by_status": {},
+ "fetch_failures": [],
+ "missing_stock_days": [],
+ "missing_stock_days_count": 0,
+ "cases_waiting_or_dropped_for_minutes": [],
+ "index_open_suspicious_days": [],
+ "dates_whose_finished_rows_changed": [],
+ "date_hashes": {},
+ "result": {
+  "signal_dates": 0,
+  "verdict": null,
+  "progress": "0 of 60 signal dates"
+ }
+}

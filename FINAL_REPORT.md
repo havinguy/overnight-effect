@@ -50,6 +50,12 @@ Data through 2026-11-25 (forward boundary 2026-11-17, frozen). Generated from CL
 - Regime 1 (earliest sale T+3): close-to-T+3-close gross 19.2 bp (t 1.67); net negative at every cost level, significantly only at 60 bp round trip (t -3.53); its return comes from intraday legs, and its leg split relies on unreliable 2019-2021 opens [C26].
 - Settlement-rule inputs are unconfirmed against the primary VSD text (behind a login), including T+3 opening-auction sellability in regime 1 [C26a].
 
+**Added 2026-12-29: limit-up exit rule (single stocks).** For shares already held that close at the HOSE ceiling, selling at the next open beat selling at the close by +220 bp per event, after costs and market move (date-clustered t 54, CI 212..228), pre-registered, paper only [C34]. It is not a buy signal. A later pre-registered stress test returned NOT CONCRETE: the price effect held, but filling even VND 0.1bn at the open is not shown [C35]. Details: limitup/VALIDATION.md.
+
+**Added 2026-12-29: exit framework.** At VND 50m, when a sale follows a ceiling close, selling next morning beat selling at that close (+202 bp per trigger) [C37]; there is no evidence the ceiling is a reason to sell rather than hold [C38]. Details: limitup/framework/REPORT.md.
+
+**Added 2026-12-29: buying at the ceiling.** Not shown to make money: -13 bp per trade under harsh fills, +150 bp if every order filled; daily data cannot settle which orders fill [C39]. Details: limitup/strategy/REPORT.md.
+
 ## 5. Central story
 The overnight premium is real in the index and stock data but regime-dependent: the stock-basket overnight return and the VNINDEX overnight-minus-intraday gap are concentrated after 2022 (VNINDEX overnight was already positive before, +3.9 bp pre-COVID), where stock return moved from the intraday to the overnight leg with no detectable change in daily return, and it is not produced by how often opens are flat. Over the whole sample, part of the overnight-versus-intraday gap is a weekend effect in the intraday session. What can be captured is a different quantity. Futures overnight shows no detected break (its pre-2022 level is unverifiable) and an always-on futures strategy earns about nothing after costs; a settlement-bound stock investor gives most of the overnight edge back intraday and loses money after costs. The gap between the measured overnight premium and what futures or a T+2 investor can capture is the project's Phase 2 result.
 

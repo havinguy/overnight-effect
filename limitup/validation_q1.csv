@@ -1,0 +1,16 @@
+events,3339.0000
+with_minute_data,3339.0000
+missing,0.0000
+share_with_0915_bar,0.9862
+share_open_matches_within_0.2pct,0.9943
+median_0915_value_bn_vnd,1.9740
+p10_0915_value_bn_vnd,0.1529
+median_0915_shares,103600.0000
+order_0.1bn_le_10pct,0.6277
+order_0.1bn_median_participation,0.0507
+order_0.5bn_le_10pct,0.3115
+order_0.5bn_median_participation,0.2533
+order_1.0bn_le_10pct,0.2040
+order_1.0bn_median_participation,0.5066
+order_5.0bn_le_10pct,0.0404
+order_5.0bn_median_participation,2.5329
