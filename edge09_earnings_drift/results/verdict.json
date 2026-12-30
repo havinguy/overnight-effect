@@ -1,0 +1,15 @@
+{
+ "verdict": "KILL",
+ "checks": {
+  "1 net>0 and t>=2": true,
+  "2 both halves>0": false,
+  "3 >0 at 40bp": true,
+  "4 >0 without best 5%": false
+ },
+ "events_in_universe": 3082,
+ "first_entry": "2019-08-12",
+ "last_entry": "2026-09-07",
+ "share_deadline_fallback": 0.0035691109669046075,
+ "sessions": 2213,
+ "median_days_report_to_quarter_end": 30.0
+}
