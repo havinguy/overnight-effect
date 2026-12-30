@@ -1,0 +1,48 @@
+{
+ "verdict": "KILL",
+ "gates": {
+  "1_excess_t_ge_2": false,
+  "2_both_halves_positive": false,
+  "3_positive_at_40bp": false,
+  "4_positive_without_best5pct": false
+ },
+ "first_trade": "2016-01-11",
+ "last_end": "2026-11-16",
+ "eligible_median": 147.0,
+ "information": {
+  "PRIMARY (boosted trees)": {
+   "mean_rank_correlation": 0.06744278249359023,
+   "rank_correlation_t": 9.208217264711784,
+   "weeks": 561,
+   "break_even_round_trip_bp": -8.714237245390624
+  },
+  "ridge": {
+   "mean_rank_correlation": 0.06188015912642116,
+   "rank_correlation_t": 6.784191139527508,
+   "weeks": 561,
+   "break_even_round_trip_bp": -4.302198682753737
+  }
+ },
+ "primary": {
+  "model": "PRIMARY (boosted trees)",
+  "cost": "15.4bp",
+  "weeks": 561,
+  "excess_pw": -0.0010710377419877164,
+  "nw_t": -1.911878355735032,
+  "nw_lo": -0.0021690333168624906,
+  "nw_hi": 2.6957832887057696e-05,
+  "boot_lo": -0.0021801542910737243,
+  "boot_hi": 1.3458769021744541e-05,
+  "first_half": -0.00033375260160954656,
+  "second_half": -0.001805699091830733,
+  "without_best5pct": -0.002860704561345797,
+  "cagr": 0.016886986851038177,
+  "cagr_universe": 0.06301189737651525,
+  "sharpe": 0.18490877819697135,
+  "sharpe_universe": 0.37757196696290113,
+  "maxdd": -0.5429741252472864,
+  "maxdd_universe": -0.5837103055303852,
+  "turnover_pw": 0.5006400233304071,
+  "turnover_universe_pw": 0.024294350300290635
+ }
+}
