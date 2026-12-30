@@ -25,7 +25,7 @@ The 20 stocks with the best accounts did no better than holding every eligible s
 ## Read this before the numbers
 - **The sample is short, and a data hole is why.** CafeF lacks financial year 2015 for most firms, so May 2017 and May 2018
   cannot be scored (16% and 21% coverage) and the registered 90% rule starts in 2019, with 136 to 251 eligible stocks each May. Accounts are usable from the
-  signal of May 2013 (73 scorable stocks then); May 2014 to 2016 score 82 to 129.
+  signal of May 2013 (73 scorable stocks then); May 2014 to 2016 score 86 to 129.
 - **Eight annual picks is little evidence.** The interval above cannot tell zero from an edge of +0.5% a month.
 - **A longer run also fails** (added after the results, `results/longer_sample.json`): from May 2013, holding the 2016 basket
   through 2017-18, excess -0.07% a month (t -0.31), all four marks fail.
