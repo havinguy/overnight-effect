@@ -1,0 +1,5 @@
+rule,capital_million,profit_million,worst_fall_million,lowest_equity_million,days_below_margin,time_held_pct
+low-vol only,40.0,-4.1,-36.3,30.9,0,54.5
+low-vol only,50.0,-4.1,-36.3,40.9,0,54.5
+always one contract,40.0,97.6,-62.1,4.1,8,100.0
+always one contract,50.0,97.6,-62.1,14.1,0,100.0
