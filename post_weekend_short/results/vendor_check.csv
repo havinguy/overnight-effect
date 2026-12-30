@@ -1,0 +1,5 @@
+sample,field,days,differ_over_0p05,max_abs_diff_points
+"deciding sample, weekend sessions",open,192,52,8.0
+"deciding sample, weekend sessions",close,192,0,0.0
+"before 2022-11-03, weekend sessions",open,250,0,0.0
+"before 2022-11-03, weekend sessions",close,250,0,0.0
