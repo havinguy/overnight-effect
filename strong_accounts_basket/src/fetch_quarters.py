@@ -8,7 +8,7 @@ OUT = ROOT / "data" / "quarters_20261230"
 if __name__ == "__main__":
     while subprocess.run(["pgrep", "-f", "fetch_statements.py"], capture_output=True).returncode == 0:
         time.sleep(20)
-    codes = [c for c in json.load(open(DATA / "codes.json")) if json.load(open(DATA / "hose" / f"{c}.json"))["total"]]
+    codes = [c for c in json.load(open(DATA / "codes.json")) if (h := json.load(open(DATA / "hose" / f"{c}.json")))["total"] and h["first"] <= "2026-05-31"]
     for i, c in enumerate(codes):
         f = OUT / f"{c}.json"
         if f.exists():

@@ -1,0 +1,61 @@
+{
+ "verdict": "KILL",
+ "gates": {
+  "1_excess_t_ge_2": false,
+  "2_both_halves_positive": false,
+  "3_sharpe_above_vnindex": false,
+  "4_positive_without_best12": false
+ },
+ "primary": {
+  "variant": "PRIMARY 15.4bp",
+  "months": 89,
+  "excess_pm": -0.0004933004619675029,
+  "nw_t": -0.14715082420688333,
+  "nw_lo": -0.007063898422716662,
+  "nw_hi": 0.006077297498781656,
+  "boot_lo": -0.0070522893101614475,
+  "boot_hi": 0.006124867044509701,
+  "first_half": 0.0012958432510052076,
+  "second_half": -0.002242685425763042,
+  "without_best12": -0.009273039567449591,
+  "cagr": 0.08317630123404984,
+  "cagr_ew": 0.09428417396835553,
+  "cagr_index": 0.083082164063911,
+  "sharpe": 0.42272064013846783,
+  "sharpe_ew": 0.4726800889509341,
+  "sharpe_index": 0.4825435843446734,
+  "maxdd": -0.4837522542231081,
+  "maxdd_ew": -0.479137613711092,
+  "maxdd_index": -0.3302119949979815,
+  "traded_a_year_oneway": 0.8569407205837394,
+  "buys_failed": 1,
+  "forced_exits": 0,
+  "writeoffs": 0.0
+ },
+ "first_signal": "2019-05-31",
+ "rebalances": 8,
+ "last_period_end": "2026-11-02",
+ "eligible_min": 136,
+ "eligible_median": 198.0,
+ "eligible_max": 251,
+ "offset_year_ends": {
+  "ATG": 1,
+  "FPT": 1,
+  "KSA": -2,
+  "NAB": 2,
+  "VES": 1
+ },
+ "basket_share_financial": 0.0125,
+ "placebo_share_at_or_above": 0.476,
+ "placebo_mean_excess": -0.0005212558632221898,
+ "placebo_p95_excess": 0.0037545257996706967,
+ "sharpe_index_plus_2pct": 0.5760220270138824,
+ "lots": {
+  "targets": 20,
+  "bought_median": 11.5,
+  "bought_min": 7,
+  "bought_max": 15,
+  "end_multiple": 1.2080480923155963,
+  "cagr": 0.02581143463646729
+ }
+}

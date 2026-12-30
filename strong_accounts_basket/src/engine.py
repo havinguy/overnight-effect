@@ -11,7 +11,7 @@ def month_ends(cal):
     return [int(x) for x in s.groupby([cal.year, cal.month]).last()]
 
 
-def simulate(P, targets, cost_rt=0.004, lag=1, buy_delay=0, writeoff=True, lot_capital=None, sides=None):
+def simulate(P, targets, cost_rt=0.004, lag=1, buy_delay=0, writeoff=True, lot_capital=None, sides=None, settle=False, advance_rate=0.0):
     """targets: {signal_row: {code index: weight}} (None = no rebalance). Trade at close of s+lag. With lot_capital (VND at
     NAV 1.0) every order is a whole number of 100-share lots at the raw price.
     Returns (period frame, stats). NAV is read at each trade-date close before that day's trades."""
@@ -34,6 +34,7 @@ def simulate(P, targets, cost_rt=0.004, lag=1, buy_delay=0, writeoff=True, lot_c
             k = val
         return px[t, j] * (k or 1.0) * 100 / lot_capital
     held_count, unaffordable = [], []
+    proceeds = {}                                                 # sale money by session, settled two sessions later
     units, cash = np.zeros(n), 1.0
     bought_at = np.full(n, -10)
     orders = {}                                                   # j -> [target value, age, first buy row]
@@ -57,7 +58,7 @@ def simulate(P, targets, cost_rt=0.004, lag=1, buy_delay=0, writeoff=True, lot_c
         for j in np.flatnonzero((units > 0) & (t > lasthose)):
             if V[t, j] > 0:
                 amt = units[j] * px[t, j]
-                cash += amt * (1 - sell_c); units[j] = 0.0; orders.pop(int(j), None); stats["forced_exits"] += 1
+                cash += amt * (1 - sell_c); proceeds[t] = proceeds.get(t, 0.0) + amt * (1 - sell_c); units[j] = 0.0; orders.pop(int(j), None); stats["forced_exits"] += 1
                 traded_on[t] = traded_on.get(t, 0.0) + amt / nav
         limit = 0.045 if cal[t] < LIMIT_CHANGE else 0.065
         sells, buys = [], []
@@ -71,7 +72,7 @@ def simulate(P, targets, cost_rt=0.004, lag=1, buy_delay=0, writeoff=True, lot_c
                 amt = min(-delta, units[j] * px[t, j])
                 if lot_capital and target_of[j] > 0:              # partial sales in whole lots; exits sell everything
                     amt = np.floor(amt / lot(t, j)) * lot(t, j)
-                units[j] -= amt / px[t, j]; cash += amt * (1 - sell_c); del orders[j]
+                units[j] -= amt / px[t, j]; cash += amt * (1 - sell_c); proceeds[t] = proceeds.get(t, 0.0) + amt * (1 - sell_c); del orders[j]
                 if units[j] * px[t, j] < 1e-12:
                     units[j] = 0.0
                 traded_on[t] = traded_on.get(t, 0.0) + amt / nav
@@ -91,7 +92,10 @@ def simulate(P, targets, cost_rt=0.004, lag=1, buy_delay=0, writeoff=True, lot_c
                 if orders[j][1] >= 6:                             # first try plus 5 retries
                     stats["buys_failed"] += 1; del orders[j]
         need = sum(d for _, d in ready) * (1 + buy_c)
-        scale = min(1.0, max(cash, 0.0) / need) if need > 0 else 0.0
+        unsettled = proceeds.get(t, 0.0) + proceeds.get(t - 1, 0.0)
+        usable = cash - unsettled if settle else cash
+        scale = min(1.0, max(usable, 0.0) / need) if need > 0 else 0.0
+        cash0 = cash
         for j, delta in ready:
             amt = delta * scale
             if lot_capital:
@@ -104,6 +108,10 @@ def simulate(P, targets, cost_rt=0.004, lag=1, buy_delay=0, writeoff=True, lot_c
                     stats["buys_failed"] += 1; del orders[j]
             else:
                 del orders[j]
+        if advance_rate and cash0 - cash > cash0 - unsettled:    # bought with money not yet settled: pay for the advance
+            borrowed = (cash0 - cash) - max(cash0 - unsettled, 0.0)
+            days_out = (cal[min(t + 2, T - 1)] - cal[t]).days
+            cash -= max(borrowed, 0.0) * advance_rate * days_out / 365
         if t in trade_days and trade_days[t] is not None:
             held_count.append(int((units > 1e-12).sum()))
     dead = (units > 0) & (T - 1 - last_trade >= 60)

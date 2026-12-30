@@ -23,7 +23,7 @@ def compact(j):
 
 
 if __name__ == "__main__":
-    codes = [c for c in json.load(open(DATA / "codes.json")) if json.load(open(DATA / "hose" / f"{c}.json"))["total"]]
+    codes = [c for c in json.load(open(DATA / "codes.json")) if (h := json.load(open(DATA / "hose" / f"{c}.json")))["total"] and h["first"] <= "2026-05-31"]
     for i, c in enumerate(codes):
         f = OUT / f"{c}.json"
         if f.exists():
