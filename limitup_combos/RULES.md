@@ -74,3 +74,10 @@ after a fail and no extra variants. Source projects are read from their branches
 ## Dated notes
 - 2026-12-30, after results for 1, 3 and 4: run order deviated from the list above (3 and 4 were run before 2,
   because 2 needs its source's data pull). No rule, definition or bar changed.
+- 2026-12-30, combination 6, **not amended**. A review pointed out that in a one-year basket a ceiling sale would
+  leave the slot in cash until the next May, so the test would mostly measure being out of the market. The
+  strong-accounts basket's results were already committed when this was read (0943c17; only the file list and
+  commit title were seen), so the rule stays as written. The report for 6 must say this.
+- 2026-12-30, **amendment for combination 7 only** (no results exist; the project has not started). If its basket is
+  held for longer than one month, a slot sold by the overlay buys back the same stock at the close of the first
+  session of the next month (the basket's usual price-limit blocks and 5 retries; both trades charged).
