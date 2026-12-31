@@ -15,7 +15,7 @@ def daily_notices():
     for f in sorted(glob.glob(str(HERE / "data" / "list" / "*.json"))):
         for r in json.load(open(f)):
             t = unicodedata.normalize("NFC", r["title"]).lower()
-            if "tài sản ròng" not in t or "tuần" in t or "kỳ từ" in t or "tháng" in t or "quý" in t or "năm" in t:
+            if "tài sản ròng" not in t or "tuần" in t or "kỳ từ" in t or "từ ngày" in t or "tháng" in t or "quý" in t or "năm" in t:
                 continue
             m = re.findall(r"(\d{1,2})[/.](\d{1,2})[/.](\d{4})", t)
             if not m:
@@ -64,14 +64,14 @@ def one(nid):
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
-    n = daily_notices()
+    n = [x for x in daily_notices() if x[0] >= dt.date(2016, 1, 1)]   # no ETF price before 2016
     print("daily notices", len(n), n[0][0] if n else None, n[-1][0] if n else None, flush=True)
     def safe(x):
         try:
             one(x)
         except Exception as e:
             print("FAILED", x, type(e).__name__, e, flush=True)
-    with ThreadPoolExecutor(3) as ex:
+    with ThreadPoolExecutor(5) as ex:
         for i, _ in enumerate(ex.map(safe, [x[1] for x in n])):
             if i % 100 == 0:
                 print(i, flush=True)

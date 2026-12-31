@@ -1,0 +1,82 @@
+"""NAV per unit from the OCR text of each daily notice (RULES.md parsing rule).
+Writes data/nav.csv (gitignored): nav_date, posted (Vietnam clock), notice id, nav, how."""
+import datetime as dt, re
+from pathlib import Path
+import pandas as pd
+import fetch_nav as F
+
+HERE = Path(__file__).resolve().parent
+LOT = re.compile(r"(?<![\d.,])([1-9][.,]\d{3}[.,]\d{3}[.,]\d{3}|[5-9]\d{2}[.,]\d{3}[.,]\d{3})(?![\d]|[.,]\d)")
+UNIT = re.compile(r"(?<![\d.,])([1-9]\d?[.,]\d{3}[.,]\d{2})(?![\d])")
+
+def num(s, cents=False):
+    d = re.sub(r"\D", "", s)
+    return int(d) / 100 if cents else int(d)
+
+def read(text):
+    """Current and previous period values: ([lot, lot_prev], [unit, unit_prev]) from the two table rows."""
+    lines = text.splitlines()
+    lots, units, start = [], [], 0
+    for i, l in enumerate(lines):
+        m = LOT.findall(l)
+        if m:
+            lots, start = [num(x) for x in m[:2]], i
+            break
+    for l in lines[start + 1 if lots else 0:]:
+        m = UNIT.findall(l)
+        if m:
+            units = [num(x, True) for x in m[:2]]
+            break
+    return lots, units
+
+def pick(lot, unit, close):
+    if lot and unit and abs(lot / 1e5 - unit) / unit < 2e-5:
+        return unit, "both"
+    if close:
+        for v, how in ((unit, "unit only"), (lot / 1e5 if lot else None, "lot only")):
+            if v and abs(v / close - 1) < 0.05:
+                return v, how
+    return None, "unread"
+
+def main():
+    price = pd.read_csv(HERE / "data" / "price.csv", parse_dates=["date"]).set_index("date").close
+    near = lambda d: price.asof(pd.Timestamp(d)) if pd.Timestamp(d) >= price.index[0] else None
+    notes = [x for x in F.daily_notices() if dt.date(2016, 1, 1) <= x[0] <= dt.date(2026, 11, 17)]
+    first, dup = {}, 0
+    for d, nid, posted, title in sorted(notes, key=lambda x: (x[0], x[2])):
+        if d in first:
+            dup += 1
+        else:
+            first[d] = (nid, posted)
+    rows, prev_fig = [], {}
+    days = sorted(first)
+    for i, d in enumerate(days):
+        nid, posted = first[d]
+        f = F.OUT / f"{nid}.txt"
+        lots, units = read(f.read_text()) if f.exists() else ([], [])
+        v, how = pick(lots[0] if lots else None, units[0] if units else None, near(d))
+        if i and (len(lots) > 1 or len(units) > 1):            # "previous period" = the preceding notice's date
+            pv, ph = pick(lots[1] if len(lots) > 1 else None, units[1] if len(units) > 1 else None, near(days[i - 1]))
+            if pv:
+                prev_fig[days[i - 1]] = (pv, ph)
+        ts = dt.datetime.fromtimestamp(posted if posted < 1e11 else posted / 1000, dt.timezone.utc).replace(tzinfo=None)
+        rows.append([d, ts, nid, v, how])
+    q = pd.DataFrame(rows, columns=["nav_date", "posted", "id", "nav", "how"])
+    agree = disagree = 0
+    for i, r in q.iterrows():
+        p = prev_fig.get(r.nav_date)
+        if p and pd.notna(r.nav):
+            if abs(p[0] / r.nav - 1) < 2e-5:
+                agree += 1
+            else:
+                disagree += 1
+                q.loc[i, "next_says"] = p[0]
+        elif p and p[1] == "both":
+            q.loc[i, ["nav", "how"]] = p[0], "filled from next"
+    q.to_csv(HERE / "data" / "nav.csv", index=False)
+    print("NAV dates", len(q), "extra notices for a date", dup, "| next notice agrees", agree, "disagrees", disagree)
+    print(q.how.value_counts().to_dict())
+    print(q.assign(y=pd.to_datetime(q.nav_date).dt.year, ok=q.nav.notna()).groupby("y").ok.agg(["size", "sum"]).to_string())
+
+if __name__ == "__main__":
+    main()
