@@ -1,0 +1,7 @@
+test,trades,quarters,net_excess_pct,t,first_half_pct,second_half_pct,without_best5_pct,median_pct,win_share
+"top fifth, 40 sessions, 25.4 bp (the test)",611,29,2.211,2.357,4.575,-0.239,-0.442,-0.052,0.499
+"top fifth, 40 sessions, 40 bp",611,29,2.065,2.201,4.429,-0.385,-0.588,-0.198,0.491
+info: 20 sessions,612,30,1.463,2.118,2.427,0.467,0.004,0.776,0.525
+info: 60 sessions,594,29,2.292,2.016,4.811,-0.243,-0.975,-0.809,0.48
+"info: bottom fifth, 40 sessions",601,29,-0.358,-0.388,-0.148,-0.584,-2.407,-1.898,0.436
+"info: every report, 40 sessions",2980,30,0.016,0.073,0.517,-0.484,-2.196,-1.285,0.454
