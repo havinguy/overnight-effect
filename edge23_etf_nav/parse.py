@@ -57,6 +57,22 @@ def dates(text):
         add(y, m, d)
     return out
 
+def as_at(text):
+    """The report's own valuation date(s): the "As at" line, or the first of the two column dates (amendment 5)."""
+    out = set()
+    for d, m, y in re.findall(r"As at\s+(\d{1,2})\s+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+(\d{4})", text):
+        out.add(dt.date(int(y), MON[m.lower()], int(d)))
+    for line in text.splitlines():
+        two = re.findall(r"(?<!\d)(\d{2})/(\d{2})/(20\d\d)(?!\d)", line)
+        if len(two) == 2:
+            a, b = (tuple(map(int, x[::-1])) for x in two)
+            try:
+                if dt.date(*a) > dt.date(*b):
+                    out.add(dt.date(*a))
+            except ValueError:
+                pass
+    return out
+
 def main():
     price = pd.read_csv(HERE / "data" / "price.csv", parse_dates=["date"]).set_index("date").close
     near = lambda d: price.asof(pd.Timestamp(d)) if pd.Timestamp(d) >= price.index[0] else None
@@ -75,12 +91,14 @@ def main():
         text = f.read_text() if f.exists() else ""
         found = dates(text)
         other_date = bool(found) and d not in found           # headline date not in the document
+        own = as_at(text)
+        other_date = other_date or (bool(own) and d not in own)
         lots, units = read(text) if text and not F.wrong_document(text) and not other_date else ([], [])
         v, how = pick(lots[0] if lots else None, units[0] if units else None, near(d))
         if i and (len(lots) > 1 or len(units) > 1):            # "previous period" = the preceding notice's date
             pv, ph = pick(lots[1] if len(lots) > 1 else None, units[1] if len(units) > 1 else None, near(days[i - 1]))
             if pv:
-                prev_fig[days[i - 1]] = (pv, ph)
+                prev_fig[days[i - 1]] = (pv, ph, first[d][1])
         ts = dt.datetime.fromtimestamp(posted if posted < 1e11 else posted / 1000, dt.timezone.utc).replace(tzinfo=None)
         rows.append([d, ts, nid, v, "other date" if other_date else how])
     q = pd.DataFrame(rows, columns=["nav_date", "posted", "id", "nav", "how"])
@@ -99,6 +117,7 @@ def main():
                 q.loc[i, "next_says"] = p[0]
         elif p and p[1] == "both" and r.how != "other date":
             q.loc[i, ["nav", "how"]] = p[0], "filled from next"
+            q.loc[i, "posted"] = dt.datetime.fromtimestamp(p[2] if p[2] < 1e11 else p[2] / 1000, dt.timezone.utc).replace(tzinfo=None)
     q.to_csv(HERE / "data" / "nav.csv", index=False)
     print("NAV dates", len(q), "extra notices for a date", dup, "| next notice agrees", agree, "disagrees", disagree)
     print(q.how.value_counts().to_dict())

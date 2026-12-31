@@ -68,3 +68,12 @@ All dated 2026-12-31, after the NAV data check and **before any return was compu
 4. **Second reading.** NAVs on possible buy dates that were read only once were read again at 300 dpi
    (`reread.py`): 127 of 128 agreed; where they differ the second reading is used (one case, checked by eye).
    By eye: 20 random notices, 19 exact and 1 wrong document (amendment 2).
+
+Dated 2026-12-31, **after the first result** (kept as `results/run1_*`: KILL, 144 trades, -0.08% a month,
+t = -1.04). Both are bugs found by the blind rebuild.
+
+5. **Previous-day reports.** Amendment 3 let through a report for the day before the headline, because its filing
+   date matches the headline. The report's own "As at" date (or the first of its two column dates) must now be
+   the headline's date.
+6. **Look-ahead in the fill.** A NAV taken from the next notice's "previous period" column now carries that next
+   notice's publication time, not the earlier one.
