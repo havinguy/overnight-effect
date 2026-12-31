@@ -1,0 +1,30 @@
+{
+ "verdict": "KILL",
+ "conditions": {
+  "c1_mean_t": false,
+  "c2_halves": false,
+  "c3_costs": false,
+  "c4_no_best": false
+ },
+ "main": {
+  "n": 166,
+  "months": 217,
+  "mean_month": 0.00010243886506076785,
+  "t_nw": 0.13098464198208246,
+  "half1": 0.0002991498621845024,
+  "half2": -9.246744401595991e-05,
+  "no_best5": -0.0011900175612721317,
+  "mean_trade": 0.0004189303892592982,
+  "t_trade": 0.08547907551626638,
+  "median_trade": 0.0004104163502498951,
+  "hit": 0.5
+ },
+ "drops": {
+  "not in HOSE price set": 10143,
+  "ex-date inside holding window": 5650,
+  "not eligible (liquidity or listing)": 461,
+  "entry close at ceiling": 6,
+  "window outside data": 40
+ },
+ "delayed_exits": 3
+}
