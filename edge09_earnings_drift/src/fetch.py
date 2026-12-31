@@ -1,5 +1,6 @@
 """Data for RULES.md, into edge09_earnings_drift/data/ (gitignored, resumable).
   python3 fetch.py quotes   HOSE whole-market daily quote report 2018-01-01..2026-11-17 (3 workers)
+  python3 fetch.py codes    writes data/codes.json from the quotes
   python3 fetch.py fin      VCI quarterly income statement and balance sheet for ever-liquid codes (3 s apart)
 """
 import datetime as dt, json, sys, time
@@ -47,6 +48,23 @@ def quotes():
     print("DONE", len(days))
 
 
+def codes():
+    """Download list for `fin`: top 150 by matched value on one session a quarter (needs the quotes)."""
+    out = set()
+    for m in pd.date_range("2018-01-15", "2026-11-15", freq="QS-FEB"):
+        for k in range(5):
+            day = (m + pd.offsets.BDay(10 + k)).date()
+            if day > CAP:
+                break
+            quote(day)
+            q = json.loads((DATA / "quotes" / f"{day}.json").read_text())
+            if q:
+                top = sorted(q, key=lambda x: -float(x["mainValue"].replace(",", "") or 0))[:150]
+                out |= {x["securitySymbol"] for x in top if len(x["securitySymbol"]) == 3}
+                break
+    return sorted(out)
+
+
 def fin(codes):
     (DATA / "fin").mkdir(parents=True, exist_ok=True)
     for i, c in enumerate(codes):
@@ -68,5 +86,7 @@ def fin(codes):
 if __name__ == "__main__":
     if sys.argv[1] == "quotes":
         quotes()
+    elif sys.argv[1] == "codes":
+        (DATA / "codes.json").write_text(json.dumps(codes()))
     else:
         fin(json.loads((DATA / "codes.json").read_text()))
