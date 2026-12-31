@@ -157,6 +157,42 @@ def test_sale_cost():
     assert "mean_pct_at_0.25_cost_not_deciding" in pt.verdict(fake(60, 0.02), "2027-05-01", True)
 
 
+def test_pacing_includes_retries():
+    import time
+    import requests
+    calls = []
+
+    class Fake(pt.Paced):
+        pass
+
+    real = requests.Session.request
+    requests.Session.request = lambda self, *a, **k: (calls.append(time.monotonic()), type("R", (), {"status_code": 500})())[1]
+    try:
+        p = Fake(gap=0.2)
+        for _ in range(3):
+            p.get("http://x")
+        p.post("http://x")
+        assert min(b - a for a, b in zip(calls, calls[1:])) >= 0.19 and p.count == 4
+        requests.Session.request = lambda self, *a, **k: type("R", (), {"status_code": 429})()
+        try:
+            p.get("http://x")
+            raise AssertionError("a refusal must stop the run")
+        except SystemExit:
+            pass
+    finally:
+        requests.Session.request = real
+
+
+def test_full_scan_days_and_daily_list():
+    have = {"daily_list": ["AAA"], "last_full_scan": "2027-01-08"}
+    assert pt.is_full_scan(dt.date(2027, 1, 15), have), "Friday"
+    assert not pt.is_full_scan(dt.date(2027, 1, 12), have)
+    assert pt.is_full_scan(dt.date(2027, 1, 18), have), "a missed Friday is made up"
+    assert pt.is_full_scan(dt.date(2027, 1, 12), {})
+    data = {"AAA": stock(value=6e9), "BBB": stock(value=4e9), "PVS": stock(value=6e9)}
+    assert pt.daily_list(data) == ["AAA", "PVS"]
+
+
 def test_finished_day():
     assert pt.last_finished(dt.datetime(2026, 12, 30, 15, 29)) == "2026-12-29"
     assert pt.last_finished(dt.datetime(2026, 12, 30, 15, 30)) == "2026-12-30"

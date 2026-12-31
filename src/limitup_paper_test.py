@@ -1,6 +1,7 @@
 """Paper test of the limit-up selling rule. Rules: limitup/paper_test/RULES.md. No orders, no broker.
 
 Run (rebuilds the whole log from the first signal date):   python3 src/limitup_paper_test.py
+    --full    scan every symbol now (otherwise: Fridays, or when no daily list exists). About 5 hours.
     --table   also print the per-case percent table
     --match   instead, compare this code with the frozen backtest on the snapshot (ends 2026-11-17)
 
@@ -12,9 +13,9 @@ from __future__ import annotations
 import datetime as dt
 import hashlib
 import json
+import os
 import sys
 import time
-from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import numpy as np
@@ -33,6 +34,8 @@ MOVED = frozenset((DIR / "moved_from_hnx.txt").read_text().split())   # RULES.md
 FEE, FEE_OLD = 0.00127, 0.0025          # RULES.md amendment 1: 0.127% decides, 0.25% is reported beside it
 LIQ, SIZES, MAIN = 1e10, (10, 50), 10
 NEED, PROGRESS, FULL, MAX_WAIT = 30, 30, 60, 20
+GAP = 10.0                                  # seconds between Vietcap requests (amendment 3)
+LIST_LIQ, FULL_EVERY = 5e9, 8               # daily list floor; a full scan is forced after this many days
 MEASURES = ["rule", "open_only", "avg_0915_0929", "next_close", "hold_5"]
 
 
@@ -214,6 +217,68 @@ def gaps(data: dict, days: list) -> list:
 
 # ---------------------------------------------------------------- live source
 
+class Paced(requests.Session):
+    """One request at a time, at least `gap` seconds after the previous one finished. Retries go through here too.
+    A refusal from the source stops the run."""
+
+    def __init__(self, gap: float = GAP):
+        super().__init__()
+        self.gap, self.last_done, self.count = gap, None, 0
+
+    def request(self, *args, **kwargs):
+        if self.last_done is not None:
+            time.sleep(max(0.0, self.gap - (time.monotonic() - self.last_done)))
+        try:
+            r = super().request(*args, **kwargs)
+        finally:
+            self.last_done = time.monotonic()
+            self.count += 1
+        if r.status_code in (401, 403, 429):
+            raise SystemExit(f"Vietcap refused the request (HTTP {r.status_code}); run stopped")
+        return r
+
+
+def is_full_scan(today: dt.date, status: dict, forced: bool = False) -> bool:
+    """Fridays, when there is no list yet, or when the last full scan is too old."""
+    last = status.get("last_full_scan")
+    if forced or today.weekday() == 4 or not status.get("daily_list") or not last:
+        return True
+    return (today - dt.date.fromisoformat(last)).days >= FULL_EVERY
+
+
+def daily_list(data: dict) -> list:
+    """From a full scan: HOSE stocks (or listed HNX movers) with a 20-session median value of at least VND 5bn."""
+    out = []
+    for sym, d in data.items():
+        if len(d) >= 20 and (bool(d.hose.iloc[-1]) or sym in MOVED) and d.value.fillna(0).tail(20).median() >= LIST_LIQ:
+            out.append(sym)
+    return sorted(out)
+
+
+def fetch_histories(session, symbols: list, start: str, last: str, cache: Path) -> tuple[dict, list, list]:
+    """One symbol at a time. A symbol whose rows already reach `last` is reused if an interrupted run restarts."""
+    data, failures, empty = {}, [], []
+    cache.mkdir(parents=True, exist_ok=True)
+    for i, sym in enumerate(symbols, 1):
+        f = cache / f"{sym}.csv"
+        try:
+            if f.exists():
+                d = pd.read_csv(f, dtype={"date": str})
+            else:
+                d = vci_history(session, sym, start, last)
+                if len(d) and d.date.max() >= last:
+                    d.to_csv(f, index=False)
+        except Exception as e:  # listed in the status file
+            failures.append(f"{sym}: {type(e).__name__}")
+            continue
+        if d.empty:
+            empty.append(sym)
+        else:
+            data[sym] = prepare(d)
+        if i % 50 == 0:
+            print(f"  {i}/{len(symbols)} symbols", flush=True)
+    return data, failures, empty
+
 def vci_history(session, sym: str, start: str, end: str) -> pd.DataFrame:
     rows, page = [], 0
     while True:
@@ -263,10 +328,28 @@ def vci_minutes(session, cache: Path | None = None, errors: list | None = None):
     return get_day
 
 
-def live(table: bool) -> None:
+def only_one_run() -> Path:
+    lock = DIR / "local" / "run.lock"
+    lock.parent.mkdir(parents=True, exist_ok=True)
+    if lock.exists():
+        try:
+            os.kill(int(lock.read_text()), 0)
+            sys.exit("A run is already going; not starting a second one.")
+        except (ProcessLookupError, ValueError):
+            pass
+    lock.write_text(str(os.getpid()))
+    return lock
+
+
+def live(table: bool, force_full: bool = False) -> None:
+    lock = only_one_run()
+    started = time.monotonic()
     now = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=7)).replace(tzinfo=None)
     last = last_finished(now)
-    session = requests.Session()
+    status_path = DIR / "status.json"
+    old = json.loads(status_path.read_text()) if status_path.exists() else {}
+    full = is_full_scan(now.date(), old, force_full)
+    session = Paced()
     ix = fetch("VNINDEX", 400, session=session)
     ix["date"] = ix.date.dt.strftime("%Y-%m-%d")
     index = ix[ix.date <= last][["date", "open", "close", "open_suspicious"]]
@@ -274,30 +357,20 @@ def live(table: bool) -> None:
         sys.exit("VN-Index returned nothing; no run.")
     last = index.date.max()
 
-    listed = get(session, SYMBOLS_URL)
-    symbols = sorted({x["symbol"] for x in listed if x.get("type") == "STOCK" and len(x["symbol"]) == 3})
     local = DIR / "local" / "cases.csv"
     saved = pd.read_csv(local) if local.exists() else pd.DataFrame(columns=["sym", "date"])
-    symbols = sorted(set(symbols) | set(saved.sym))             # a stock that leaves the list keeps its cases
+    held = set(saved.sym) | set(old.get("case_symbols", []))     # every stock with a case is always fetched
+    if full:
+        listed = get(session, SYMBOLS_URL)
+        symbols = {x["symbol"] for x in listed if x.get("type") == "STOCK" and len(x["symbol"]) == 3}
+    else:
+        symbols = set(old["daily_list"])
+    symbols = sorted(symbols | held)
     start = (dt.date.fromisoformat(FIRST) - dt.timedelta(days=120)).isoformat()
 
-    data, failures, empty = {}, [], []
-
-    def one(sym):
-        try:
-            return sym, vci_history(requests.Session(), sym, start, last), None
-        except Exception as e:  # listed in the status file
-            return sym, None, f"{type(e).__name__}"
-
-    print(f"last finished session {last}; fetching {len(symbols)} symbols (several minutes)", flush=True)
-    with ThreadPoolExecutor(3) as ex:
-        for sym, d, err in ex.map(one, symbols):
-            if err:
-                failures.append(f"{sym}: {err}")
-            elif d.empty:
-                empty.append(sym)
-            else:
-                data[sym] = prepare(d)
+    print(f"last finished session {last}; {'FULL' if full else 'daily'} scan of {len(symbols)} symbols, "
+          f"about {len(symbols) * (GAP + 1) / 60:.0f} minutes", flush=True)
+    data, failures, empty = fetch_histories(session, symbols, start, last, DIR / "local" / "daily" / f"{last}")
 
     failures += [f"{s}: has saved cases but the source returned no rows" for s in sorted(set(saved.sym) - set(data))
                  if not any(f.startswith(s + ":") for f in failures)]
@@ -313,20 +386,25 @@ def live(table: bool) -> None:
     local.parent.mkdir(exist_ok=True)
     if not lost:                                                # never overwrite saved cases with fewer
         cases.to_csv(local, index=False, float_format="%.6f")
-    status_path = DIR / "status.json"
-    old = json.loads(status_path.read_text()) if status_path.exists() else {}
     days = sorted(index.date)
     missing_rows = gaps(data, days)
-    hashes = date_hashes(cases)
+    hashes = date_hashes(cases) if full and not failures else {}   # a short list cannot be compared
     first_hashes = old.get("date_hashes", {})
     changed = sorted(d for d, h in first_hashes.items() if d in hashes and hashes[d] != h)
-    keep = {**(hashes if not failures else {}), **first_hashes}   # the first hash of a date is never replaced
+    keep = {**hashes, **first_hashes}                             # the first hash of a date is never replaced
     result = old.get("result") if old.get("result", {}).get("verdict") else None      # one verdict, then frozen
     if not result:
-        result = verdict(cases, last, complete=not failures)
+        result = verdict(cases, last, complete=full and not failures)    # the verdict needs a full scan
+        if not full and result.get("progress", "").startswith("verdict due"):
+            result["progress"] = "verdict due, waiting for the Friday full scan"
     main = cases[cases["size"] == MAIN]
     status = {
         "run_at_vietnam": now.strftime("%Y-%m-%d %H:%M"), "last_finished_session": last, "first_signal_date": FIRST,
+        "scan": "full" if full else "daily",
+        "last_full_scan": now.date().isoformat() if full and not failures else old.get("last_full_scan"),
+        "daily_list": daily_list(data) if full and not failures else old.get("daily_list", []),
+        "case_symbols": sorted(held | set(cases.sym)),
+        "vietcap_requests": session.count, "run_minutes": round((time.monotonic() - started) / 60, 1),
         "symbols_queried": len(symbols), "symbols_with_rows": len(data), "symbols_with_no_rows": len(empty),
         "moved_from_hnx_symbols": len(MOVED & set(data)),
         "cases_by_group": main.group.value_counts().to_dict(), "cases_by_status": main.status.value_counts().to_dict(),
@@ -340,8 +418,10 @@ def live(table: bool) -> None:
     status_path.write_text(json.dumps(status, indent=1) + "\n")
 
     for k, v in status.items():
-        if k not in ("date_hashes", "missing_stock_days"):
+        if k not in ("date_hashes", "missing_stock_days", "daily_list"):
             print(f"{k}: {v}")
+    print(f"daily_list: {len(status['daily_list'])} symbols")
+    lock.unlink(missing_ok=True)
     if failures or missing_rows:
         print("WARNING: data is missing (listed above and in status.json). Run again; no verdict is taken on failures.")
     if table:
@@ -416,4 +496,4 @@ if __name__ == "__main__":
     if "--match" in sys.argv:
         match()
     else:
-        live("--table" in sys.argv)
+        live("--table" in sys.argv, "--full" in sys.argv)

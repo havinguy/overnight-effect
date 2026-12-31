@@ -73,3 +73,19 @@ Percent per case, against the ceiling close:
   122/QD-SGDCKVN; it was not checked here against the decision itself.
 - **Correction to amendment 1:** the lower cost eases the test by **under 0.01 points**, not 0.12. The deciding
   measure is `(1 - cost) * H - m`, so the cost scales the price difference H (a few percent), not the whole sale.
+
+## Amendment 3 (2026-12-31): how data is fetched, nothing else
+
+Cases, sale rule, costs, pass marks and dates are unchanged. No case had been logged.
+
+- Every Vietcap request (daily rows, minute bars, VN-Index, symbol list), retries included, goes one at a time with at
+  least 10 seconds after the previous one. A refusal (HTTP 401, 403, 429) stops the run.
+- **Daily run:** HOSE stocks (and listed HNX movers) with a 20-session median traded value of at least VND 5bn at the
+  last full scan, plus every stock with a saved case. The first list is seeded from the snapshot through 2026-11-17.
+- **Full scan:** every listed stock, on Fridays after the close (also when there is no list or the last full scan is
+  8 or more days old). The log is rebuilt from the first signal date each run, so it picks up what a daily run missed.
+  A case found late this way counts like any other.
+- **The verdict is taken only on a full scan** without fetch failures. Row hashes are recorded and compared only on
+  full scans. Stocks left out of a daily run are not reported as missing.
+- A stock that was below VND 5bn at the last full scan and jumps above VND 10bn in the following days is seen only at
+  the next full scan.
