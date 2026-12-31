@@ -359,7 +359,7 @@ def live(table: bool, force_full: bool = False) -> None:
 
     local = DIR / "local" / "cases.csv"
     saved = pd.read_csv(local) if local.exists() else pd.DataFrame(columns=["sym", "date"])
-    held = set(saved.sym) | set(old.get("case_symbols", []))     # every stock with a case is always fetched
+    held = set(saved.sym)                                        # every stock with a saved case is always fetched
     if full:
         listed = get(session, SYMBOLS_URL)
         symbols = {x["symbol"] for x in listed if x.get("type") == "STOCK" and len(x["symbol"]) == 3}
@@ -402,8 +402,8 @@ def live(table: bool, force_full: bool = False) -> None:
         "run_at_vietnam": now.strftime("%Y-%m-%d %H:%M"), "last_finished_session": last, "first_signal_date": FIRST,
         "scan": "full" if full else "daily",
         "last_full_scan": now.date().isoformat() if full and not failures else old.get("last_full_scan"),
-        "daily_list": daily_list(data) if full and not failures else old.get("daily_list", []),
-        "case_symbols": sorted(held | set(cases.sym)),
+        # case stocks join the list unlabelled: the status file never says which stock had a case
+        "daily_list": sorted(set(daily_list(data) if full and not failures else old.get("daily_list", [])) | held | set(cases.sym)),
         "vietcap_requests": session.count, "run_minutes": round((time.monotonic() - started) / 60, 1),
         "symbols_queried": len(symbols), "symbols_with_rows": len(data), "symbols_with_no_rows": len(empty),
         "moved_from_hnx_symbols": len(MOVED & set(data)),
