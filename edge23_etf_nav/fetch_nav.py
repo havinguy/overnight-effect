@@ -24,6 +24,12 @@ def daily_notices():
             out.append((dt.date(y, mo, d), r["id"], r.get("postedDate") or r.get("publishFrom"), r["title"]))
     return sorted(out)
 
+WRONG = re.compile(r"component securities|creation order|redemption order|exchange for one lot|SSIAM|VNX50|DIAMOND|FINLEAD|MIDCAP|VN100", re.I)
+
+def wrong_document(text):
+    """A creation basket or another fund's report, not this fund's NAV report."""
+    return bool(WRONG.search(text))
+
 def get(s, url):
     for k in range(4):
         try:
@@ -48,18 +54,24 @@ def one(nid):
     if not pdfs:
         f.write_text("NO PDF")
         return
-    r = get(s, pdfs[0]["filePath"].replace("~", "https://staticfile.hsx.vn"))
-    if r is None:
-        return
-    with tempfile.TemporaryDirectory() as d:
-        p = os.path.join(d, "a.pdf")
-        open(p, "wb").write(r.content)
-        subprocess.run(["pdftoppm", "-r", "220", "-gray", "-png", "-f", "1", "-l", "2", p, os.path.join(d, "p")],
-                       check=False, capture_output=True, timeout=120)
-        text = ""
-        for img in sorted(glob.glob(os.path.join(d, "p*.png"))):
-            text += subprocess.run(["tesseract", img, "-", "--psm", "4"], capture_output=True, text=True, timeout=180,
-                                   env=dict(os.environ, OMP_THREAD_LIMIT="1")).stdout
+    text = ""
+    for x in pdfs:
+        r = get(s, x["filePath"].replace("~", "https://staticfile.hsx.vn"))
+        if r is None:
+            return
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, "a.pdf")
+            open(p, "wb").write(r.content)
+            subprocess.run(["pdftoppm", "-r", "220", "-gray", "-png", "-f", "1", "-l", "2", p, os.path.join(d, "p")],
+                           check=False, capture_output=True, timeout=120)
+            text = ""
+            for img in sorted(glob.glob(os.path.join(d, "p*.png"))):
+                text += subprocess.run(["tesseract", img, "-", "--psm", "4"], capture_output=True, text=True,
+                                       timeout=180, env=dict(os.environ, OMP_THREAD_LIMIT="1")).stdout
+        if not wrong_document(text):
+            break
+    else:
+        text = "WRONG DOCUMENT"
     f.write_text(text or "EMPTY")
 
 if __name__ == "__main__":

@@ -38,6 +38,25 @@ def pick(lot, unit, close):
                 return v, how
     return None, "unread"
 
+MON = {m: i + 1 for i, m in enumerate("jan feb mar apr may jun jul aug sep oct nov dec".split())}
+
+def dates(text):
+    """Every date OCR finds in a document (amendment 3)."""
+    out = set()
+    def add(y, m, d):
+        y = int(y)
+        try:
+            out.add(dt.date(y + 2000 if y < 100 else y, int(m), int(d)))
+        except ValueError:
+            pass
+    for d, m, y in re.findall(r"(?<!\d)(\d{1,2})\s?[/.\-]\s?(\d{1,2})\s?[/.\-]\s?(20\d\d|1\d|2[0-6])(?!\d)", text):
+        add(y, m, d)
+    for d, m, y in re.findall(r"(?<!\d)(\d{1,2})[\s\-]+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*[\s\-,]+(\d{2,4})", text):
+        add(y, MON[m.lower()], d)
+    for d, m, y in re.findall(r"(?:ng\S{1,3}y)\s+(\d{1,2})\s+th\S{1,4}ng\s+(\d{1,2})\s+n\S{1,3}m\s+(\d{4})", text, re.I):
+        add(y, m, d)
+    return out
+
 def main():
     price = pd.read_csv(HERE / "data" / "price.csv", parse_dates=["date"]).set_index("date").close
     near = lambda d: price.asof(pd.Timestamp(d)) if pd.Timestamp(d) >= price.index[0] else None
@@ -53,15 +72,22 @@ def main():
     for i, d in enumerate(days):
         nid, posted = first[d]
         f = F.OUT / f"{nid}.txt"
-        lots, units = read(f.read_text()) if f.exists() else ([], [])
+        text = f.read_text() if f.exists() else ""
+        found = dates(text)
+        other_date = bool(found) and d not in found           # headline date not in the document
+        lots, units = read(text) if text and not F.wrong_document(text) and not other_date else ([], [])
         v, how = pick(lots[0] if lots else None, units[0] if units else None, near(d))
         if i and (len(lots) > 1 or len(units) > 1):            # "previous period" = the preceding notice's date
             pv, ph = pick(lots[1] if len(lots) > 1 else None, units[1] if len(units) > 1 else None, near(days[i - 1]))
             if pv:
                 prev_fig[days[i - 1]] = (pv, ph)
         ts = dt.datetime.fromtimestamp(posted if posted < 1e11 else posted / 1000, dt.timezone.utc).replace(tzinfo=None)
-        rows.append([d, ts, nid, v, how])
+        rows.append([d, ts, nid, v, "other date" if other_date else how])
     q = pd.DataFrame(rows, columns=["nav_date", "posted", "id", "nav", "how"])
+    rr = HERE / "data" / "reread.csv"                        # amendment 4: second reading wins where they differ
+    if rr.exists():
+        for x in pd.read_csv(rr).query("confirmed == False and second == second").itertuples():
+            q.loc[q.id == x.id, ["nav", "how"]] = x.second, "second reading"
     agree = disagree = 0
     for i, r in q.iterrows():
         p = prev_fig.get(r.nav_date)
@@ -71,7 +97,7 @@ def main():
             else:
                 disagree += 1
                 q.loc[i, "next_says"] = p[0]
-        elif p and p[1] == "both":
+        elif p and p[1] == "both" and r.how != "other date":
             q.loc[i, ["nav", "how"]] = p[0], "filled from next"
     q.to_csv(HERE / "data" / "nav.csv", index=False)
     print("NAV dates", len(q), "extra notices for a date", dup, "| next notice agrees", agree, "disagrees", disagree)

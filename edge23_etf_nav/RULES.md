@@ -55,4 +55,16 @@ How often the gap is beyond 0.25%, 0.50% and 1.00% each way; mean and median tra
 - "Excess over NAV" is not a return you can hold: the trade still carries the market's move.
 
 ## Amendments
-None.
+All dated 2026-12-31, after the NAV data check and **before any return was computed**.
+
+1. **Friday's NAV is dated Sunday.** The fund publishes daily NAV for Monday to Thursday, then one dated Sunday.
+   A NAV dated on a non-trading day now stands for the last session up to 3 days before, if that session has no
+   NAV of its own, and keeps its own publication time. Check: Sunday NAVs sit against the Friday close as
+   same-day NAVs do (median gap 0.16% and 0.11%, standard deviation 0.67% and 0.76%).
+2. **Wrong documents.** Some notices attach a creation basket (which quotes the previous day's NAV) or another
+   fund's report. A document naming those is rejected; the notice's other attachments are tried.
+3. **Wrong headline date.** A NAV is dropped when the document's dates can be read and none is the headline's
+   date (16 notices; one headlined 07/08/2021 holds the 07/07/2021 report).
+4. **Second reading.** NAVs on possible buy dates that were read only once were read again at 300 dpi
+   (`reread.py`): 127 of 128 agreed; where they differ the second reading is used (one case, checked by eye).
+   By eye: 20 random notices, 19 exact and 1 wrong document (amendment 2).
